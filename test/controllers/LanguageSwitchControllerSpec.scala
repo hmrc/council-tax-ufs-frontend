@@ -17,11 +17,23 @@
 package controllers
 
 import base.SpecBase
+import models.SelectedProperty
+import models.audit.LanguageToggleAuditEvent
+import org.mockito.ArgumentMatchers.{any, eq => eqTo}
+import org.mockito.Mockito.{verify, when}
+import org.scalatestplus.mockito.MockitoSugar
+import pages.{AdvancedPropertySearchPage, PostcodeSearchPage, SelectedPropertyPage}
 import play.api.i18n.Lang
+import play.api.inject.bind
+import repositories.SessionRepository
+import services.AuditService
+import uk.gov.hmrc.http.SessionKeys
+
+import scala.concurrent.Future
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 
-class LanguageSwitchControllerSpec extends SpecBase {
+class LanguageSwitchControllerSpec extends SpecBase with MockitoSugar {
 
   "LanguageSwitchController" - {
 
@@ -55,6 +67,75 @@ class LanguageSwitchControllerSpec extends SpecBase {
         status(result) mustEqual SEE_OTHER
         redirectLocation(result).value mustEqual "/council-tax-ufs/somewhere"
         cookies(result).get("PLAY_LANG").map(_.value) mustBe Some("cy")
+      }
+    }
+
+    "must send a LanguageToggle audit event with the page, language, user and selected property" in {
+      val property = SelectedProperty("127f4202", Some("23, Cheetham, Manchester, M4 4AY"), Some("M4 4AY"), Some("E"), Some("England"),
+        Some("Manchester"), None, None, None, Some("No"), Some("No"), Some("2005-04-01"), "/council-tax-ufs/property/127f4202")
+      val answers  = emptyUserAnswers
+        .set(PostcodeSearchPage, " m4 4ay ").success.value
+        .set(SelectedPropertyPage, property).success.value
+
+      val repository = mock[SessionRepository]
+      val audit      = mock[AuditService]
+      when(repository.get(any())).thenReturn(Future.successful(Some(answers)))
+
+      val application = applicationBuilder()
+        .overrides(bind[SessionRepository].toInstance(repository), bind[AuditService].toInstance(audit))
+        .build()
+
+      running(application) {
+        val request = FakeRequest(GET, routes.LanguageSwitchController.switchToLanguage("cy").url)
+          .withHeaders("Referer" -> "https://www.qa.tax.service.gov.uk/council-tax-ufs/property/127f4202?x=1")
+          .withSession(SessionKeys.sessionId -> "session-1")
+        val result = route(application, request).value
+
+        status(result) mustEqual SEE_OTHER
+        verify(audit, org.mockito.Mockito.timeout(2000)).auditLanguageToggle(eqTo(LanguageToggleAuditEvent(
+          Some("session-1"), "/council-tax-ufs/property/127f4202", "cy", Some("M4 4AY"), Some(property))))(any())
+      }
+    }
+
+    "must still switch language, and audit just the page and language, when nothing has been answered yet" in {
+      val audit = mock[AuditService]
+      val application = applicationBuilder().overrides(bind[AuditService].toInstance(audit)).build()
+
+      running(application) {
+        val request = FakeRequest(GET, routes.LanguageSwitchController.switchToLanguage("en").url)
+          .withHeaders("Referer" -> "/council-tax-ufs/postcode-search")
+        val result = route(application, request).value
+
+        status(result) mustEqual SEE_OTHER
+        redirectLocation(result).value mustEqual "/council-tax-ufs/postcode-search"
+        // bootstrap's SessionIdFilter gives every request a session id, so there is always a user id
+        val captor = org.mockito.ArgumentCaptor.forClass(classOf[LanguageToggleAuditEvent])
+        verify(audit, org.mockito.Mockito.timeout(2000)).auditLanguageToggle(captor.capture())(any())
+        captor.getValue.userId mustBe defined
+        captor.getValue.copy(userId = None) mustBe LanguageToggleAuditEvent(None, "/council-tax-ufs/postcode-search", "en", None, None)
+      }
+    }
+
+    "must record the postcode from an advanced search when that was the latest search" in {
+      val advanced = models.AdvancedPropertySearch("", "", "", "cf14", "", "", "", "", "", "")
+      val answers  = emptyUserAnswers.set(AdvancedPropertySearchPage, advanced).success.value
+
+      val repository = mock[SessionRepository]
+      val audit      = mock[AuditService]
+      when(repository.get(any())).thenReturn(Future.successful(Some(answers)))
+
+      val application = applicationBuilder()
+        .overrides(bind[SessionRepository].toInstance(repository), bind[AuditService].toInstance(audit))
+        .build()
+
+      running(application) {
+        val request = FakeRequest(GET, routes.LanguageSwitchController.switchToLanguage("cy").url)
+          .withHeaders("Referer" -> "/council-tax-ufs/search-results")
+          .withSession(SessionKeys.sessionId -> "session-1")
+        status(route(application, request).value) mustEqual SEE_OTHER
+
+        verify(audit, org.mockito.Mockito.timeout(2000)).auditLanguageToggle(eqTo(LanguageToggleAuditEvent(
+          Some("session-1"), "/council-tax-ufs/search-results", "cy", Some("CF14"), None)))(any())
       }
     }
 

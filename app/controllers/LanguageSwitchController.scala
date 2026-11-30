@@ -18,17 +18,65 @@ package controllers
 
 import com.google.inject.Inject
 import config.FrontendAppConfig
+import controllers.actions.SessionIdentifierAction
+import models.audit.LanguageToggleAuditEvent
+import pages.{AdvancedPropertySearchPage, PostcodeSearchPage, SelectedPropertyPage}
+import play.api.Logging
+import play.api.http.HeaderNames.REFERER
 import play.api.i18n.Lang
 import play.api.mvc._
+import repositories.SessionRepository
+import services.AuditService
+import uk.gov.hmrc.play.http.HeaderCarrierConverter
 import uk.gov.hmrc.play.language.{LanguageController, LanguageUtils}
+
+import java.net.URI
+import scala.concurrent.{ExecutionContext, Future}
+import scala.util.Try
+import scala.util.control.NonFatal
 
 class LanguageSwitchController @Inject()(
                                           appConfig: FrontendAppConfig,
                                           languageUtils: LanguageUtils,
-                                          cc: ControllerComponents
-                                        ) extends LanguageController(languageUtils, cc) {
+                                          cc: ControllerComponents,
+                                          sessionIdentify: SessionIdentifierAction,
+                                          sessionRepository: SessionRepository,
+                                          auditService: AuditService
+                                        )(implicit ec: ExecutionContext) extends LanguageController(languageUtils, cc) with Logging {
 
   override def fallbackURL: String = routes.IndexController.onPageLoad().url
-
   override def languageMap: Map[String, Lang] = appConfig.languageMap
+
+  // audits the toggle, then switches exactly as before; auditing never delays or blocks the switch
+  override def switchToLanguage(language: String): Action[AnyContent] = Action.async { implicit request =>
+    auditToggle(language)
+    super.switchToLanguage(language)(request)
+  }
+
+  private def auditToggle(language: String)(implicit request: Request[AnyContent]): Unit = {
+    implicit val hc = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
+
+    (for {
+      userId  <- sessionIdentify.resolveUserId(request)
+      answers <- userId.fold(Future.successful(Option.empty[models.UserAnswers]))(sessionRepository.get)
+    } yield LanguageToggleAuditEvent(
+      userId           = userId,
+      pageUrl          = pageUrl(request),
+      languageSelected = languageMap.get(language).map(_.code).getOrElse(language),
+      searchedPostcode = answers.flatMap(searchedPostcode),
+      property         = answers.flatMap(_.get(SelectedPropertyPage))
+    )).map(auditService.auditLanguageToggle)
+      .recover { case NonFatal(ex) => logger.warn(s"[LanguageSwitchController] LanguageToggle not audited: ${ex.getClass.getSimpleName}") }
+  }
+
+  // only one search is kept at a time: each search page clears the other's answer
+  private def searchedPostcode(answers: models.UserAnswers): Option[String] =
+    answers.get(PostcodeSearchPage)
+      .orElse(answers.get(AdvancedPropertySearchPage).map(_.postcode))
+      .map(_.trim.toUpperCase(java.util.Locale.ROOT))
+      .filter(_.nonEmpty)
+
+  // the page the user was on: path of the Referer only, so no query-string values are recorded
+  private def pageUrl(request: RequestHeader): String =
+    request.headers.get(REFERER).flatMap(r => Try(new URI(r).getPath).toOption).filter(_.nonEmpty).getOrElse("unknown")
 }

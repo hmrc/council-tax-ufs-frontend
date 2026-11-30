@@ -23,7 +23,7 @@ import navigation.{FakeNavigator, Navigator}
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.when
 import org.scalatestplus.mockito.MockitoSugar
-import pages.RequestCouncilTaxBandReviewPage
+import pages.{RequestCouncilTaxBandReviewPage, SelectedPropertyPage}
 import play.api.inject.bind
 import play.api.mvc.Call
 import play.api.test.FakeRequest
@@ -102,6 +102,80 @@ class RequestCouncilTaxBandReviewControllerSpec extends SpecBase with MockitoSug
 
         status(result) mustEqual SEE_OTHER
         redirectLocation(result).value mustEqual onwardRoute.url
+      }
+    }
+
+    "must send a ChallengeStarted audit event with the selected property when Continue is pressed" in {
+      val property = models.SelectedProperty("13090368000", Some("6 STAYNOR LINK, SELBY, YO8 8GE"), Some("YO8 8GE"), Some("C"),
+        Some("England"), Some("Selby"), Some("2800680527300069"), Some("http://www.selby.gov.uk"), Some("None"), Some("No"),
+        Some("No"), Some("2020-12-29"), "/council-tax-ufs/property/13090368000")
+      val answers  = emptyUserAnswers.set(SelectedPropertyPage, property).success.value
+
+      val mockSessionRepository = mock[SessionRepository]
+      val mockAuditService      = mock[services.AuditService]
+      when(mockSessionRepository.set(any())) thenReturn Future.successful(true)
+
+      val application =
+        applicationBuilder(userAnswers = Some(answers))
+          .overrides(
+            bind[Navigator].toInstance(new FakeNavigator(onwardRoute)),
+            bind[SessionRepository].toInstance(mockSessionRepository),
+            bind[services.AuditService].toInstance(mockAuditService)
+          )
+          .build()
+
+      running(application) {
+        val request =
+          FakeRequest(POST, requestCouncilTaxBandReviewRoute)
+            .withSession(uk.gov.hmrc.http.SessionKeys.sessionId -> "session-1")
+            .withFormUrlEncodedBody(("value[0]", RequestCouncilTaxBandReview.values.head.toString))
+
+        status(route(application, request).value) mustEqual SEE_OTHER
+
+        val captor = org.mockito.ArgumentCaptor.forClass(classOf[models.audit.ChallengeStartedAuditEvent])
+        org.mockito.Mockito.verify(mockAuditService).auditChallengeStarted(captor.capture())(any())
+        captor.getValue.property mustBe Some(property)
+      }
+    }
+
+    "must not send a ChallengeStarted audit event when the answer is changed from Check your answers" in {
+      val mockSessionRepository = mock[SessionRepository]
+      val mockAuditService      = mock[services.AuditService]
+      when(mockSessionRepository.set(any())) thenReturn Future.successful(true)
+
+      val application =
+        applicationBuilder(userAnswers = Some(emptyUserAnswers))
+          .overrides(
+            bind[Navigator].toInstance(new FakeNavigator(onwardRoute)),
+            bind[SessionRepository].toInstance(mockSessionRepository),
+            bind[services.AuditService].toInstance(mockAuditService)
+          )
+          .build()
+
+      running(application) {
+        val request =
+          FakeRequest(POST, routes.RequestCouncilTaxBandReviewController.onSubmit(models.CheckMode).url)
+            .withSession(uk.gov.hmrc.http.SessionKeys.sessionId -> "session-1")
+            .withFormUrlEncodedBody(("value[0]", RequestCouncilTaxBandReview.values.head.toString))
+
+        status(route(application, request).value) mustEqual SEE_OTHER
+        org.mockito.Mockito.verify(mockAuditService, org.mockito.Mockito.never()).auditChallengeStarted(any())(any())
+      }
+    }
+
+    "must not send a ChallengeStarted audit event when nothing is selected" in {
+      val mockAuditService = mock[services.AuditService]
+      val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
+        .overrides(bind[services.AuditService].toInstance(mockAuditService))
+        .build()
+
+      running(application) {
+        val request = FakeRequest(POST, requestCouncilTaxBandReviewRoute)
+          .withSession(uk.gov.hmrc.http.SessionKeys.sessionId -> "session-1")
+          .withFormUrlEncodedBody(("value", ""))
+
+        status(route(application, request).value) mustEqual BAD_REQUEST
+        org.mockito.Mockito.verify(mockAuditService, org.mockito.Mockito.never()).auditChallengeStarted(any())(any())
       }
     }
 

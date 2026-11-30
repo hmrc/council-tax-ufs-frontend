@@ -179,7 +179,8 @@ case class PropertyDetailViewModel(
   mixedUse:          String,
   courtCode:         String,
   country:           String,
-  hasHistoricBands:  Boolean = false
+  hasHistoricBands:  Boolean = false,
+  effectiveFromIso:  Option[String] = None
 )
 
 case class HistoricBandEntry(

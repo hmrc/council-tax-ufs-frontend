@@ -19,16 +19,18 @@ package controllers.actions
 import com.google.inject.Inject
 import config.FrontendAppConfig
 import controllers.routes
+import models.audit.UserLoginAuditEvent
 import models.requests.IdentifierRequest
 import play.api.mvc.Results._
 import play.api.mvc._
-import services.UserAnswersMigrationService
+import services.{AuditService, UserAnswersMigrationService}
 import uk.gov.hmrc.auth.core._
 import uk.gov.hmrc.auth.core.retrieve.v2.Retrievals
 import uk.gov.hmrc.http.{HeaderCarrier, SessionKeys, UnauthorizedException}
 import uk.gov.hmrc.play.http.HeaderCarrierConverter
 
 import scala.concurrent.{ExecutionContext, Future}
+import scala.util.control.NonFatal
 
 trait IdentifierAction extends ActionBuilder[IdentifierRequest, AnyContent] with ActionFunction[Request, IdentifierRequest]
 
@@ -58,6 +60,7 @@ class AuthenticatedIdentifierAction @Inject()(
                                                override val authConnector: AuthConnector,
                                                config: FrontendAppConfig,
                                                migrationService: UserAnswersMigrationService,
+                                               auditService: AuditService,
                                                val parser: BodyParsers.Default
                                              )
                                              (implicit val executionContext: ExecutionContext) extends IdentifierAction with AuthorisedFunctions {
@@ -72,7 +75,13 @@ class AuthenticatedIdentifierAction @Inject()(
           migrationService.migrate(migrationService.preLoginSessionIds(request), internalId).map(_ => internalId)
       }.getOrElse(throw new UnauthorizedException("Unable to retrieve internal Id"))
     } flatMap {
-      internalId => PreLoginParam.removeFromUrl(request).fold(block(IdentifierRequest(request, internalId)))(Future.successful)
+      internalId =>
+        val result = PreLoginParam.removeFromUrl(request).fold(block(IdentifierRequest(request, internalId)))(Future.successful)
+        LoginAudit.auditOncePerLogin(request, result) {
+          identityProviderType.foreach { provider =>
+            auditService.auditUserLogin(UserLoginAuditEvent(internalId, UserLoginAuditEvent.loginMethod(provider)))
+          }
+        }
     } recover {
       case _: NoActiveSession =>
         Redirect(config.loginUrl, Map("continue" -> Seq(config.signInContinueUrl(request.uri, hc.sessionId.map(id => migrationService.encryptSessionId(id.value))))))
@@ -80,6 +89,30 @@ class AuthenticatedIdentifierAction @Inject()(
         Redirect(routes.UnauthorisedController.onPageLoad())
     }
   }
+
+  // "SCP" (Government Gateway) or "ONE_LOGIN". An allowlisted retrieval: auth answers 403 to services not on
+  // the allowlist, so it is asked for separately, only when a sign-in is audited, and any failure gives None.
+  private def identityProviderType(implicit hc: HeaderCarrier): Future[Option[String]] =
+    authorised().retrieve(Retrievals.identityProviderType)(Future.successful)
+      .recover { case NonFatal(_) => None }
+}
+
+/**
+ * A sign-in always starts a new mdtp session, so the session id says whether this sign-in has already
+ * been audited: once it has, the id is kept in the session and the UserLogin event is not sent again.
+ */
+private[actions] object LoginAudit {
+  val SessionKey = "ufs.loginAudited"
+
+  def auditOncePerLogin(request: RequestHeader, result: Future[Result])(audit: => Unit)
+                       (implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Result] =
+    hc.sessionId.map(_.value) match {
+      case Some(sessionId) if !request.session.get(SessionKey).contains(sessionId) =>
+        audit
+        result.map(_.addingToSession(SessionKey -> sessionId)(request))
+      case _ =>
+        result
+    }
 }
 
 /**
@@ -93,29 +126,30 @@ class SessionIdentifierAction @Inject()(
                                        )
                                        (implicit val executionContext: ExecutionContext) extends IdentifierAction with AuthorisedFunctions {
 
-  override def invokeBlock[A](request: Request[A], block: IdentifierRequest[A] => Future[Result]): Future[Result] = {
+  override def invokeBlock[A](request: Request[A], block: IdentifierRequest[A] => Future[Result]): Future[Result] =
+    resolveUserId(request).flatMap {
+      case Some(id) => PreLoginParam.removeFromUrl(request).fold(block(IdentifierRequest(request, id)))(Future.successful)
+      case None     => Future.successful(Redirect(routes.JourneyRecoveryController.onPageLoad()))
+    }
+
+  /** internalId when signed in, otherwise the mdtp sessionId; None when there is no session at all. */
+  def resolveUserId(request: RequestHeader): Future[Option[String]] = {
 
     implicit val hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
 
     val sessionId = hc.sessionId.map(_.value)
 
-    val userId: Future[Option[String]] =
-      if (request.session.get(SessionKeys.authToken).isEmpty) {
-        Future.successful(sessionId)
-      } else {
-        authorised().retrieve(Retrievals.internalId) {
-          case Some(internalId) =>
-            migrationService.migrate(migrationService.preLoginSessionIds(request), internalId).map(_ => Some(internalId))
-          case None =>
-            Future.successful(sessionId)
-        } recover {
-          case _: AuthorisationException => sessionId
-        }
+    if (request.session.get(SessionKeys.authToken).isEmpty) {
+      Future.successful(sessionId)
+    } else {
+      authorised().retrieve(Retrievals.internalId) {
+        case Some(internalId) =>
+          migrationService.migrate(migrationService.preLoginSessionIds(request), internalId).map(_ => Some(internalId))
+        case None =>
+          Future.successful(sessionId)
+      } recover {
+        case _: AuthorisationException => sessionId
       }
-
-    userId.flatMap {
-      case Some(id) => PreLoginParam.removeFromUrl(request).fold(block(IdentifierRequest(request, id)))(Future.successful)
-      case None     => Future.successful(Redirect(routes.JourneyRecoveryController.onPageLoad()))
     }
   }
 }

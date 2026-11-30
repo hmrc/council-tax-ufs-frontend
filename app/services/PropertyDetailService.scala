@@ -172,7 +172,8 @@ class PropertyDetailService @Inject() (connector: BridgeIntegrationConnector)(im
                   mixedUse = mixedUse,
                   courtCode = courtCode,
                   country = country,
-                  hasHistoricBands = sorted.size > 1
+                  hasHistoricBands = sorted.size > 1,
+                  effectiveFromIso = entry.period.flatMap(_.effective_from_date).flatMap(utils.DateTimeFormats.isoDate)
                 )
               )
             )
@@ -199,6 +200,6 @@ object PropertyDetailService {
     value.trim.toUpperCase(java.util.Locale.ROOT) match {
       case "C" => "Yes"
       case "N" => "No"
-      case _ => "Not available"
+      case _   => "Not available"
     }
 }

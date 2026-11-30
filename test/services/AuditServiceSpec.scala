@@ -16,7 +16,7 @@
 
 package services
 
-import models.audit.PropertySearchAuditEvent
+import models.audit.{ChallengeStartedAuditEvent, LanguageToggleAuditEvent, PropertySearchAuditEvent, UserLoginAuditEvent}
 import org.mockito.ArgumentMatchers.{any, eq => eqTo}
 import org.mockito.Mockito.verify
 import org.scalatest.freespec.AnyFreeSpec
@@ -38,6 +38,42 @@ class AuditServiceSpec extends AnyFreeSpec with Matchers with MockitoSugar {
       new AuditService(auditConnector).auditPropertySearch(event)(HeaderCarrier())
 
       verify(auditConnector).sendExplicitAudit(eqTo("PropertySearch"), eqTo(event))(any(), any(), any())
+    }
+  }
+
+  "auditUserLogin" - {
+
+    "must send a UserLogin explicit audit event with the event as its detail" in {
+      val auditConnector = mock[AuditConnector]
+      val event          = UserLoginAuditEvent("Int-1", "GovernmentGateway")
+
+      new AuditService(auditConnector).auditUserLogin(event)(HeaderCarrier())
+
+      verify(auditConnector).sendExplicitAudit(eqTo("UserLogin"), eqTo(event))(any(), any(), any())
+    }
+  }
+
+  "auditChallengeStarted" - {
+
+    "must send a ChallengeStarted explicit audit event with the event as its detail" in {
+      val auditConnector = mock[AuditConnector]
+      val event          = ChallengeStartedAuditEvent("session-1", None)
+
+      new AuditService(auditConnector).auditChallengeStarted(event)(HeaderCarrier())
+
+      verify(auditConnector).sendExplicitAudit(eqTo("ChallengeStarted"), eqTo(event))(any(), any(), any())
+    }
+  }
+
+  "auditLanguageToggle" - {
+
+    "must send a LanguageToggle explicit audit event with the event as its detail" in {
+      val auditConnector = mock[AuditConnector]
+      val event          = LanguageToggleAuditEvent(Some("session-1"), "/council-tax-ufs/postcode-search", "cy", None, None)
+
+      new AuditService(auditConnector).auditLanguageToggle(event)(HeaderCarrier())
+
+      verify(auditConnector).sendExplicitAudit(eqTo("LanguageToggle"), eqTo(event))(any(), any(), any())
     }
   }
 }

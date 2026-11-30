@@ -17,7 +17,7 @@
 package controllers
 
 import controllers.actions.{DataRetrievalAction, SessionIdentifierAction}
-import pages.{PropertyAddressPage, PropertyBandPage, PropertyIdPage, PropertyCountryPage}
+import pages.{PropertyAddressPage, PropertyBandPage, PropertyIdPage, PropertyCountryPage, SelectedPropertyPage}
 import play.api.i18n.{I18nSupport, Lang}
 import play.api.mvc.*
 import play.api.Logging
@@ -78,7 +78,9 @@ class PropertyDetailController @Inject()(
               withAddress <- Future.fromTry(answers.set(PropertyAddressPage, viewModel.address))
               withId      <- Future.fromTry(withAddress.set(PropertyIdPage, viewModel.propertyId))
               withCountry <- Future.fromTry(withId.set(PropertyCountryPage, viewModel.country))
-              updated     <- Future.fromTry(withCountry.set(PropertyBandPage, viewModel.band))
+              withBand    <- Future.fromTry(withCountry.set(PropertyBandPage, viewModel.band))
+              updated     <- Future.fromTry(withBand.set(SelectedPropertyPage,
+                               models.SelectedProperty.from(viewModel, routes.PropertyDetailController.onPageLoad(viewModel.propertyId).url)))
               _           <- sessionRepository.set(updated)
             } yield Ok(propertyDetailView(viewModel))
         }
