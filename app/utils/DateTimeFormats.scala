@@ -39,11 +39,16 @@ object DateTimeFormats {
   }
 
   def formatDate(raw: String)(implicit lang: Lang): Option[String] =
+    parseDate(raw).map(_.format(dateTimeFormat()))
+
+  /** The API date as yyyy-MM-dd, for audit events output. */
+  def isoDate(raw: String): Option[String] =
+    parseDate(raw).map(_.format(isoDateFormatter))
+
+  private def parseDate(raw: String): Option[LocalDate] =
     Try {
-      val date =
-        if (raw.contains("-")) LocalDate.parse(raw.take(10), isoDateFormatter)
-        else LocalDate.parse(raw.take(8), basicDateFormatter)
-      date.format(dateTimeFormat())
+      if (raw.contains("-")) LocalDate.parse(raw.take(10), isoDateFormatter)
+      else LocalDate.parse(raw.take(8), basicDateFormatter)
     }.toOption
 
   val dateTimeHintFormat: DateTimeFormatter =

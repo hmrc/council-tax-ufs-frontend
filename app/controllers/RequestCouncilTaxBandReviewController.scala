@@ -19,12 +19,14 @@ package controllers
 import controllers.actions._
 import forms.RequestCouncilTaxBandReviewFormProvider
 import javax.inject.Inject
-import models.Mode
+import models.{Mode, NormalMode}
+import models.audit.ChallengeStartedAuditEvent
 import navigation.Navigator
-import pages.RequestCouncilTaxBandReviewPage
+import pages.{RequestCouncilTaxBandReviewPage, SelectedPropertyPage}
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import repositories.SessionRepository
+import services.AuditService
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.RequestCouncilTaxBandReviewView
 
@@ -38,7 +40,8 @@ class RequestCouncilTaxBandReviewController @Inject()(
                                         getData: DataRetrievalAction,
                                         formProvider: RequestCouncilTaxBandReviewFormProvider,
                                         val controllerComponents: MessagesControllerComponents,
-                                        view: RequestCouncilTaxBandReviewView
+                                        view: RequestCouncilTaxBandReviewView,
+                                        auditService: AuditService
                                       )(implicit ec: ExecutionContext) extends FrontendBaseController with I18nSupport {
 
   val form = formProvider()
@@ -70,7 +73,12 @@ class RequestCouncilTaxBandReviewController @Inject()(
             )
             updatedAnswers <- Future.fromTry(answers.set(RequestCouncilTaxBandReviewPage, value))
             _ <- sessionRepository.set(updatedAnswers)
-          } yield Redirect(navigator.nextPage(RequestCouncilTaxBandReviewPage, mode, updatedAnswers))
+          } yield {
+            // a challenge starts on Continue here; changing the answer from Check your answers is not a new one
+            if (mode == NormalMode)
+              auditService.auditChallengeStarted(ChallengeStartedAuditEvent(request.userId, updatedAnswers.get(SelectedPropertyPage)))
+            Redirect(navigator.nextPage(RequestCouncilTaxBandReviewPage, mode, updatedAnswers))
+          }
       )
   }
 }

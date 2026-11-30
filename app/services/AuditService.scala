@@ -16,7 +16,7 @@
 
 package services
 
-import models.audit.PropertySearchAuditEvent
+import models.audit.{ChallengeStartedAuditEvent, LanguageToggleAuditEvent, PropertySearchAuditEvent, UserLoginAuditEvent}
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.play.audit.http.connector.AuditConnector
 
@@ -32,4 +32,13 @@ class AuditService @Inject()(auditConnector: AuditConnector)(implicit ec: Execut
 
   def auditPropertySearch(event: PropertySearchAuditEvent)(implicit hc: HeaderCarrier): Unit =
     auditConnector.sendExplicitAudit(PropertySearchAuditEvent.AuditType, event)
+
+  def auditLanguageToggle(event: LanguageToggleAuditEvent)(implicit hc: HeaderCarrier): Unit =
+    auditConnector.sendExplicitAudit(LanguageToggleAuditEvent.AuditType, event)
+
+  def auditUserLogin(event: UserLoginAuditEvent)(implicit hc: HeaderCarrier): Unit =
+    auditConnector.sendExplicitAudit(UserLoginAuditEvent.AuditType, event)
+
+  def auditChallengeStarted(event: ChallengeStartedAuditEvent)(implicit hc: HeaderCarrier): Unit =
+    auditConnector.sendExplicitAudit(ChallengeStartedAuditEvent.AuditType, event)
 }

@@ -54,7 +54,7 @@ class PropertyDetailServiceSpec extends SpecBase with MockitoSugar {
           |            "addresses": {"full": "1 Test Street"},
           |            "administration": {"judicially_ordered_by": "R"},
           |            "property": {"collection_authority_ref": "REF-123", "workflow": {"improvement_ind": "N"}},
-          |            "use": {"composite_ind": "N"}
+          |            "use": {"composite_ind": "C"}
           |          }
           |        }
           |      },
@@ -93,7 +93,7 @@ class PropertyDetailServiceSpec extends SpecBase with MockitoSugar {
                 localAuthority = "Cardiff Council",
                 councilRefNumber = "REF-123",
                 improvementInd = "No",
-                mixedUse = "No",
+                mixedUse = "Yes",
                 courtCode = "R",
                 valuationList = "1993"
               )
@@ -101,6 +101,19 @@ class PropertyDetailServiceSpec extends SpecBase with MockitoSugar {
           )
         )
       )
+    }
+  }
+
+  "PropertyDetailService.compositeToYesNo" - {
+    "must show mixed use for a composite property (C) and not for domestic use only (N)" in {
+      PropertyDetailService.compositeToYesNo("C") mustBe "Yes"
+      PropertyDetailService.compositeToYesNo("c ") mustBe "Yes"
+      PropertyDetailService.compositeToYesNo("N") mustBe "No"
+    }
+
+    "must not guess for any other value" in {
+      PropertyDetailService.compositeToYesNo("X") mustBe "Not available"
+      PropertyDetailService.compositeToYesNo("") mustBe "Not available"
     }
   }
 
