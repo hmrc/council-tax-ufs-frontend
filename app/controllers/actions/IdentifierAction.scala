@@ -21,6 +21,7 @@ import config.FrontendAppConfig
 import controllers.routes
 import models.audit.UserLoginAuditEvent
 import models.requests.IdentifierRequest
+import play.api.Logging
 import play.api.mvc.Results._
 import play.api.mvc._
 import services.{AuditService, UserAnswersMigrationService}
@@ -63,7 +64,7 @@ class AuthenticatedIdentifierAction @Inject()(
                                                auditService: AuditService,
                                                val parser: BodyParsers.Default
                                              )
-                                             (implicit val executionContext: ExecutionContext) extends IdentifierAction with AuthorisedFunctions {
+                                             (implicit val executionContext: ExecutionContext) extends IdentifierAction with AuthorisedFunctions with Logging {
 
   override def invokeBlock[A](request: Request[A], block: IdentifierRequest[A] => Future[Result]): Future[Result] = {
 
@@ -94,7 +95,11 @@ class AuthenticatedIdentifierAction @Inject()(
   // the allowlist, so it is asked for separately, only when a sign-in is audited, and any failure gives None.
   private def identityProviderType(implicit hc: HeaderCarrier): Future[Option[String]] =
     authorised().retrieve(Retrievals.identityProviderType)(Future.successful)
-      .recover { case NonFatal(_) => None }
+      .recover {
+        case NonFatal(e) =>
+          logger.warn(s"Could not retrieve identityProviderType, UserLogin will record loginMethod Unknown. If this is a 403, the service needs adding to auth's identityProviderType allowlist: ${e.getMessage}")
+          None
+      }
 }
 
 /**

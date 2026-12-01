@@ -19,6 +19,7 @@ package services.submission
 import models.UserAnswers
 import models.submission._
 import pages._
+import views.BandCountry
 import play.api.i18n.{Lang, Messages, MessagesApi}
 import play.api.libs.json.{JsObject, Json}
 
@@ -31,22 +32,29 @@ import javax.inject.{Inject, Singleton}
   * journey's definition, and then checked the other way round: the premise and codes of what was built must
   * identify the same journey. Anything that does not line up is returned as an error and nothing is sent.
   *
-  * Questions are always sent in English, whatever language the user was using.
+  * Questions (and the labels of choice answers) are sent in English, except for a property in Wales when the user
+  * is using Welsh on the review page: then they are sent in Welsh. What the user typed is sent as entered.
   */
 @Singleton
 class SubmissionPayloadBuilder @Inject()(registry: JourneyRegistry, messagesApi: MessagesApi, clock: Clock) {
 
   private val english: Messages = messagesApi.preferred(Seq(Lang("en")))
+  private val welsh: Messages   = messagesApi.preferred(Seq(Lang("cy")))
 
   private val optionalSuffix = """\s*\(optional\)\s*$""".r
 
-  private def question(key: String): String = optionalSuffix.replaceFirstIn(english(key), "")
+  // Welsh only when the property is in Wales and the user is using Welsh; England is always English
+  private def languageFor(answers: UserAnswers, userLang: Lang): Messages =
+    if (userLang.language == "cy" && BandCountry.fromAnswers(Some(answers)) == BandCountry.Wales) welsh else english
 
-  def build(reference: String, answers: UserAnswers): Either[Seq[String], SubmissionPayload] =
+  private def question(messages: Messages, key: String): String = optionalSuffix.replaceFirstIn(messages(key), "")
+
+  def build(reference: String, answers: UserAnswers, userLang: Lang = Lang("en")): Either[Seq[String], SubmissionPayload] = {
+    val messages = languageFor(answers, userLang)
     for {
       definition     <- registry.select(answers).left.map(Seq(_))
-      premise        <- answered(definition.premise, answers).left.map(Seq(_))
-      questions      <- answeredQuestions(definition, answers)
+      premise        <- answered(definition.premise, answers, messages).left.map(Seq(_))
+      questions      <- answeredQuestions(definition, answers, messages)
       communications <- communications(answers)
       payload = SubmissionPayload(
         submissionId   = reference,
@@ -58,14 +66,15 @@ class SubmissionPayloadBuilder @Inject()(registry: JourneyRegistry, messagesApi:
       )
       _ <- checked(definition, payload)
     } yield payload
+  }
 
-  private def answered(spec: QuestionSpec, answers: UserAnswers): Either[String, QuestionAnswer] =
-    spec.answer(answers, english)
-      .map(QuestionAnswer(spec.code, question(spec.questionKey), _))
+  private def answered(spec: QuestionSpec, answers: UserAnswers, messages: Messages): Either[String, QuestionAnswer] =
+    spec.answer(answers, messages)
+      .map(QuestionAnswer(spec.code, question(messages, spec.questionKey), _))
       .toRight(s"No answer for ${spec.code} (${spec.questionKey})")
 
-  private def answeredQuestions(definition: JourneyDefinition, answers: UserAnswers): Either[Seq[String], Seq[QuestionAnswer]] = {
-    val results = definition.questions.filter(_.applies(answers)).map(spec => spec -> answered(spec, answers))
+  private def answeredQuestions(definition: JourneyDefinition, answers: UserAnswers, messages: Messages): Either[Seq[String], Seq[QuestionAnswer]] = {
+    val results = definition.questions.filter(_.applies(answers)).map(spec => spec -> answered(spec, answers, messages))
     val missing = results.collect { case (spec, Left(error)) if spec.required => error }
     if (missing.nonEmpty) Left(missing) else Right(results.collect { case (_, Right(qa)) => qa })
   }

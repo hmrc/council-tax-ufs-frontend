@@ -20,7 +20,7 @@ import controllers.actions._
 import forms.RequestCouncilTaxBandReviewFormProvider
 import javax.inject.Inject
 import models.{Mode, NormalMode}
-import models.audit.ChallengeStartedAuditEvent
+import models.audit.{ChallengeStartedAuditEvent, PropertySearchAuditEvent}
 import navigation.Navigator
 import pages.{RequestCouncilTaxBandReviewPage, SelectedPropertyPage}
 import play.api.i18n.{I18nSupport, MessagesApi}
@@ -76,7 +76,7 @@ class RequestCouncilTaxBandReviewController @Inject()(
           } yield {
             // a challenge starts on Continue here; changing the answer from Check your answers is not a new one
             if (mode == NormalMode)
-              auditService.auditChallengeStarted(ChallengeStartedAuditEvent(request.userId, updatedAnswers.get(SelectedPropertyPage)))
+              auditService.auditChallengeStarted(ChallengeStartedAuditEvent(PropertySearchAuditEvent.auditUserId(request.userId), updatedAnswers.get(SelectedPropertyPage)))
             Redirect(navigator.nextPage(RequestCouncilTaxBandReviewPage, mode, updatedAnswers))
           }
       )
