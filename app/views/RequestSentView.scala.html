@@ -22,7 +22,7 @@
   govukPanel: GovukPanel
 )
 
-@(reference: String)(implicit request: Request[_], messages: Messages)
+@(reference: String, feedbackOrigin: models.FeedbackOrigin)(implicit request: Request[_], messages: Messages)
 
 @layout(pageTitle = titleNoForm(messages("requestSent.title")), showBackLink = false) {
 
@@ -41,7 +41,7 @@
 
   <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
   <p class="govuk-body">
-    <a class="govuk-link" href="@controllers.auth.routes.AuthController.signOut().url">@messages("requestSent.feedback")</a>
+    <a class="govuk-link" href="@controllers.auth.routes.AuthController.signOut(Some(feedbackOrigin.tag)).url">@messages("requestSent.feedback")</a>
     @messages("requestSent.feedbackTime")
   </p>
 }

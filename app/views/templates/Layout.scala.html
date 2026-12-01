@@ -81,7 +81,7 @@
     ),
     banners = Banners(
         displayHmrcBanner = showHmrcBanner,
-        phaseBanner = Some(betaBanner(appConfig.feedbackUrl)),
+        phaseBanner = Some(betaBanner(routes.FeedbackController.inPage().url)),
 ),
     isWelshTranslationAvailable = appConfig.languageTranslationEnabled,
     backLink =

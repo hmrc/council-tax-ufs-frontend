@@ -18,12 +18,16 @@ package controllers.auth
 
 import config.FrontendAppConfig
 import controllers.actions.SessionIdentifierAction
+import models.FeedbackOrigin
+import models.audit.{FeedbackAuditEvent, PropertySearchAuditEvent}
 import models.requests.IdentifierRequest
 import play.api.i18n.I18nSupport
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import repositories.SessionRepository
+import services.AuditService
 import uk.gov.hmrc.http.SessionKeys
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
+import uk.gov.hmrc.play.http.HeaderCarrierConverter
 
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
@@ -32,14 +36,22 @@ class AuthController @Inject()(
                                 val controllerComponents: MessagesControllerComponents,
                                 config: FrontendAppConfig,
                                 sessionRepository: SessionRepository,
-                                identify: SessionIdentifierAction
+                                identify: SessionIdentifierAction,
+                                auditService: AuditService
                               )(implicit ec: ExecutionContext) extends FrontendBaseController with I18nSupport {
 
-  def signOut(): Action[AnyContent] = identify.async {
+  // signs out and continues to the feedback service. `origin` is the origin tag of where the user came from
+  // (e.g. CTUFS-challenge after a request is sent); anything unknown, or none, is the plain logout feedback
+  def signOut(origin: Option[String]): Action[AnyContent] = identify.async {
     implicit request =>
+      val feedbackOrigin = origin.flatMap(FeedbackOrigin.fromTag).getOrElse(FeedbackOrigin.Logout)
+      val feedbackUrl    = config.feedbackUrl(feedbackOrigin)
+      auditService.auditFeedback(FeedbackAuditEvent(
+        Some(PropertySearchAuditEvent.auditUserId(request.userId)), feedbackOrigin.tag, feedbackUrl
+      ))(HeaderCarrierConverter.fromRequestAndSession(request, request.session))
       clearAnswers.map {
         _ =>
-          Redirect(config.signOutUrl, Map("continue" -> Seq(config.exitSurveyUrl)))
+          Redirect(config.signOutUrl, Map("continue" -> Seq(feedbackUrl)))
       }
   }
 

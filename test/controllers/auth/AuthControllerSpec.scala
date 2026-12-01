@@ -34,7 +34,7 @@ class AuthControllerSpec extends SpecBase with MockitoSugar {
 
   "signOut" - {
 
-    "must clear user answers and redirect to sign out, specifying the exit survey as the continue URL" in {
+    "must clear user answers and redirect to sign out, specifying the logout feedback as the continue URL" in {
 
       val mockSessionRepository = mock[SessionRepository]
       when(mockSessionRepository.clear(any())) thenReturn Future.successful(true)
@@ -47,11 +47,11 @@ class AuthControllerSpec extends SpecBase with MockitoSugar {
       running(application) {
 
         val appConfig = application.injector.instanceOf[FrontendAppConfig]
-        val request   = FakeRequest(GET, routes.AuthController.signOut().url).withSession(uk.gov.hmrc.http.SessionKeys.sessionId -> userAnswersId)
+        val request   = FakeRequest(GET, routes.AuthController.signOut(None).url).withSession(uk.gov.hmrc.http.SessionKeys.sessionId -> userAnswersId)
 
         val result = route(application, request).value
 
-        val encodedContinueUrl  = URLEncoder.encode(appConfig.exitSurveyUrl, "UTF-8")
+        val encodedContinueUrl  = URLEncoder.encode(appConfig.feedbackUrl(models.FeedbackOrigin.Logout), "UTF-8")
         val expectedRedirectUrl = s"${appConfig.signOutUrl}?continue=$encodedContinueUrl"
 
         status(result) mustEqual SEE_OTHER

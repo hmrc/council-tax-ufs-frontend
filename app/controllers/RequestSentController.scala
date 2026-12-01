@@ -42,10 +42,11 @@ class RequestSentController @Inject()(
   def onPageLoad(): Action[AnyContent] = (identify andThen getData andThen requireData).async { implicit request =>
     request.userAnswers.get(SubmissionReferencePage) match {
       case Some(reference) =>
+        val origin = models.FeedbackOrigin.forJourney(models.Journey.from(request.userAnswers))
         // the request is done: wipe the answers so starting again begins with a clean journey
         Future
           .sequence((request.userId +: request.session.get(SessionKeys.sessionId).toSeq).distinct.map(sessionRepository.clear))
-          .map(_ => Ok(view(reference)))
+          .map(_ => Ok(view(reference, origin)))
       case None =>
         Future.successful(Redirect(routes.CheckYourAnswersController.onPageLoad(models.Journey.from(request.userAnswers))))
     }
