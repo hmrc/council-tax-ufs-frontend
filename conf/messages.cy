@@ -1000,9 +1000,9 @@ propertyMergedDate.error.future          = Rhaid i’r dyddiad fod yn ddyddiad h
 propertyMergedDate.change.hidden         = pryd cafodd y gwaith i uno eich eiddo ei gwblhau
 
 # --- propertySplitDetails ---
-propertySplitDetails.title                  = Sut mae’r eiddo wedi’i rannu?
-propertySplitDetails.heading                = Sut mae’r eiddo wedi’i rannu?
-propertySplitDetails.hint                   = Er enghraifft, mae eich cartref wedi’i rannu’n ddwy fflat neu fwy. Rhowch gymaint o fanylion â phosibl.
+propertySplitDetails.title                  = Sut mae eich eiddo wedi ei rannu?
+propertySplitDetails.heading                = Sut mae eich eiddo wedi ei rannu?
+propertySplitDetails.hint                   = Rhowch fanylion y cyfeiriadau newydd ar ôl y rhannu. Er enghraifft, mae 1 Stryd Fawr wedi dod yn 1A Stryd Fawr ac 1B Stryd Fawr.
 propertySplitDetails.checkYourAnswersLabel  = Sut mae’r eiddo wedi’i rannu
 propertySplitDetails.error.required         = Nodwch fanylion gwahanu’r eiddo
 propertySplitDetails.error.maxLength        = Nodwch 5,000 o gymeriadau neu lai
