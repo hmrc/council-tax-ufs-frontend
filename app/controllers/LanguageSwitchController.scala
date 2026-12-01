@@ -19,7 +19,7 @@ package controllers
 import com.google.inject.Inject
 import config.FrontendAppConfig
 import controllers.actions.SessionIdentifierAction
-import models.audit.LanguageToggleAuditEvent
+import models.audit.{LanguageToggleAuditEvent, PropertySearchAuditEvent}
 import pages.{AdvancedPropertySearchPage, PostcodeSearchPage, SelectedPropertyPage}
 import play.api.Logging
 import play.api.http.HeaderNames.REFERER
@@ -60,7 +60,7 @@ class LanguageSwitchController @Inject()(
       userId  <- sessionIdentify.resolveUserId(request)
       answers <- userId.fold(Future.successful(Option.empty[models.UserAnswers]))(sessionRepository.get)
     } yield LanguageToggleAuditEvent(
-      userId           = userId,
+      userId           = userId.map(PropertySearchAuditEvent.auditUserId),
       pageUrl          = pageUrl(request),
       languageSelected = languageMap.get(language).map(_.code).getOrElse(language),
       searchedPostcode = answers.flatMap(searchedPostcode),

@@ -21,6 +21,7 @@ import connectors.BridgeIntegrationConnector
 import models.UserAnswers
 import pages.{PropertyIdPage, SubmissionReferencePage}
 import play.api.Logging
+import play.api.i18n.Lang
 import play.api.libs.json.Json
 import repositories.SessionRepository
 import services.submission.SubmissionPayloadBuilder
@@ -42,12 +43,12 @@ class SubmissionService @Inject()(
 )(implicit ec: ExecutionContext) extends Logging {
 
   // submitting twice returns the first reference and doesn't send again
-  def submit(answers: UserAnswers)(implicit hc: HeaderCarrier): Future[Either[String, String]] =
+  def submit(answers: UserAnswers, userLang: Lang = Lang("en"))(implicit hc: HeaderCarrier): Future[Either[String, String]] =
     answers.get(SubmissionReferencePage) match {
       case Some(existing) => Future.successful(Right(existing))
       case None =>
         val reference = referenceGenerator.generate()
-        payloadBuilder.build(reference, answers) match {
+        payloadBuilder.build(reference, answers, userLang) match {
           case Left(errors) =>
             logger.error(s"[SubmissionService][submit] Could not build the submission for reference $reference: ${errors.mkString("; ")}")
             Future.successful(Left(errors.mkString("; ")))

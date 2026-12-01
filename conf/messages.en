@@ -439,6 +439,8 @@ reviewOverview.informal.examples.1    = Addresses of up to 5 similar homes in a 
 reviewOverview.informal.examples.2    = The homes can be either in the same street or estate, or in the same village or area.
 reviewOverview.informal.examples.3    = The price your home or similar homes sold for between 1 April 2001 and 31 March 2005.
 reviewOverview.informal.afterDecision = The decision is final, and you cannot ask for another review.
+reviewOverview.merged.intro            = You have told us that the property has been merged with one or more other properties to make a larger property.
+reviewOverview.split.intro             = You have told us that the property has been split into two or more separate properties to make smaller properties.
 reviewOverview.deletion.title           = Asking for a formal review
 reviewOverview.deletion.intro           = You have told us that there have been changes made to your home or significant changes made in the local area that affect the value of your home.
 reviewOverview.deletion.description     = This means that you can ask for a formal review of your Council Tax band. This is also known as a ''Formal Challenge'' or ''Making a Proposal''.
@@ -553,7 +555,7 @@ whatHasChanged.title                 = What has changed?
 whatHasChanged.heading               = What has changed?
 whatHasChanged.hint                  = Provide as much detail as possible.
 whatHasChanged.error.required        = Enter what has changed
-whatHasChanged.error.maxLength       = Enter what has changed
+whatHasChanged.error.maxLength       = Enter 5,000 characters or less
 whatHasChanged.checkYourAnswersLabel = Details of what has changed
 whatHasChanged.change.hidden         = details of what has changed
 

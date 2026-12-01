@@ -135,6 +135,8 @@ class RequestCouncilTaxBandReviewControllerSpec extends SpecBase with MockitoSug
         val captor = org.mockito.ArgumentCaptor.forClass(classOf[models.audit.ChallengeStartedAuditEvent])
         org.mockito.Mockito.verify(mockAuditService).auditChallengeStarted(captor.capture())(any())
         captor.getValue.property mustBe Some(property)
+        // not signed in: the session id is not a user id, so it is sent blank
+        captor.getValue.userId mustBe ""
       }
     }
 

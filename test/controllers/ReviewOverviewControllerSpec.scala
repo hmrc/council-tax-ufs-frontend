@@ -18,7 +18,7 @@ package controllers
 
 import base.SpecBase
 import config.FrontendAppConfig
-import models.{NormalMode, ReasonForReview, UserAnswers, deletionOptions, noticeAlteration, scenarioResponsible}
+import models.{NormalMode, PropertySplitOrMerge, ReasonForReview, UserAnswers, deletionOptions, noticeAlteration, scenarioResponsible}
 import pages.{ReasonForReviewPage, deletionOptionsPage, noticeAlterationPage, scenarioResponsiblePage}
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.test.FakeRequest
@@ -212,6 +212,23 @@ class ReviewOverviewControllerSpec extends SpecBase {
         val result = route(application, FakeRequest(GET, routes.ReviewOverviewController.continueToLogin("deletion").url)
           .withSession("sessionId" -> userAnswersId)).value
         redirectLocation(result).value mustBe routes.PropertyChangeDetailsController.onPageLoad(NormalMode).url
+      }
+    }
+
+    "must word the formal review for what was merged or split, and not as a band challenge of less than 6 months" in {
+      Seq(
+        PropertySplitOrMerge.Merged -> "the property has been merged with one or more other properties to make a larger property",
+        PropertySplitOrMerge.Split  -> "the property has been split into two or more separate properties to make smaller properties"
+      ).foreach { case (choice, intro) =>
+        val answers     = mergedAnswers.set(pages.PropertySplitOrMergePage, choice).success.value
+        val application = applicationBuilder(userAnswers = Some(answers)).build()
+
+        running(application) {
+          val html = contentAsString(route(application, FakeRequest(GET, routes.ReviewOverviewController.formalReview().url)).value)
+          html must include(intro)
+          html must not include "6 months"
+          html must include("your home is deleted from the Council Tax list")
+        }
       }
     }
 

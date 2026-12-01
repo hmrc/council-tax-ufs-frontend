@@ -274,6 +274,35 @@ class CheckYourAnswersControllerSpec extends SpecBase with SummaryListFluency {
       }
     }
 
+    "must submit in the language the user is using when they confirm, not the one they used earlier" in {
+      import org.mockito.ArgumentMatchers.{any, eq => eqTo}
+      import org.mockito.Mockito.{verify, when}
+      import play.api.http.HeaderNames
+      import play.api.mvc.Cookie
+
+      val answers = emptyUserAnswers
+        .set(pages.ReasonForReviewPage, ReasonForReview.Bandiswrong).success.value
+        .set(pages.scenarioResponsiblePage, scenarioResponsible.Morethan).success.value
+        .set(pages.noticeAlterationPage, noticeAlteration.No).success.value
+        .set(pages.WhyBandIsWrongPage, "Neighbours are in a lower band").success.value
+        .set(pages.WhichBandPage, WhichBand.Bandc).success.value
+
+      Seq("cy", "en").foreach { code =>
+        val submission = org.scalatestplus.mockito.MockitoSugar.mock[services.SubmissionService]
+        when(submission.submit(any(), any())(any())).thenReturn(scala.concurrent.Future.successful(Right("REF")))
+        val application = applicationBuilder(userAnswers = Some(answers))
+          .overrides(play.api.inject.bind[services.SubmissionService].toInstance(submission)).build()
+
+        running(application) {
+          // the language cookie is what the Welsh/English toggle changes, so it holds the language chosen last
+          val request = FakeRequest(POST, routes.CheckYourAnswersController.onSubmit(Journey.Challenge).url)
+            .withCookies(Cookie("PLAY_LANG", code))
+          status(route(application, request).value) mustEqual SEE_OTHER
+          verify(submission).submit(any(), eqTo(play.api.i18n.Lang(code)))(any())
+        }
+      }
+    }
+
     "must return to check your answers with an error, keeping the answers, when the submission fails" in {
       val answers = emptyUserAnswers
         .set(pages.ReasonForReviewPage, ReasonForReview.Bandiswrong).success.value

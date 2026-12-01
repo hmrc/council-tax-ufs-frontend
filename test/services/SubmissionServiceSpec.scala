@@ -50,7 +50,7 @@ class SubmissionServiceSpec extends AsyncFreeSpec with Matchers with MockitoSuga
     val generator = mock[ReferenceGenerator]
     val repo      = mock[SessionRepository]
     when(generator.generate()).thenReturn("HDJ2123F")
-    when(builder.build(any(), any())).thenAnswer(inv => Right(payload(inv.getArgument[String](0))))
+    when(builder.build(any(), any(), any())).thenAnswer(inv => Right(payload(inv.getArgument[String](0))))
     when(details.getLatestListEntry(eqTo("PROP-1"))(any())).thenReturn(Future.successful(listEntry))
     when(connector.submitEnquiry(any(), any(), any())(any())).thenReturn(Future.successful(result))
     when(repo.set(any())).thenReturn(Future.successful(true))
@@ -104,7 +104,7 @@ class SubmissionServiceSpec extends AsyncFreeSpec with Matchers with MockitoSuga
       val repo      = mock[SessionRepository]
       val details   = mock[PropertyDetailService]
       when(generator.generate()).thenReturn("HDJ2123F")
-      when(builder.build(any(), any())).thenReturn(Left(Seq("No answer for P01")))
+      when(builder.build(any(), any(), any())).thenReturn(Left(Seq("No answer for P01")))
       new SubmissionService(connector, details, builder, generator, repo, mock[config.FrontendAppConfig]).submit(answers).map { result =>
         result mustBe Left("No answer for P01")
         verify(connector, never()).submitEnquiry(any(), any(), any())(any())

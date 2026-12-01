@@ -22,8 +22,10 @@ import play.api.libs.json.{JsObject, Json, OWrites}
 /**
  * Detail for the `LanguageToggle` explicit audit event, sent when the user clicks English / Cymraeg.
  * Property fields sit at the top level of the detail, matching the live check-council-tax-band events.
- * `pageUrl` and `languageSelected` are always present; `userId`, `searchedPostcode` and `property` only when
+ * `pageUrl` and `languageSelected` are always present; `searchedPostcode` and `property` only when
  * already known in the session (empty values are left out of the JSON).
+ * `userId` is the internalId when signed in and blank when not, as for PropertySearch: the mdtp sessionId
+ * is not a user identifier.
  * `searchedPostcode` is what the user typed in their latest search (may be partial);
  * `property.postcode` is the selected property's own postcode, from the API.
  */

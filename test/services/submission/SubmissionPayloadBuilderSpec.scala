@@ -178,5 +178,34 @@ class SubmissionPayloadBuilderSpec extends JourneyFixtures {
       val extra   = payload.copy(propositions = payload.propositions :+ models.submission.QuestionAnswer("P09", "q", "a"))
       registry.identify(extra).isLeft mustBe true
     }
+
+    "language of the questions" - {
+      val welshUser = play.api.i18n.Lang("cy")
+      val inWales   = set(complete("J03"), PropertyCountryPage, "Wales")
+      val inEngland = set(complete("J03"), PropertyCountryPage, "England")
+
+      "must be Welsh for a property in Wales when the user is using Welsh" in {
+        val premise = builder.build("UFSJ30001EQ", inWales, welshUser).value.premises.head.premise
+        premise.question must not be "Have you received a Notice of Alteration within the last six months?"
+        premise.question mustBe app.injector.instanceOf[play.api.i18n.MessagesApi].preferred(Seq(welshUser))(
+          registry.select(inWales).value.premise.questionKey)
+      }
+
+      "must be English for a property in Wales when the user is using English" in {
+        builder.build("UFSJ30001EQ", inWales).value.premises.head.premise.question mustBe
+          "Have you received a Notice of Alteration within the last six months?"
+      }
+
+      "must be English for a property in England even when the user is using Welsh" in {
+        builder.build("UFSJ30001EQ", inEngland, welshUser).value.premises.head.premise.question mustBe
+          "Have you received a Notice of Alteration within the last six months?"
+      }
+
+      "must send what the user typed as entered, in either language" in {
+        val typed   = set(set(complete("J04.2"), UninhabitableDetailsPage, UninhabitableDetails.Other), UninhabitableDetailsOtherPage, "Condemned")
+        val welsh   = set(typed, PropertyCountryPage, "Wales")
+        builder.build("UFSJ30001EQ", welsh, welshUser).value.premises.head.information.find(_.code == "I07").value.answer mustBe "Condemned"
+      }
+    }
   }
 }

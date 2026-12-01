@@ -37,6 +37,16 @@ class LanguageSwitchControllerSpec extends SpecBase with MockitoSugar {
 
   "LanguageSwitchController" - {
 
+    "must be the controller behind the English / Cymraeg links in the page header, so toggling is audited" in {
+      val application = applicationBuilder().build()
+
+      running(application) {
+        val html = contentAsString(route(application, FakeRequest(GET, routes.PostcodeSearchController.onPageLoad(models.NormalMode).url)).value)
+        // the header links come from play-frontend-hmrc, which points them at /hmrc-frontend/language/:lang
+        html must include(routes.LanguageSwitchController.switchToLanguage("cy").url)
+      }
+    }
+
     "must fall back to the index page" in {
       val application = applicationBuilder().build()
 
@@ -93,7 +103,7 @@ class LanguageSwitchControllerSpec extends SpecBase with MockitoSugar {
 
         status(result) mustEqual SEE_OTHER
         verify(audit, org.mockito.Mockito.timeout(2000)).auditLanguageToggle(eqTo(LanguageToggleAuditEvent(
-          Some("session-1"), "/council-tax-ufs/property/127f4202", "cy", Some("M4 4AY"), Some(property))))(any())
+          Some(""), "/council-tax-ufs/property/127f4202", "cy", Some("M4 4AY"), Some(property))))(any())
       }
     }
 
@@ -108,10 +118,10 @@ class LanguageSwitchControllerSpec extends SpecBase with MockitoSugar {
 
         status(result) mustEqual SEE_OTHER
         redirectLocation(result).value mustEqual "/council-tax-ufs/postcode-search"
-        // bootstrap's SessionIdFilter gives every request a session id, so there is always a user id
+        // not signed in, so the mdtp sessionId is not a user id: sent blank, as for PropertySearch
         val captor = org.mockito.ArgumentCaptor.forClass(classOf[LanguageToggleAuditEvent])
         verify(audit, org.mockito.Mockito.timeout(2000)).auditLanguageToggle(captor.capture())(any())
-        captor.getValue.userId mustBe defined
+        captor.getValue.userId mustBe Some("")
         captor.getValue.copy(userId = None) mustBe LanguageToggleAuditEvent(None, "/council-tax-ufs/postcode-search", "en", None, None)
       }
     }
@@ -135,7 +145,7 @@ class LanguageSwitchControllerSpec extends SpecBase with MockitoSugar {
         status(route(application, request).value) mustEqual SEE_OTHER
 
         verify(audit, org.mockito.Mockito.timeout(2000)).auditLanguageToggle(eqTo(LanguageToggleAuditEvent(
-          Some("session-1"), "/council-tax-ufs/search-results", "cy", Some("CF14"), None)))(any())
+          Some(""), "/council-tax-ufs/search-results", "cy", Some("CF14"), None)))(any())
       }
     }
 
