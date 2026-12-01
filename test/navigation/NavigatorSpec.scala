@@ -746,7 +746,7 @@ class NavigatorSpec extends SpecBase {
         PropertySplitOrMerge.values.foreach { choice =>
           val answers = splitMerge(Some(choice))
           next(PropertySplitOrMergePage, answers) mustBe routes.ReviewOverviewController.formalReview()
-          navigator.changesReviewType(answers) mustBe Some(ReviewType.SplitOrMerge)
+          navigator.changesReviewType(answers) mustBe Some(if (choice == PropertySplitOrMerge.Merged) ReviewType.Merged else ReviewType.Split)
           next(FormalReviewPage, answers) mustBe routes.PropertyChangeDetailsController.onPageLoad(NormalMode)
         }
       }
@@ -768,7 +768,8 @@ class NavigatorSpec extends SpecBase {
         back(PropertyChangeDatePage, answers) mustBe routes.PropertyChangeDetailsController.onPageLoad(NormalMode)
         back(AddressChangedPage, answers) mustBe routes.PropertyChangeDateController.onPageLoad(NormalMode)
         back(ContactDetailsPage, answers) mustBe routes.AddressChangedController.onPageLoad(NormalMode)
-        navigator.reviewOverviewBackLink(ReviewType.SplitOrMerge, Some(answers)) mustBe routes.PropertySplitOrMergeController.onPageLoad(NormalMode)
+        navigator.reviewOverviewBackLink(ReviewType.Merged, Some(answers)) mustBe routes.PropertySplitOrMergeController.onPageLoad(NormalMode)
+        navigator.reviewOverviewBackLink(ReviewType.Split, Some(answers)) mustBe routes.PropertySplitOrMergeController.onPageLoad(NormalMode)
       }
 
       "must not go past the split or merge question until it is answered" in {

@@ -440,6 +440,8 @@ reviewOverview.informal.examples.1    = cyfeiriadau hyd at 5 cartref tebyg sydd 
 reviewOverview.informal.examples.2    = gall y cartrefi fod naill ai yn yr un stryd neu ystâd, neu yn yr un pentref neu ardal os ydych yn byw yng nghefn gwlad.
 reviewOverview.informal.examples.3    = y pris y gwerthwyd eich cartref neu gartrefi tebyg amdano rhwng 1 Ebrill 2001 a 31 Mawrth 2005.
 reviewOverview.informal.afterDecision = Mae’r penderfyniad yn derfynol, a dydych chi ddim yn gallu gofyn am adolygiad arall.
+reviewOverview.merged.intro            = Rydych wedi dweud wrthym fod yr eiddo wedi’i gyfuno ag un eiddo arall neu fwy i greu eiddo mwy.
+reviewOverview.split.intro             = Rydych wedi dweud wrthym fod yr eiddo wedi’i rannu’n ddau eiddo ar wahân neu fwy i greu eiddo llai.
 reviewOverview.deletion.title = Gofyn am adolygiad ffurfiol
 reviewOverview.deletion.description = Mae hyn yn golygu eich bod yn gallu gofyn am adolygiad ffurfiol o’ch band Treth Gyngor. Enw arall am hyn ydy ‘Her Ffurfiol’ neu ‘Gwneud Cynnig’.
 reviewOverview.deletion.table.heading = Sut mae adolygiad ffurfiol yn gweithio
@@ -524,7 +526,7 @@ whatHasChanged.title                 = Beth sydd wedi newid?
 whatHasChanged.heading               = Beth sydd wedi newid?
 whatHasChanged.hint                  = Rhowch gymaint o wybodaeth â phosibl.
 whatHasChanged.error.required        = Nodwch beth sydd wedi newid
-whatHasChanged.error.maxLength       = Nodwch beth sydd wedi newid
+whatHasChanged.error.maxLength       = Nodwch 5,000 o gymeriadau neu lai
 
 # --- whenDidChangeHappen ---
 whenDidChangeHappen.title              = Pryd ddigwyddodd y newid hwn?

@@ -24,6 +24,7 @@
 @(reviewType: ReviewType, backLinkUrl: String)(implicit request: Request[_], messages: Messages)
 
 @messagePrefix = @{ s"reviewOverview.${reviewType.messageKey}" }
+@introKey = @{ reviewType.introKey.getOrElse(s"$messagePrefix.intro") }
 @* a review type can give its own decisions (and any number of examples); otherwise the shared three apply *@
 @decisionPrefix = @{ if (messages.isDefinedAt(s"$messagePrefix.decision.intro")) s"$messagePrefix.decision" else "reviewOverview.decision" }
 @numbered(prefix: String) = @{ (1 to 6).filter(index => messages.isDefinedAt(s"$prefix.$index")) }
@@ -44,7 +45,7 @@
 @layout(backLinkUrl = Some(backLinkUrl), pageTitle = titleNoForm(messages(s"$messagePrefix.title")),fullWidth = true) {
   <h1 class="govuk-heading-xl">@messages(s"$messagePrefix.title")</h1>
 
-  <p class="govuk-body">@Html(messages(s"$messagePrefix.intro"))</p>
+  <p class="govuk-body">@Html(messages(introKey))</p>
   <p class="govuk-body">@Html(messages(s"$messagePrefix.description"))</p>
 
   <div class="govuk-inset-text">

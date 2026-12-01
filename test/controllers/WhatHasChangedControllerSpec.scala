@@ -115,7 +115,7 @@ class WhatHasChangedControllerSpec extends SpecBase with MockitoSugar {
         val result  = route(application, request).value
 
         status(result) mustBe BAD_REQUEST
-        contentAsString(result) must include("Enter what has changed")
+        contentAsString(result) must include("Enter 5,000 characters or less")
       }
     }
   }

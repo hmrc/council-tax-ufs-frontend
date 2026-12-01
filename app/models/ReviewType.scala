@@ -16,7 +16,7 @@
 
 package models
 
-enum ReviewType(val messageKey: String, val continueRoute: String) {
+enum ReviewType(val messageKey: String, val continueRoute: String, val introKey: Option[String] = None) {
   case Formal   extends ReviewType("formal", "formal")
   case Informal extends ReviewType("informal", "informal")
   // formal review wording for changes to the property or local area
@@ -29,6 +29,7 @@ enum ReviewType(val messageKey: String, val continueRoute: String) {
   case Reno extends ReviewType("reno", "reno")
   // formal review wording for a property that has been partly demolished
   case PartDemo extends ReviewType("partdemo", "partdemo")
-  // a merged or split property uses the general formal review wording, then carries on like the other changes
-  case SplitOrMerge extends ReviewType("formal", "deletion")
+  // a merged or split property uses the changes wording, with its own opening line saying what was merged or split
+  case Merged extends ReviewType("deletion", "deletion", Some("reviewOverview.merged.intro"))
+  case Split  extends ReviewType("deletion", "deletion", Some("reviewOverview.split.intro"))
 }
