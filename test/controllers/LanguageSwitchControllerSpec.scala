@@ -37,6 +37,16 @@ class LanguageSwitchControllerSpec extends SpecBase with MockitoSugar {
 
   "LanguageSwitchController" - {
 
+    "must be the controller behind the English / Cymraeg links in the page header, so toggling is audited" in {
+      val application = applicationBuilder().build()
+
+      running(application) {
+        val html = contentAsString(route(application, FakeRequest(GET, routes.PostcodeSearchController.onPageLoad(models.NormalMode).url)).value)
+        // the header links come from play-frontend-hmrc, which points them at /hmrc-frontend/language/:lang
+        html must include(routes.LanguageSwitchController.switchToLanguage("cy").url)
+      }
+    }
+
     "must fall back to the index page" in {
       val application = applicationBuilder().build()
 
