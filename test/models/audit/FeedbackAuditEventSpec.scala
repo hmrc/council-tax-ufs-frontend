@@ -44,7 +44,7 @@ class FeedbackAuditEventSpec extends AnyFreeSpec with Matchers {
         "CTUFS-challenge" -> "CTUFS-challenge",
         "CTUFS-inpage"    -> "CTUFS-inpage",
         "CTUFS-logout"    -> "CTUFS-logout",
-        "CTUFS-padupdate" -> "CTUFS-propupdate"
+        "CTUFS-padupdate" -> "CTUFS-padupdate"
       )
     }
 

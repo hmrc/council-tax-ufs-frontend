@@ -53,7 +53,7 @@ class FrontendAppConfigSpec extends SpecBase {
       config.feedbackUrl(models.FeedbackOrigin.Challenge) must endWith("/feedback/CTUFS-challenge")
       config.feedbackUrl(models.FeedbackOrigin.InPage) must endWith("/feedback/CTUFS-inpage")
       config.feedbackUrl(models.FeedbackOrigin.Logout) must endWith("/feedback/CTUFS-logout")
-      config.feedbackUrl(models.FeedbackOrigin.PadUpdate) must endWith("/feedback/CTUFS-propupdate")
+      config.feedbackUrl(models.FeedbackOrigin.PadUpdate) must endWith("/feedback/CTUFS-padupdate")
     }
 
     "must expose the english and welsh languages" in withConfig { config =>

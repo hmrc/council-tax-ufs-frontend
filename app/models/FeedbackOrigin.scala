@@ -19,13 +19,12 @@ package models
 /**
  * Where a user came from when going to the HMRC feedback service. `tag` is the origin tag recorded in the
  * audit event; `path` is the last segment of the feedback link, https://www.tax.service.gov.uk/feedback/<path>.
- * Padupdate's link path is propupdate while its tag is padupdate, as written in the ticket's table.
  */
 enum FeedbackOrigin(val tag: String, val path: String) {
   case Challenge extends FeedbackOrigin("CTUFS-challenge", "CTUFS-challenge")
   case InPage    extends FeedbackOrigin("CTUFS-inpage", "CTUFS-inpage")
   case Logout    extends FeedbackOrigin("CTUFS-logout", "CTUFS-logout")
-  case PadUpdate extends FeedbackOrigin("CTUFS-padupdate", "CTUFS-propupdate")
+  case PadUpdate extends FeedbackOrigin("CTUFS-padupdate", "CTUFS-padupdate")
 }
 
 object FeedbackOrigin {
