@@ -49,15 +49,11 @@ class FrontendAppConfigSpec extends SpecBase {
       }
     }
 
-    "feedbackUrl must carry the service name and the current page as the back url" in withConfig { config =>
-      val url = config.feedbackUrl(FakeRequest(GET, "/council-tax-ufs/page"))
-
-      url must include("/contact/beta-feedback?service=council-tax-ufs-frontend")
-      url must endWith(s"backUrl=${config.host}/council-tax-ufs/page")
-    }
-
-    "exitSurveyUrl must end with the service feedback path" in withConfig { config =>
-      config.exitSurveyUrl must endWith("/feedback/council-tax-ufs-frontend")
+    "feedbackUrl must end with the origin's feedback path" in withConfig { config =>
+      config.feedbackUrl(models.FeedbackOrigin.Challenge) must endWith("/feedback/CTUFS-challenge")
+      config.feedbackUrl(models.FeedbackOrigin.InPage) must endWith("/feedback/CTUFS-inpage")
+      config.feedbackUrl(models.FeedbackOrigin.Logout) must endWith("/feedback/CTUFS-logout")
+      config.feedbackUrl(models.FeedbackOrigin.PadUpdate) must endWith("/feedback/CTUFS-padupdate")
     }
 
     "must expose the english and welsh languages" in withConfig { config =>

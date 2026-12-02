@@ -546,8 +546,8 @@ localAreaChanges.error.required  = Nodwch fanylion y newidiadau
 
 # --- localAreaChangesDate ---
 localAreaChangesDate.error.required.all = Nodwch y dyddiad y digwyddodd y newidiadau
-localAreaChangesDate.error.required.two = Nodwch y dyddiad y digwyddodd y newidiadau
-localAreaChangesDate.error.required     = Nodwch y dyddiad y digwyddodd y newidiadau
+localAreaChangesDate.error.required.two = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
+localAreaChangesDate.error.required     = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
 localAreaChangesDate.error.invalid      = Nodwch ddyddiad go iawn
 localAreaChangesDate.error.future       = Mae’n rhaid i’r dyddiad fod yn heddiw neu yn y gorffennol
 
@@ -993,16 +993,16 @@ propertyMergedDate.heading               = Pryd cafodd y gwaith i uno eich eiddo
 propertyMergedDate.hint                  = Er enghraifft, os cafodd y gwaith ei gwblhau ar 27 Ebrill 2025, nodwch 27 4 2025.
 propertyMergedDate.checkYourAnswersLabel = Pryd cafodd y gwaith i uno eich eiddo ei gwblhau
 propertyMergedDate.error.required.all    = Nodwch ddyddiad cwblhau’r cyfuno eiddo
-propertyMergedDate.error.required.two    = Rhaid i’r dyddiad y cafodd y gwaith ei gwblhau gynnwys {0} a {1}
-propertyMergedDate.error.required        = Rhaid i’r dyddiad y cafodd y gwaith ei gwblhau gynnwys {0}
-propertyMergedDate.error.invalid         = Nodwch ddyddiad go iawn
-propertyMergedDate.error.future          = Mae’n rhaid i’r dyddiad fod yn heddiw neu yn y gorffennol
+propertyMergedDate.error.required.two    = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
+propertyMergedDate.error.required        = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
+propertyMergedDate.error.invalid         = Rhowch ddyddiad cywir
+propertyMergedDate.error.future          = Rhaid i’r dyddiad fod yn ddyddiad heddiw neu’n ddyddiad yn y gorffennol
 propertyMergedDate.change.hidden         = pryd cafodd y gwaith i uno eich eiddo ei gwblhau
 
 # --- propertySplitDetails ---
-propertySplitDetails.title                  = Sut mae’r eiddo wedi’i rannu?
-propertySplitDetails.heading                = Sut mae’r eiddo wedi’i rannu?
-propertySplitDetails.hint                   = Er enghraifft, mae eich cartref wedi’i rannu’n ddwy fflat neu fwy. Rhowch gymaint o fanylion â phosibl.
+propertySplitDetails.title                  = Sut mae eich eiddo wedi ei rannu?
+propertySplitDetails.heading                = Sut mae eich eiddo wedi ei rannu?
+propertySplitDetails.hint                   = Rhowch fanylion y cyfeiriadau newydd ar ôl y rhannu. Er enghraifft, mae 1 Stryd Fawr wedi dod yn 1A Stryd Fawr ac 1B Stryd Fawr.
 propertySplitDetails.checkYourAnswersLabel  = Sut mae’r eiddo wedi’i rannu
 propertySplitDetails.error.required         = Nodwch fanylion gwahanu’r eiddo
 propertySplitDetails.error.maxLength        = Nodwch 5,000 o gymeriadau neu lai
@@ -1014,10 +1014,10 @@ propertySplitDate.heading               = Pryd cafodd y gwaith i rannu eich cart
 propertySplitDate.hint                  = Er enghraifft, os cafodd y gwaith ei gwblhau ar 27 Ebrill 2025, rhowch 27 4 2025.
 propertySplitDate.checkYourAnswersLabel = Pryd cafodd y gwaith i rannu eich cartref ei gwblhau
 propertySplitDate.error.required.all    = Nodwch ddyddiad gwahanu’r eiddo
-propertySplitDate.error.required.two    = Rhaid i’r dyddiad y cafodd y gwaith ei gwblhau gynnwys {0} a {1}
-propertySplitDate.error.required        = Rhaid i’r dyddiad y cafodd y gwaith ei gwblhau gynnwys {0}
-propertySplitDate.error.invalid         = Nodwch ddyddiad go iawn
-propertySplitDate.error.future          = Mae’n rhaid i’r dyddiad fod yn heddiw neu yn y gorffennol
+propertySplitDate.error.required.two    = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
+propertySplitDate.error.required        = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
+propertySplitDate.error.invalid         = Rhowch ddyddiad cywir
+propertySplitDate.error.future          = Rhaid i’r dyddiad fod yn ddyddiad heddiw neu’n ddyddiad yn y gorffennol
 propertySplitDate.change.hidden         = pryd cafodd y gwaith i rannu eich cartref ei gwblhau
 
 ##############################################################################
@@ -1155,7 +1155,7 @@ businessParts.checkYourAnswersLabel = Parts of the home used for business
 businessParts.change.hidden         = Parts of the home used for business
 businessDate.checkYourAnswersLabel = Date the home changed to business use
 businessDate.change.hidden         = Date the home changed to business use
-propertyMergedDate.error.minimum = Rhaid i’r dyddiad fod rhwng 1 Ebrill 1993 a heddiw
-propertySplitDate.error.minimum = Rhaid i’r dyddiad fod rhwng 1 Ebrill 1993 a heddiw
+propertyMergedDate.error.minimum = Rhaid i’r dyddiad fod ar ôl 1 Ebrill 1993
+propertySplitDate.error.minimum = Rhaid i’r dyddiad fod ar ôl 1 Ebrill 1993
 checkYourAnswers.submissionError.title = Roedd problem wrth anfon eich cais
 checkYourAnswers.submissionError.body = Nid yw eich cais wedi cael ei anfon ac mae eich atebion wedi cael eu cadw. Dewiswch ''Cadarnhau ac anfon'' i roi cynnig arall arni.
