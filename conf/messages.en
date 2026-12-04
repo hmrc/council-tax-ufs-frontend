@@ -137,6 +137,10 @@ noResults.cannotFind.check          = Check the details you have entered are cor
 noResults.cannotFind.otherOptions   = other search options
 noResults.contactCouncil            = Contact your local council
 noResults.contactCouncilDescription = if you still cannot find your property. They will provide the Valuation Office with the information they need to allocate a Council Tax band.
+noResultsReference.title            = No results
+noResultsReference.heading          = No results
+noResultsReference.check            = Check the details you have entered are correct.
+noResultsReference.contactCouncil   = Contact your local council if you still cannot find your property. They will provide the Valuation Office with the information they need to allocate a Council Tax band.
 
 # --- advancedPropertySearch ---
 # Advance Search
@@ -147,8 +151,6 @@ advancedPropertySearch.street                              = Street (optional)
 advancedPropertySearch.townOrCity                          = Town or city (optional)
 advancedPropertySearch.postcode                            = Postcode
 advancedPropertySearch.checkYourAnswersLabel               = Advanced property search
-advancedPropertySearch.error.propertyNameOrNumber.required = Enter property name or number
-advancedPropertySearch.error.street.required               = Enter street
 advancedPropertySearch.error.propertyNameOrNumber.length   = Property name or number must be 80 characters or fewer
 advancedPropertySearch.error.street.length                 = Street must be 80 characters or fewer
 advancedPropertySearch.propertyNameOrNumber.change.hidden  = property name or number
@@ -169,7 +171,8 @@ advancedPropertySearch.error.postcode.required             = Enter a postcode, l
 advancedPropertySearch.error.postcode.length               = Enter a real postcode
 advancedPropertySearch.error.postcode.invalid              = Enter a real postcode
 advancedPropertySearch.error.townOrCity.length             = Town must be 80 characters or fewer
-advancedPropertySearch.error.laReferenceNumber.length      = Local authority reference number must be 20 characters or fewer
+advancedPropertySearch.error.townOrCity.minLength          = The town must have at least 3 characters
+advancedPropertySearch.error.laReferenceNumber.length      = Enter a Local Authority Reference Number using 20 characters or less
 advancedPropertySearch.localAuthority.default              = Choose an option
 advancedPropertySearch.councilTaxBand.allBands             = All bands
 advancedPropertySearch.councilTaxBand.A                    = A

@@ -96,7 +96,7 @@ class BridgeIntegrationConnectorSpec
           .withQueryParam("councilTaxBand", equalTo("D"))
           .withQueryParam("bandStatus", equalTo("Current"))
           .withQueryParam("localAuthority", equalTo("6815"))
-          .withQueryParam("laReferenceNumber", equalTo("REF"))
+          .withQueryParam("localAuthorityReferenceNumber", equalTo("REF"))
           .withQueryParam("courtCode", equalTo("R"))
           .withQueryParam("propertyUse", equalTo("C"))
       )

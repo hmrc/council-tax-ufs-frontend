@@ -99,10 +99,13 @@ class SubmissionPayloadBuilderSpec extends JourneyFixtures {
 
       (json \ "submissionId").as[String] mustBe "UFSJ30001EQ"
       (json \ "files").as[Seq[JsObject]] mustBe empty
-      (json \ "product" \ "person" \ "communications" \ "forenames").as[String] mustBe "John"
+      (json \ "product" \ "person" \ "communications" \ "taxPayerFirstName").as[String] mustBe "John"
+      (json \ "product" \ "person" \ "communications" \ "taxPayerCapacity" \ "code").as[String] mustBe "TXP"
+      (json \ "product" \ "person" \ "communications" \ "repCapacity").as[JsObject] mustBe Json.obj("code" -> "REP", "meaning" -> "")
+      (json \ "product" \ "person" \ "communications" \ "repFirstName").toOption mustBe None
       (json \ "product" \ "person" \ "customerCapacity" \ "code").as[String] mustBe "TXP"
+      (json \ "product" \ "person" \ "taxPayerCapacity" \ "code").as[String] mustBe "TXP"
       (json \ "product" \ "person" \ "capacity").toOption mustBe None
-      (json \ "product" \ "person" \ "taxPayerCapacity").toOption mustBe None
       (json \ "product" \ "relationship" \ "class" \ "code").as[String] mustBe "COUNCIL_TAX"
       (json \ "premises" \ 0 \ "unique_statutory_ref").as[String] mustBe "J03"
       Json.parse((json \ "premises" \ 0 \ "statements" \ 0 \ "text").as[String]) mustBe
@@ -112,19 +115,49 @@ class SubmissionPayloadBuilderSpec extends JourneyFixtures {
       (json \ "proposition" \ 0 \ "alterations").as[Seq[String]].size mustBe 1
     }
 
-    "must send the council tax payer only when acting for them" in {
+    "must send the user as the council tax payer, and as the rep only when acting for the payer" in {
       val payer = CouncilTaxPayerDetails("Jane", "Smith", "jane@example.com")
       val self  = build(set(complete("J02"), CouncilTaxPayerDetailsPage, payer)).value.communications
-      self.councilTaxPayerFirstName mustBe None
+      self.taxPayerFirstName mustBe Some("John")
+      self.taxPayerContactPreference mustBe Some("EMAIL")
+      self.taxPayerContactAddress mustBe Some("1 High Street, London, SW1A 1AA")
+      self.repFirstName mustBe None
 
       val acting = build(set(set(complete("J02"), CouncilTaxPayerDetailsPage, payer), CouncilTaxResponsiblePage, CouncilTaxResponsible.ActingFor)).value.communications
-      acting.councilTaxPayerFirstName mustBe Some("Jane")
-      acting.councilTaxPayerEmail mustBe Some("jane@example.com")
-      acting.councilTaxPayerContactPreference mustBe Some("EMAIL")
-      acting.councilTaxPayerContactAddress mustBe Some("1 High Street, London, SW1A 1AA")
+      acting.taxPayerFirstName mustBe Some("Jane")
+      acting.taxPayerLastName mustBe Some("Smith")
+      acting.taxPayerEmail mustBe Some("jane@example.com")
+      acting.taxPayerContactPreference mustBe None
+      acting.taxPayerContactAddress mustBe None
+      acting.repFirstName mustBe Some("John")
+      acting.repContactPreference mustBe Some("EMAIL")
+      acting.repContactAddress mustBe Some("1 High Street, London, SW1A 1AA")
 
       val actingJson = Json.toJson(build(set(set(complete("J02"), CouncilTaxPayerDetailsPage, payer), CouncilTaxResponsiblePage, CouncilTaxResponsible.ActingFor)).value)
-      (actingJson \ "product" \ "person" \ "taxPayerCapacity" \ "code").as[String] mustBe "TXP"
+      (actingJson \ "product" \ "person" \ "communications" \ "repFirstName").as[String] mustBe "John"
+      (actingJson \ "product" \ "person" \ "communications" \ "taxPayerFirstName").as[String] mustBe "Jane"
+    }
+
+    "must send all captured contact information regardless of the preferred contact method" in {
+      val full = ContactDetails(
+        "John", "Smith", Some("john@example.com"), Some("01234 567890"),
+        Some("1 High Street"), Some("Flat 2"), Some("London"), Some("Greater London"), Some("SW1A 1AA"),
+        Set.empty
+      )
+
+      Seq(Set("email"), Set("phone"), Set("post"), Set("email", "phone", "post")).foreach { preference =>
+        val answers = complete("J02").set(ContactDetailsPage, full.copy(value = preference)).success.value
+        val comms   = (Json.toJson(build(answers).value) \ "product" \ "person" \ "communications").as[JsObject]
+
+        withClue(s"preference $preference: ") {
+          (comms \ "taxPayerFirstName").as[String] mustBe "John"
+          (comms \ "taxPayerLastName").as[String] mustBe "Smith"
+          (comms \ "taxPayerEmail").as[String] mustBe "john@example.com"
+          (comms \ "taxPayerTelephoneNumber").as[String] mustBe "01234 567890"
+          (comms \ "taxPayerContactAddress").as[String] mustBe "1 High Street, Flat 2, London, Greater London, SW1A 1AA"
+          (comms \ "taxPayerContactPreference").as[String] mustBe preference.toSeq.sorted.map(_.toUpperCase).mkString(",")
+        }
+      }
     }
 
     "must list the uploaded files, and none when the user has no evidence" in {

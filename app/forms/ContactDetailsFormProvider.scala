@@ -34,9 +34,6 @@ class ContactDetailsFormProvider @Inject() extends Mappings {
   private val phoneAllowedCharsRegex = """^[0-9\s\-\+\(\)]+$""".r
   private val postcodePattern = "^[A-Z]{1,2}[0-9][A-Z0-9]?( ?[0-9][A-Z]{2})?$".r
 
-  private def selectedMethods(data: Map[String, String]): Set[String] =
-    data.collect { case (k, v) if k.matches("""value\[\d+\]""") => v }.toSet
-
   // --- Name formatter: required, letters only, max 100, trimmed ---
   private def nameFormatter(requiredErrorKey: String, invalidErrorKey: String, lengthErrorKey: String): Formatter[String] =
     new Formatter[String] {
@@ -51,13 +48,12 @@ class ContactDetailsFormProvider @Inject() extends Mappings {
       override def unbind(key: String, value: String): Map[String, String] = Map(key -> value)
     }
 
-  // --- Email: conditional, format-checked, trimmed ---
-  private val conditionalEmailFormatter: Formatter[Option[String]] =
+  // --- Email: required regardless of contact preference, format-checked, trimmed ---
+  private val emailFormatter: Formatter[Option[String]] =
     new Formatter[Option[String]] {
       override def bind(key: String, data: Map[String, String]): Either[Seq[FormError], Option[String]] = {
-        val methods = selectedMethods(data)
-        val value   = data.get(key).map(_.trim).filter(_.nonEmpty)
-        if (methods.contains("email") && value.isEmpty)
+        val value = data.get(key).map(_.trim).filter(_.nonEmpty)
+        if (value.isEmpty)
           Left(Seq(FormError(key, "contactDetails.error.email.required")))
         else if (value.exists(v => !emailRegex.matches(v)))
           Left(Seq(FormError(key, "contactDetails.error.email.invalid")))
@@ -67,14 +63,13 @@ class ContactDetailsFormProvider @Inject() extends Mappings {
         Map(key -> value.getOrElse(""))
     }
 
-  // --- Phone: conditional, digits + common formatting chars, 10-15 digits ---
-  private val conditionalPhoneFormatter: Formatter[Option[String]] =
+  // --- Phone: required regardless of contact preference, digits + common formatting chars, 10-15 digits ---
+  private val phoneFormatter: Formatter[Option[String]] =
     new Formatter[Option[String]] {
       override def bind(key: String, data: Map[String, String]): Either[Seq[FormError], Option[String]] = {
-        val methods = selectedMethods(data)
-        val value   = data.get(key).map(_.trim).filter(_.nonEmpty)
+        val value = data.get(key).map(_.trim).filter(_.nonEmpty)
 
-        if (methods.contains("phone") && value.isEmpty)
+        if (value.isEmpty)
           Left(Seq(FormError(key, "contactDetails.error.phoneNumber.required")))
         else value match {
           case Some(v) if !phoneAllowedCharsRegex.matches(v) =>
@@ -91,14 +86,13 @@ class ContactDetailsFormProvider @Inject() extends Mappings {
         Map(key -> value.getOrElse(""))
     }
 
-  // --- Conditional text with max length (address line 1, town, postcode) ---
-  private def conditionalText(method: String, requiredErrorKey: String, lengthErrorKey: String, maxLength: Int = 80): Formatter[Option[String]] =
+  // --- Required text with max length (address line 1, town), regardless of contact preference ---
+  private def requiredText(requiredErrorKey: String, lengthErrorKey: String, maxLength: Int = 80): Formatter[Option[String]] =
     new Formatter[Option[String]] {
       override def bind(key: String, data: Map[String, String]): Either[Seq[FormError], Option[String]] = {
-        val methods = selectedMethods(data)
-        val value   = data.get(key).map(_.trim).filter(_.nonEmpty)
+        val value = data.get(key).map(_.trim).filter(_.nonEmpty)
 
-        if (methods.contains(method) && value.isEmpty) Left(Seq(FormError(key, requiredErrorKey)))
+        if (value.isEmpty) Left(Seq(FormError(key, requiredErrorKey)))
         else if (value.exists(_.length > maxLength)) Left(Seq(FormError(key, lengthErrorKey)))
         else Right(value)
       }
@@ -118,15 +112,14 @@ class ContactDetailsFormProvider @Inject() extends Mappings {
         Map(key -> value.getOrElse(""))
     }
 
-  // --- Postcode: conditional, min length, format-checked ---
-  private val conditionalPostcodeFormatter: Formatter[Option[String]] =
+  // --- Postcode: required regardless of contact preference, min length, format-checked ---
+  private val postcodeFormatter: Formatter[Option[String]] =
     new Formatter[Option[String]] {
       override def bind(key: String, data: Map[String, String]): Either[Seq[FormError], Option[String]] = {
-        val methods = selectedMethods(data)
-        val raw     = data.get(key).map(_.trim).filter(_.nonEmpty)
+        val raw        = data.get(key).map(_.trim).filter(_.nonEmpty)
         val normalised = raw.map(_.toUpperCase.replaceAll("""\s+""", " "))
 
-        if (methods.contains("post") && raw.isEmpty)
+        if (raw.isEmpty)
           Left(Seq(FormError(key, "contactDetails.error.postcode.required")))
         else normalised match {
           case Some(v) if v.replaceAll("""\s""", "").length < 5 =>
@@ -153,14 +146,14 @@ class ContactDetailsFormProvider @Inject() extends Mappings {
         "contactDetails.error.lastName.length"
       )),
 
-      "email"       -> of(conditionalEmailFormatter),
-      "phoneNumber" -> of(conditionalPhoneFormatter),
+      "email"       -> of(emailFormatter),
+      "phoneNumber" -> of(phoneFormatter),
 
-      "addressLine1" -> of(conditionalText("post", "contactDetails.error.addressLine1.required", "contactDetails.error.addressLine1.length")),
+      "addressLine1" -> of(requiredText("contactDetails.error.addressLine1.required", "contactDetails.error.addressLine1.length")),
       "addressLine2" -> of(optionalTextWithLength("contactDetails.error.addressLine2.length")),
-      "townOrCity"   -> of(conditionalText("post", "contactDetails.error.townOrCity.required", "contactDetails.error.townOrCity.length")),
+      "townOrCity"   -> of(requiredText("contactDetails.error.townOrCity.required", "contactDetails.error.townOrCity.length")),
       "county"       -> of(optionalTextWithLength("contactDetails.error.county.length")),
-      "postcode"     -> of(conditionalPostcodeFormatter),
+      "postcode"     -> of(postcodeFormatter),
 
       "value" -> set(text())
         .verifying("contactDetails.error.value.required", _.nonEmpty)

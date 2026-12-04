@@ -166,5 +166,21 @@ class AdvancedPropertySearchControllerSpec extends SpecBase with MockitoSugar {
         verify(mockAuditService, never()).auditPropertySearch(any())(any())
       }
     }
+
+    "must return a Bad Request with the length error when the local authority reference number is over 20 characters" in {
+      val application = applicationBuilder(userAnswers = Some(emptyUserAnswers)).build()
+
+      running(application) {
+        val body    = validBody.filterNot(_._1 == "laReferenceNumber") :+ ("laReferenceNumber" -> ("A" * 21))
+        val request = FakeRequest(POST, submitRoute).withSession(session).withFormUrlEncodedBody(body*)
+        val result  = route(application, request).value
+        val content = contentAsString(result)
+
+        status(result) mustEqual BAD_REQUEST
+        content must include(messages(application)("advancedPropertySearch.error.laReferenceNumber.length"))
+        // the rendered input must post under the same key the form validates
+        content must include("""name="laReferenceNumber"""")
+      }
+    }
   }
 }

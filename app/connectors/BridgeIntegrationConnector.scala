@@ -57,7 +57,7 @@ class BridgeIntegrationConnector @Inject()(
       "councilTaxBand" -> query.councilTaxBand,
       "bandStatus" -> query.bandStatus,
       "localAuthority" -> query.localAuthority,
-      "laReferenceNumber" -> query.localAuthorityReferenceNumber,
+      "localAuthorityReferenceNumber" -> query.localAuthorityReferenceNumber,
       "courtCode" -> query.courtCode,
       "propertyUse" -> query.propertyUse
     )

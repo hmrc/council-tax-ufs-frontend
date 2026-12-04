@@ -147,7 +147,7 @@ class JourneyRegistrySpec extends JourneyFixtures {
 
     def qa(code: String) = QuestionAnswer(code, "q", "a")
     def payload(premise: String, statements: Seq[String], information: Seq[String], propositions: Seq[String]) =
-      SubmissionPayload("ref", "d", Nil, models.submission.Communications("a", "b", None, None, None, None, None, None, None),
+      SubmissionPayload("ref", "d", Nil, models.submission.Communications(Some("a"), Some("b")),
         Seq(Premise(qa(premise), statements.map(qa), information.map(qa))), propositions.map(qa))
 
     "must tell journeys 5 and 6 apart by premise although they carry the same codes" in {
