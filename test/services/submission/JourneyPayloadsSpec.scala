@@ -120,7 +120,7 @@ class JourneyPayloadsSpec extends JourneyFixtures {
         val payload = builder.build("UFSJ30001EQ", complete(key)).value
         sent(payload).sortBy(_._1) mustBe questions.sortBy(_._1)
         payload.submissionId mustBe "UFSJ30001EQ"
-        payload.communications.forenames mustBe "John"
+        payload.communications.taxPayerFirstName mustBe Some("John")
       }
 
       s"$title must not be sent without the contact details" in {

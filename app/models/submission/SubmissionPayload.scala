@@ -27,16 +27,24 @@ final case class QuestionAnswer(code: String, question: String, answer: String) 
 
 final case class SubmissionFile(mimeType: String, label: String, pointer: Option[String])
 
+/** The people on the enquiry, as bridge-integration's `Communications` expects them.
+  *
+  * The council tax payer is always the main person. The rep is only set when the user is acting for the
+  * council tax payer; bridge-integration adds the representative as a second person only when `repFirstName` is set.
+  */
 final case class Communications(
-  forenames: String,
-  surname: String,
-  email: Option[String],
-  telephoneNumber: Option[String],
-  councilTaxPayerFirstName: Option[String],
-  councilTaxPayerLastName: Option[String],
-  councilTaxPayerEmail: Option[String],
-  councilTaxPayerContactPreference: Option[String],
-  councilTaxPayerContactAddress: Option[String]
+  taxPayerFirstName: Option[String],
+  taxPayerLastName: Option[String],
+  taxPayerEmail: Option[String] = None,
+  taxPayerTelephoneNumber: Option[String] = None,
+  taxPayerContactPreference: Option[String] = None,
+  taxPayerContactAddress: Option[String] = None,
+  repFirstName: Option[String] = None,
+  repLastName: Option[String] = None,
+  repEmail: Option[String] = None,
+  repTelephoneNumber: Option[String] = None,
+  repContactPreference: Option[String] = None,
+  repContactAddress: Option[String] = None
 )
 
 final case class Premise(premise: QuestionAnswer, statements: Seq[QuestionAnswer], information: Seq[QuestionAnswer])
@@ -81,27 +89,35 @@ object SubmissionPayload {
     )
   }
 
-  private def communicationsJson(c: Communications): JsObject =
-    Json.obj("forenames" -> c.forenames, "surname" -> c.surname) ++
-      JsObject(Seq(
-        c.email.map("email" -> JsString(_)),
-        c.telephoneNumber.map("telephone_number" -> JsString(_)),
-        c.councilTaxPayerFirstName.map("CouncilTaxPayerFirstName" -> JsString(_)),
-        c.councilTaxPayerLastName.map("CouncilTaxPayerLastName" -> JsString(_)),
-        c.councilTaxPayerEmail.map("CouncilTaxPayerEmail" -> JsString(_)),
-        c.councilTaxPayerContactPreference.map("CouncilTaxPayerContactPreference" -> JsString(_)),
-        c.councilTaxPayerContactAddress.map("CouncilTaxPayerContactAddress" -> JsString(_))
-      ).flatten)
+  private val repCapacity: JsObject = Json.obj("code" -> "REP", "meaning" -> "")
 
-  private def personJson(c: Communications): JsObject = {
-    val person = Json.obj(
-      "communications"   -> communicationsJson(c),
-      "customerCapacity" -> customerCapacity
+  private def communicationsJson(c: Communications): JsObject = {
+    def fields(entries: (String, Option[String])*): JsObject =
+      JsObject(entries.collect { case (key, Some(value)) => key -> JsString(value) })
+
+    Json.obj("repCapacity" -> repCapacity, "taxPayerCapacity" -> customerCapacity) ++ fields(
+      "repFirstName"              -> c.repFirstName,
+      "repLastName"               -> c.repLastName,
+      "repEmail"                  -> c.repEmail,
+      "repTelephoneNumber"        -> c.repTelephoneNumber,
+      "repContactPreference"      -> c.repContactPreference,
+      "repContactAddress"         -> c.repContactAddress,
+      "taxPayerFirstName"         -> c.taxPayerFirstName,
+      "taxPayerLastName"          -> c.taxPayerLastName,
+      "taxPayerEmail"             -> c.taxPayerEmail,
+      "taxPayerTelephoneNumber"   -> c.taxPayerTelephoneNumber,
+      "taxPayerContactPreference" -> c.taxPayerContactPreference,
+      "taxPayerContactAddress"    -> c.taxPayerContactAddress
     )
-
-    if (c.councilTaxPayerFirstName.isDefined) person ++ Json.obj("taxPayerCapacity" -> customerCapacity)
-    else person
   }
+
+  // bridge-integration takes the council tax payer's capacity from taxPayerCapacity, and they are always on the enquiry
+  private def personJson(c: Communications): JsObject =
+    Json.obj(
+      "communications"   -> communicationsJson(c),
+      "customerCapacity" -> customerCapacity,
+      "taxPayerCapacity" -> customerCapacity
+    )
 
   implicit val writes: OWrites[SubmissionPayload] = OWrites { p =>
     Json.obj(

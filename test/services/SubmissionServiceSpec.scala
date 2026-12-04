@@ -39,7 +39,7 @@ class SubmissionServiceSpec extends AsyncFreeSpec with Matchers with MockitoSuga
   private implicit val hc: HeaderCarrier = HeaderCarrier()
 
   private def payload(reference: String) =
-    SubmissionPayload(reference, "20261008T000000Z", Nil, Communications("A", "B", None, None, None, None, None, None, None), Nil, Nil)
+    SubmissionPayload(reference, "20261008T000000Z", Nil, Communications(Some("A"), Some("B")), Nil, Nil)
 
   private val answers = UserAnswers("id").set(PropertyIdPage, "PROP-1").success.value
 

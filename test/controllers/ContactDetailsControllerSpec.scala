@@ -44,7 +44,21 @@ class ContactDetailsControllerSpec extends SpecBase with MockitoSugar {
 
   val backLinkUrl = Some(routes.WhichBandController.onPageLoad(NormalMode).url)
 
-  val validAnswer = ContactDetails("John", "Smith", Some("john@example.com"), None, None, None, None, None, None, Set("email"))
+  val validAnswer = ContactDetails(
+    "John", "Smith", Some("john@example.com"), Some("01234 567890"),
+    Some("1 High Street"), None, Some("London"), None, Some("SW1A 1AA"), Set("email")
+  )
+
+  val validSubmission = Seq(
+    "firstName"    -> "John",
+    "lastName"     -> "Smith",
+    "email"        -> "john@example.com",
+    "phoneNumber"  -> "01234 567890",
+    "addressLine1" -> "1 High Street",
+    "townOrCity"   -> "London",
+    "postcode"     -> "SW1A 1AA",
+    "value[0]"     -> "email"
+  )
 
   val userAnswers = UserAnswers(userAnswersId).set(ContactDetailsPage, validAnswer).success.value
 
@@ -99,7 +113,7 @@ class ContactDetailsControllerSpec extends SpecBase with MockitoSugar {
       running(application) {
         val request =
           FakeRequest(POST, contactDetailsRoute)
-            .withFormUrlEncodedBody(("firstName", "John"), ("lastName", "Smith"), ("email", "john@example.com"), ("value[0]", "email"))
+            .withFormUrlEncodedBody(validSubmission: _*)
 
         val result = route(application, request).value
 
@@ -176,7 +190,7 @@ class ContactDetailsControllerSpec extends SpecBase with MockitoSugar {
       running(application) {
         val request =
           FakeRequest(POST, contactDetailsRoute)
-            .withFormUrlEncodedBody(("firstName", "John"), ("lastName", "Smith"), ("email", "john@example.com"), ("value[0]", "email"))
+            .withFormUrlEncodedBody(validSubmission: _*)
 
         val result = route(application, request).value
 

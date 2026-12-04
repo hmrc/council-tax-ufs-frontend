@@ -116,16 +116,32 @@ class SubmissionPayloadBuilder @Inject()(registry: JourneyRegistry, messagesApi:
       val address = Seq(contact.addressLine1, contact.addressLine2, contact.townOrCity, contact.county, contact.postcode)
         .flatten.filter(_.nonEmpty)
 
-      Communications(
-        forenames                        = contact.firstName,
-        surname                          = contact.lastName,
-        email                            = contact.email,
-        telephoneNumber                  = contact.phoneNumber,
-        councilTaxPayerFirstName         = payer.map(_.firstName),
-        councilTaxPayerLastName          = payer.map(_.lastName),
-        councilTaxPayerEmail             = payer.map(_.email),
-        councilTaxPayerContactPreference = Option(contact.value.toSeq.sorted.map(_.toUpperCase).mkString(",")).filter(_.nonEmpty),
-        councilTaxPayerContactAddress    = Option(address.mkString(", ")).filter(_.nonEmpty)
-      )
+      val preference = Option(contact.value.toSeq.sorted.map(_.toUpperCase).mkString(",")).filter(_.nonEmpty)
+      val postal     = Option(address.mkString(", ")).filter(_.nonEmpty)
+
+      // the contact details are the user's own: the rep's when acting for the council tax payer, otherwise the payer's
+      payer match {
+        case Some(p) =>
+          Communications(
+            taxPayerFirstName    = Some(p.firstName),
+            taxPayerLastName     = Some(p.lastName),
+            taxPayerEmail        = Some(p.email),
+            repFirstName         = Some(contact.firstName),
+            repLastName          = Some(contact.lastName),
+            repEmail             = contact.email,
+            repTelephoneNumber   = contact.phoneNumber,
+            repContactPreference = preference,
+            repContactAddress    = postal
+          )
+        case None =>
+          Communications(
+            taxPayerFirstName         = Some(contact.firstName),
+            taxPayerLastName          = Some(contact.lastName),
+            taxPayerEmail             = contact.email,
+            taxPayerTelephoneNumber   = contact.phoneNumber,
+            taxPayerContactPreference = preference,
+            taxPayerContactAddress    = postal
+          )
+      }
     }
 }

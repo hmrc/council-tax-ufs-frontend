@@ -63,7 +63,8 @@ class AdvancedPropertySearchFormProvider @Inject() extends Mappings {
 
       "street" -> freeText("advancedPropertySearch.error.street.length", 80),
 
-      "townOrCity" -> freeText("advancedPropertySearch.error.townOrCity.length", 80),
+      "townOrCity" -> freeText("advancedPropertySearch.error.townOrCity.length", 80)
+        .verifying("advancedPropertySearch.error.townOrCity.minLength", t => t.isEmpty || t.length >= 3),
 
       "postcode" -> text("advancedPropertySearch.error.postcode.required")
         .transform[String](_.trim.toUpperCase, identity)

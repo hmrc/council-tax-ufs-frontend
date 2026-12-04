@@ -90,6 +90,25 @@ class AdvancedPropertySearchFormProviderSpec extends AnyFreeSpec with Matchers w
       )
     }
 
+    "must reject townOrCity shorter than 3 characters" in {
+      form.bind(validData + ("townOrCity" -> "ab")).errors must contain only
+        FormError("townOrCity", "advancedPropertySearch.error.townOrCity.minLength")
+    }
+
+    "must accept townOrCity of 3 characters" in {
+      form.bind(validData + ("townOrCity" -> "Rye")).errors mustBe empty
+    }
+
+    "must not apply the townOrCity minimum when it is left blank" in {
+      form.bind(validData + ("townOrCity" -> "")).errors mustBe empty
+    }
+
+    "must count townOrCity length after % wildcards are removed" in {
+      form.bind(validData + ("townOrCity" -> "a%%b")).errors.map(_.message) must contain(
+        "advancedPropertySearch.error.townOrCity.minLength"
+      )
+    }
+
     Seq(
       ("propertyNameOrNumber", 80, "advancedPropertySearch.error.propertyNameOrNumber.length"),
       ("street", 80, "advancedPropertySearch.error.street.length"),

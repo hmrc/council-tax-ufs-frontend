@@ -26,7 +26,7 @@ import services.SearchResultsService
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import pages.AdvancedPropertySearchPage
 import utils.{PaginationHelper, UrlEncryptor}
-import views.html.{NoResultsView, SearchResultsView}
+import views.html.{NoResultsReferenceView, NoResultsView, SearchResultsView}
 import views.html.errors.ApiErrorView
 import uk.gov.hmrc.play.http.HeaderCarrierConverter
 
@@ -42,6 +42,7 @@ class SearchResultsController @Inject()(
                                          searchResultsService:     SearchResultsService,
                                          searchResultsView:        SearchResultsView,
                                          noResultsView:            NoResultsView,
+                                         noResultsReferenceView:   NoResultsReferenceView,
                                          apiErrorView:             ApiErrorView,
                                          val controllerComponents: MessagesControllerComponents
                                        )(implicit ec: ExecutionContext)
@@ -106,8 +107,14 @@ class SearchResultsController @Inject()(
     }
 
   // own URL so searches started from this page can be told apart from those started on the results page
+  // an advanced search with a local authority reference number gets its own content, as the postcode may not be the problem
   def noResults(postcode: String): Action[AnyContent] =
-    sessionIdentify { implicit request =>
-      Ok(noResultsView(PostcodeFormatter.format(urlEncryptor.decrypt(postcode))))
+    (sessionIdentify andThen getData) { implicit request =>
+      val searchedByReference = request.userAnswers
+        .flatMap(_.get(AdvancedPropertySearchPage))
+        .exists(_.localAuthorityReferenceNumber.nonEmpty)
+
+      if (searchedByReference) Ok(noResultsReferenceView())
+      else Ok(noResultsView(PostcodeFormatter.format(urlEncryptor.decrypt(postcode))))
     }
 }

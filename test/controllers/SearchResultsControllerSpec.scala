@@ -146,5 +146,26 @@ class SearchResultsControllerSpec extends SpecBase with MockitoSugar {
         org.mockito.Mockito.verifyNoInteractions(searchResultsService)
       }
     }
+
+    "noResults must show the reference number content when the advanced search used a local authority reference number" in {
+      val search  = models.AdvancedPropertySearch("", "", "", decodedPostcode, "", "", "", "REF123", "", "")
+      val answers = emptyUserAnswers.set(pages.AdvancedPropertySearchPage, search).success.value
+
+      val application = applicationBuilder(userAnswers = Some(answers)).build()
+
+      running(application) {
+        val request = FakeRequest(GET, routes.SearchResultsController.noResults(postcodeToken).url)
+          .withSession(SessionKeys.sessionId -> "test-session")
+
+        val result  = route(application, request).value
+        val content = contentAsString(result)
+        val msgs    = messages(application)
+
+        status(result) mustEqual OK
+        content must include(msgs("noResultsReference.check"))
+        content must not include "No results found for"
+        content must not include "origin=search-no-results"
+      }
+    }
   }
 }

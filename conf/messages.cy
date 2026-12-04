@@ -146,6 +146,10 @@ noResults.cannotFind.check          = Gwiriwch fod y manylion rydych chi wedi’
 noResults.cannotFind.otherOptions   = opsiynau chwilio eraill
 noResults.contactCouncil            = Cysylltwch â''ch cyngor lleol
 noResults.contactCouncilDescription = os na allwch ddod o hyd i’ch eiddo o hyd. Byddant yn rhoi’r wybodaeth sydd ei hangen ar Swyddfa Brisio i bennu band Treth Gyngor.
+noResultsReference.title            = Dim canlyniadau
+noResultsReference.heading          = Dim canlyniadau
+noResultsReference.check            = Gwiriwch fod y manylion rydych wedi’u nodi yn gywir.
+noResultsReference.contactCouncil   = Cysylltwch â’ch cyngor lleol os na allwch ddod o hyd i’ch eiddo o hyd. Bydd y cyngor yn rhoi’r wybodaeth sydd ei hangen ar y Swyddfa Brisio i bennu band Treth Gyngor.
 
 # --- advancedPropertySearch ---
 # Advance Search
@@ -156,10 +160,8 @@ advancedPropertySearch.street                              = Stryd (dewisol)
 advancedPropertySearch.townOrCity                          = Tref neu ddinas (dewisol)
 advancedPropertySearch.postcode                            = Cod Post
 advancedPropertySearch.checkYourAnswersLabel               = Advanced property search
-advancedPropertySearch.error.propertyNameOrNumber.required = Enter property name or number
-advancedPropertySearch.error.street.required               = Enter street
-advancedPropertySearch.error.propertyNameOrNumber.length   = Mae''n rhaid i enw neu rif yr eiddo fod yn 80 o gymeriadau neu lai
-advancedPropertySearch.error.street.length                 = Mae''n rhaid i''r stryd fod yn 80 o gymeriadau neu lai
+advancedPropertySearch.error.propertyNameOrNumber.length   = Mae'’n rhaid i enw neu rif yr eiddo fod yn 80 o gymeriadau neu lai
+advancedPropertySearch.error.street.length                 = Mae’'n rhaid i’'r stryd fod yn 80 o gymeriadau neu lai
 advancedPropertySearch.propertyNameOrNumber.change.hidden  = property name or number
 advancedPropertySearch.street.change.hidden                = street
 advancedPropertySearch.showSearchFilters                   = Dangos hidlwyr chwilio
@@ -177,8 +179,9 @@ advancedPropertySearch.change.hidden                       = advanced property s
 advancedPropertySearch.error.postcode.required             = Nodwch god post, fel AA1 1AA
 advancedPropertySearch.error.postcode.length               = Nodwch god post go iawn
 advancedPropertySearch.error.postcode.invalid              = Nodwch god post go iawn
-advancedPropertySearch.error.townOrCity.length             = Mae''n rhaid i''r dref fod yn 80 o gymeriadau neu lai
-advancedPropertySearch.error.laReferenceNumber.length      = Local authority reference number must be 20 characters or fewer
+advancedPropertySearch.error.townOrCity.length             = Mae’'n rhaid i’'r dref fod yn 80 o gymeriadau neu lai
+advancedPropertySearch.error.townOrCity.minLength          = Mae’'n rhaid i’'r dref gael o leiaf 3 o gymeriadau
+advancedPropertySearch.error.laReferenceNumber.length      = Mae'’n rhaid i enw neu rif yr eiddo fod yn 20 o gymeriadau neu lai
 advancedPropertySearch.localAuthority.default              = Dewiswch opsiwn
 advancedPropertySearch.councilTaxBand.allBands             = Pob band
 advancedPropertySearch.councilTaxBand.A                    = A
