@@ -107,6 +107,42 @@ class LanguageSwitchControllerSpec extends SpecBase with MockitoSugar {
       }
     }
 
+    "must report the full metrics on every toggle, including when the answers are still under the pre-login session id" in {
+      val property = SelectedProperty("127f4202", Some("23, Cheetham, Manchester, M4 4AY"), Some("M4 4AY"), Some("E"), Some("England"),
+        Some("Manchester"), None, None, None, Some("No"), Some("No"), Some("2005-04-01"), "/council-tax-ufs/property/127f4202")
+      val answers  = emptyUserAnswers
+        .set(PostcodeSearchPage, "M4 4AY").success.value
+        .set(SelectedPropertyPage, property).success.value
+
+      val repository = mock[SessionRepository]
+      val audit      = mock[AuditService]
+      val authConnector = mock[uk.gov.hmrc.auth.core.AuthConnector]
+
+      // signed in, so the toggle resolves the internalId, but the property is only on the session record
+      when(authConnector.authorise[Option[String]](any(), any())(any(), any())).thenReturn(Future.successful(Some("Int-1")))
+      when(repository.get(eqTo("Int-1"))).thenReturn(Future.successful(None))
+      when(repository.get(eqTo("session-1"))).thenReturn(Future.successful(Some(answers)))
+      when(repository.set(any())).thenReturn(Future.successful(true))
+      when(repository.clear(any())).thenReturn(Future.successful(true))
+
+      val application = applicationBuilder()
+        .overrides(
+          bind[SessionRepository].toInstance(repository),
+          bind[AuditService].toInstance(audit),
+          bind[uk.gov.hmrc.auth.core.AuthConnector].toInstance(authConnector)
+        ).build()
+
+      running(application) {
+        val request = FakeRequest(GET, routes.LanguageSwitchController.switchToLanguage("cy").url)
+          .withHeaders("Referer" -> "/council-tax-ufs/property/127f4202")
+          .withSession(SessionKeys.sessionId -> "session-1", SessionKeys.authToken -> "Bearer token")
+        status(route(application, request).value) mustEqual SEE_OTHER
+
+        verify(audit, org.mockito.Mockito.timeout(2000)).auditLanguageToggle(eqTo(LanguageToggleAuditEvent(
+          Some("Int-1"), "/council-tax-ufs/property/127f4202", "cy", Some("M4 4AY"), Some(property))))(any())
+      }
+    }
+
     "must still switch language, and audit just the page and language, when nothing has been answered yet" in {
       val audit = mock[AuditService]
       val application = applicationBuilder().overrides(bind[AuditService].toInstance(audit)).build()

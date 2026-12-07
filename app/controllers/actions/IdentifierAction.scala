@@ -79,7 +79,7 @@ class AuthenticatedIdentifierAction @Inject()(
       internalId =>
         val result = PreLoginParam.removeFromUrl(request).fold(block(IdentifierRequest(request, internalId)))(Future.successful)
         LoginAudit.auditOncePerLogin(request, result) {
-          identityProviderType.foreach { provider =>
+          loginProvider.foreach { provider =>
             auditService.auditUserLogin(UserLoginAuditEvent(internalId, UserLoginAuditEvent.loginMethod(provider)))
           }
         }
@@ -91,13 +91,32 @@ class AuthenticatedIdentifierAction @Inject()(
     }
   }
 
-  // "SCP" (Government Gateway) or "ONE_LOGIN". An allowlisted retrieval: auth answers 403 to services not on
-  // the allowlist, so it is asked for separately, only when a sign-in is audited, and any failure gives None.
-  private def identityProviderType(implicit hc: HeaderCarrier): Future[Option[String]] =
+  /**
+   * How the user signed in, asked for separately so it only costs a call when a sign-in is audited.
+   *
+   * identityProviderType ("SCP" or "ONE_LOGIN") is the more precise answer but is an allowlisted
+   * retrieval: auth answers 403 to services that are not on the list. credentials.providerType
+   * ("GovernmentGateway" or "one-login") is open to every service, so it is used whenever the first
+   * is unavailable, which keeps loginMethod populated without waiting on an allowlist change.
+   */
+  private def loginProvider(implicit hc: HeaderCarrier): Future[Option[String]] =
     authorised().retrieve(Retrievals.identityProviderType)(Future.successful)
       .recover {
         case NonFatal(e) =>
-          logger.warn(s"Could not retrieve identityProviderType, UserLogin will record loginMethod Unknown. If this is a 403, the service needs adding to auth's identityProviderType allowlist: ${e.getMessage}")
+          logger.info(s"identityProviderType unavailable, falling back to credentials.providerType for UserLogin. If this is a 403, the service is not on auth's identityProviderType allowlist: ${e.getMessage}")
+          None
+      }
+      .flatMap {
+        case provider @ Some(_) => Future.successful(provider)
+        case None               => credentialsProviderType
+      }
+
+  private def credentialsProviderType(implicit hc: HeaderCarrier): Future[Option[String]] =
+    authorised().retrieve(Retrievals.credentials)(Future.successful)
+      .map(_.map(_.providerType))
+      .recover {
+        case NonFatal(e) =>
+          logger.warn(s"Could not retrieve credentials, UserLogin will record loginMethod Unknown: ${e.getMessage}")
           None
       }
 }

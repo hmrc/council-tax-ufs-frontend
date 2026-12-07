@@ -36,4 +36,5 @@ bin
 .metals
 .vscode
 .bsp
+.bloop
 project/metals.sbt

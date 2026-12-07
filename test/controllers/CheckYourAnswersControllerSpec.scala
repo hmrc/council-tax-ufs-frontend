@@ -28,6 +28,40 @@ import org.jsoup.Jsoup
 
 class CheckYourAnswersControllerSpec extends SpecBase with SummaryListFluency {
 
+  private def challengeAnswers = emptyUserAnswers
+    .set(pages.ReasonForReviewPage, ReasonForReview.Bandiswrong).success.value
+    .set(pages.WhichBandPage, WhichBand.Bandc).success.value
+
+  /** Posts 'Confirm and send' with the submission stubbed to `outcome`, and returns the audit event it sent. */
+  private def auditedSubmission(
+                                 answers: models.UserAnswers,
+                                 outcome: Either[models.submission.SubmissionFailure, String],
+                                 language: String = "en"
+                               ): models.audit.FormSubmissionAuditEvent = {
+    import org.mockito.ArgumentMatchers.any
+    import org.mockito.{ArgumentCaptor, Mockito}
+
+    val submission = org.scalatestplus.mockito.MockitoSugar.mock[services.SubmissionService]
+    val audit      = org.scalatestplus.mockito.MockitoSugar.mock[services.AuditService]
+    Mockito.when(submission.submit(any(), any())(any())).thenReturn(scala.concurrent.Future.successful(outcome))
+
+    val application = applicationBuilder(userAnswers = Some(answers))
+      .overrides(
+        play.api.inject.bind[services.SubmissionService].toInstance(submission),
+        play.api.inject.bind[services.AuditService].toInstance(audit)
+      ).build()
+
+    running(application) {
+      val request = FakeRequest(POST, routes.CheckYourAnswersController.onSubmit(Journey.Challenge).url)
+        .withCookies(play.api.mvc.Cookie("PLAY_LANG", language))
+      status(route(application, request).value) mustEqual SEE_OTHER
+
+      val captor = ArgumentCaptor.forClass(classOf[models.audit.FormSubmissionAuditEvent])
+      Mockito.verify(audit).auditFormSubmission(captor.capture())(any())
+      captor.getValue
+    }
+  }
+
   "Check Your Answers Controller" - {
 
     "must return OK and the correct view for a GET" in {
@@ -301,6 +335,29 @@ class CheckYourAnswersControllerSpec extends SpecBase with SummaryListFluency {
           verify(submission).submit(any(), eqTo(play.api.i18n.Lang(code)))(any())
         }
       }
+    }
+
+    "must send a FormSubmission audit event for a successful submission" in {
+      val event = auditedSubmission(challengeAnswers, Right("HDJ2123F"))
+
+      event.challengeId mustEqual "HDJ2123F"
+      event.isSuccessful mustEqual true
+      event.failureCategory mustBe None
+      event.submitted.get("proposedBand") mustEqual Some(WhichBand.Bandc.toString)
+    }
+
+    "must send a FormSubmission audit event for a failed submission, with its category and reason" in {
+      val failure = models.submission.SubmissionFailure("HDJ2123F", models.submission.SubmissionFailure.Downstream, "down")
+      val event   = auditedSubmission(challengeAnswers, Left(failure))
+
+      event.challengeId mustEqual "HDJ2123F"
+      event.isSuccessful mustEqual false
+      event.failureCategory mustEqual Some("downstream")
+      event.failureReason mustEqual Some("down")
+    }
+
+    "must record in the audit event the language the user confirmed in" in {
+      auditedSubmission(challengeAnswers, Right("HDJ2123F"), language = "cy").language mustEqual "cy"
     }
 
     "must return to check your answers with an error, keeping the answers, when the submission fails" in {

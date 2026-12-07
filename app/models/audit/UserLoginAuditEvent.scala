@@ -21,8 +21,10 @@ import play.api.libs.json.{Json, OWrites}
 /**
  * Detail for the `UserLogin` explicit audit event, sent once per sign-in, on the first signed-in
  * page the user reaches after logging in with Government Gateway or One Login.
- * `loginMethod` comes from auth's identityProviderType: "GovernmentGateway" (SCP), "OneLogin" (ONE_LOGIN),
- * the value as received if it is neither, or "Unknown" when auth doesn't provide it.
+ * `loginMethod` comes from auth's identityProviderType where the service is allowlisted for it, and
+ * otherwise from credentials.providerType, which every service may retrieve. Both are normalised to
+ * "GovernmentGateway" or "OneLogin"; anything else is recorded as received, and "Unknown" when auth
+ * gives neither.
  */
 final case class UserLoginAuditEvent(
                                       userId: String,
@@ -35,11 +37,15 @@ object UserLoginAuditEvent {
 
   implicit val writes: OWrites[UserLoginAuditEvent] = Json.writes[UserLoginAuditEvent]
 
-  def loginMethod(identityProviderType: Option[String]): String =
-    identityProviderType.map(_.trim).filter(_.nonEmpty) match {
-      case Some(p) if p.equalsIgnoreCase("SCP")       => "GovernmentGateway"
-      case Some(p) if p.equalsIgnoreCase("ONE_LOGIN") => "OneLogin"
-      case Some(other)                                => other
-      case None                                       => "Unknown"
+  /**
+   * Normalises what auth calls the provider. identityProviderType gives "SCP" or "ONE_LOGIN";
+   * credentials.providerType gives "GovernmentGateway" or "one-login" for the same two sign-ins.
+   */
+  def loginMethod(provider: Option[String]): String =
+    provider.map(_.trim).filter(_.nonEmpty) match {
+      case Some(p) if p.equalsIgnoreCase("SCP") || p.equalsIgnoreCase("GovernmentGateway")  => "GovernmentGateway"
+      case Some(p) if p.equalsIgnoreCase("ONE_LOGIN") || p.equalsIgnoreCase("one-login")    => "OneLogin"
+      case Some(other)                                                                      => other
+      case None                                                                             => "Unknown"
     }
 }
