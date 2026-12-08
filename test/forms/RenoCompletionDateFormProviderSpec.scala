@@ -40,13 +40,17 @@ class RenoCompletionDateFormProviderSpec extends DateBehaviours {
 
   ".value" - {
 
-    behave like dateField(form, "value", datesBetween(min = start.plusDays(1), max = today))
+    behave like dateField(form, "value", datesBetween(min = start, max = today))
 
     behave like mandatoryDateField(form, "value", "renoCompletionDate.error.required.all")
 
-    "must reject a date on or before the start date" in {
-      bind(start).errors.map(_.message) must contain only "renoCompletionDate.error.beforeStart"
+    "must reject a date before the start date" in {
       bind(start.minusDays(1)).errors.map(_.message) must contain only "renoCompletionDate.error.beforeStart"
+    }
+
+    // work can start and complete on the same day
+    "must accept the start date itself" in {
+      bind(start).errors mustBe empty
     }
 
     "must accept the day after the start date" in {

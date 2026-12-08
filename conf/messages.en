@@ -373,7 +373,7 @@ reasonForReview.p3                        = We can also review your band if chan
 reasonForReview.band-is-wrong             = I think my band is wrong
 reasonForReview.changes-affected-property = Changes have affected the property
 reasonForReview.checkYourAnswersLabel     = Why do you want to review your Council Tax band?
-reasonForReview.error.required            = Select why you want to challenge your Council Tax band
+reasonForReview.error.required            = Select why you want to review your Council Tax band
 reasonForReview.change.hidden             = ReasonForReview
 
 ##############################################################################
@@ -867,7 +867,7 @@ uninhabitableDetails.fireDamage            = Fire damage
 uninhabitableDetails.floodDamage           = Flood damage
 uninhabitableDetails.other                 = Other
 uninhabitableDetails.checkYourAnswersLabel = Why you think the property cannot be lived in
-uninhabitableDetails.error.required        = Select why you think your property cannot be lived in
+uninhabitableDetails.error.required        = Select why your property cannot be lived in
 uninhabitableDetails.change.hidden         = Why you think the property cannot be lived in
 
 # --- uninhabitableDate ---
@@ -894,6 +894,7 @@ uninhabitableDateLastOccupied.error.required.two    = Date must include a day, m
 uninhabitableDateLastOccupied.error.required        = Date must include a day, month and year
 uninhabitableDateLastOccupied.error.invalid         = Enter a real date
 uninhabitableDateLastOccupied.error.future          = Date must be today or in the past
+uninhabitableDateLastOccupied.error.afterUninhabitable = The date someone last lived in the property must be on or before the date the property became derelict or could not be lived in
 uninhabitableDateLastOccupied.change.hidden         = Date someone last lived in the property
 
 # --- uninhabitableDetailsPlan ---
@@ -927,7 +928,7 @@ uninhabitableDetailsOther.heading               = Tell us about your derelict pr
 uninhabitableDetailsOther.hint                  = This will help us make a decision on your request to delete your property’s Council Tax band.
 uninhabitableDetailsOther.body                  = Provide details of the property plans if you intend to demolish, renovate or reconfigure
 uninhabitableDetailsOther.checkYourAnswersLabel = About the derelict property and why it cannot be lived in
-uninhabitableDetailsOther.error.required        = Enter details about the derelict property
+uninhabitableDetailsOther.error.required        = Enter details about the property
 uninhabitableDetailsOther.error.maxLength       = Enter 5,000 characters or less
 uninhabitableDetailsOther.change.hidden         = About the derelict property and why it cannot be lived in
 
@@ -938,7 +939,7 @@ demolishedDate.title                 = When was the property demolished?
 demolishedDate.heading               = When was the property demolished?
 demolishedDate.hint                  = For example, if the date that the work to demolish your property was completed on 27 April 2026, enter 27 4 2026
 demolishedDate.checkYourAnswersLabel = Date the property was demolished
-demolishedDate.error.required.all    = Enter the date the property was demolished
+demolishedDate.error.required.all    = Enter the date your property was demolished
 demolishedDate.error.required.two    = Date must include a day, month and year
 demolishedDate.error.required        = Date must include a day, month and year
 demolishedDate.error.invalid         = Enter a real date
@@ -951,7 +952,7 @@ demolishedDetails.title                 = Tell us about your fully demolished pr
 demolishedDetails.heading               = Tell us about your fully demolished property
 demolishedDetails.hint                  = This will help us make a decision.
 demolishedDetails.checkYourAnswersLabel = About the fully demolished property
-demolishedDetails.error.required        = Enter details about the fully demolished property
+demolishedDetails.error.required        = Enter details about the demolished property
 demolishedDetails.error.maxLength       = Enter 5,000 characters or less
 demolishedDetails.change.hidden         = About the fully demolished property
 
@@ -1004,7 +1005,7 @@ renoCompletionDate.error.required.two    = Date must include a day, month and ye
 renoCompletionDate.error.required        = Date must include a day, month and year
 renoCompletionDate.error.invalid         = Enter a real date
 renoCompletionDate.error.future          = The date must be today or in the past
-renoCompletionDate.error.beforeStart     = Completion date must be after the start date
+renoCompletionDate.error.beforeStart     = Completion date must be the same as or after the start date
 renoCompletionDate.change.hidden         = Date the work completed
 
 # --- renoDetails ---

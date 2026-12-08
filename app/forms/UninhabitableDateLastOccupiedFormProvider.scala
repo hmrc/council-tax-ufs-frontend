@@ -24,10 +24,15 @@ import javax.inject.Inject
 
 class UninhabitableDateLastOccupiedFormProvider @Inject() extends DateFormProvider {
 
-  def apply()(implicit messages: Messages): Form[LocalDate] =
+  /**
+   * Someone can only have lived in the property up to the day it became uninhabitable, so that date,
+   * given earlier in the journey, is the latest allowed answer.
+   */
+  def apply(uninhabitableDate: Option[LocalDate] = None)(implicit messages: Messages): Form[LocalDate] =
     boundedDateForm(
       prefix      = "uninhabitableDateLastOccupied",
       earliest    = None,
-      maxErrorKey = Some("uninhabitableDateLastOccupied.error.future")
+      maxErrorKey = Some("uninhabitableDateLastOccupied.error.future"),
+      notAfter    = uninhabitableDate.map(_ -> "uninhabitableDateLastOccupied.error.afterUninhabitable")
     )
 }

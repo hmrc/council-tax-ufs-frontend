@@ -29,7 +29,7 @@ button.continue = Parhau
 button.search   = Chwilio
 
 # --- date ---
-date.day         = Dydd
+date.day         = Ddyd
 date.month       = Mis
 date.year        = Blwyddyn
 date.error.day   = diwrnod
@@ -378,7 +378,7 @@ reasonForReview.bullet3                   = newid i’r ffordd y mae’r adeilad
 reasonForReview.p3                        = Gallwn hefyd adolygu eich band os yw newidiadau yn eich ardal leol wedi effeithio ar eich eiddo.
 reasonForReview.band-is-wrong             = Rwy''n credu bod fy mand yn anghywir
 reasonForReview.changes-affected-property = Mae newidiadau wedi effeithio ar yr eiddo
-reasonForReview.error.required            = Dewiswch pam eich bod am herio eich band Treth Gyngor
+reasonForReview.error.required            = Dewiswch pam rydych am adolygu’ch band Treth Gyngor
 
 ##############################################################################
 # 5. Challenge journey: eligibility, review overview and details
@@ -793,6 +793,7 @@ uninhabitableDateLastOccupied.error.required.two    = Rhaid i’r dyddiad gynnwy
 uninhabitableDateLastOccupied.error.required        = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
 uninhabitableDateLastOccupied.error.invalid         = Rhowch ddyddiad cywir
 uninhabitableDateLastOccupied.error.future          = Rhaid i’r dyddiad fod yn ddyddiad heddiw neu’n ddyddiad yn y gorffennol
+uninhabitableDateLastOccupied.error.afterUninhabitable = Rhaid i’r dyddiad y bu rhywun yn byw yn yr eiddo ddiwethaf fod ar neu cyn y dyddiad yr aeth yr eiddo yn adfeiliedig neu pan na ellid byw ynddo
 uninhabitableDateLastOccupied.change.hidden         = Y dyddiad y bu rhywun yn byw yn yr eiddo ddiwethaf
 
 # --- uninhabitableDetailsPlan ---
@@ -826,7 +827,7 @@ uninhabitableDetailsOther.heading               = Dywedwch wrthym am eich eiddo 
 uninhabitableDetailsOther.hint                  = Bydd hyn yn ein helpu i wneud penderfyniad ynghylch eich cais i ddileu band Treth Gyngor eich eiddo.
 uninhabitableDetailsOther.body                  = Rhowch fanylion am eich cynlluniau ar gyfer yr eiddo os ydych yn bwriadu ei ddymchwel, ei adnewyddu neu ei ailadeiladu.
 uninhabitableDetailsOther.checkYourAnswersLabel = Am yr eiddo adfeiliedig a pham na ellir byw ynddo
-uninhabitableDetailsOther.error.required        = Nodwch fanylion am yr eiddo adfeiliedig
+uninhabitableDetailsOther.error.required        = Nodwch fanylion am yr eiddo
 uninhabitableDetailsOther.error.maxLength       = Nodwch 5,000 o gymeriadau neu lai
 uninhabitableDetailsOther.change.hidden         = Am yr eiddo adfeiliedig a pham na ellir byw ynddo
 
@@ -870,7 +871,7 @@ renoCompletionDate.error.required.two    = Rhaid i’r dyddiad gynnwys dydd, mis
 renoCompletionDate.error.required        = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
 renoCompletionDate.error.invalid         = Rhowch ddyddiad cywir
 renoCompletionDate.error.future          = Rhaid i’r dyddiad fod yn ddyddiad heddiw neu’n ddyddiad yn y gorffennol
-renoCompletionDate.error.beforeStart     = Mae’n rhaid i’r dyddiad cwblhau fod ar ôl y dyddiad dechrau
+renoCompletionDate.error.beforeStart     = Mae’n rhaid i’r dyddiad cwblhau fod yr un fath â’r dyddiad dechrau neu ar ôl hynny
 
 # --- renoDetails ---
 renoDetails.title                 = Dywedwch wrthym am y gwaith mawr neu’r gwaith adnewyddu ar eich eiddo
@@ -917,7 +918,7 @@ partDemoDate.error.future          = Rhaid i’r dyddiad fod yn ddyddiad heddiw 
 # --- partDemoDetails ---
 partDemoDetails.title                 = Rhowch fanylion am y gwaith a ddechreuwyd ar yr eiddo a’r hyn y mae’r gwaith yn ei gynnwys
 partDemoDetails.heading               = Rhowch fanylion am y gwaith a ddechreuwyd ar yr eiddo a’r hyn y mae’r gwaith yn ei gynnwys
-partDemoDetails.error.required        = Nodwch fanylion y gwaith dymchwel
+partDemoDetails.error.required        = Nodwch fanylion am y gwaith dymchwel
 partDemoDetails.error.maxLength       = Nodwch 5,000 o gymeriadau neu lai
 
 # --- Deletion: change of use, now used as a home ---
@@ -1083,10 +1084,10 @@ whichBand.change.hidden         = WhichBand
 councilTaxPayerDetails.title                         = What are the contact details for the property’s Council Tax payer?
 propertyUninhabitable.change.hidden = PropertyUninhabitable
 demolishedDate.checkYourAnswersLabel = Date the property was demolished
-demolishedDate.error.required.all    = Enter the date the property was demolished
+demolishedDate.error.required.all    = Nodwch y dyddiad dymchwel
 demolishedDate.change.hidden         = Date the property was demolished
 demolishedDetails.checkYourAnswersLabel = About the fully demolished property
-demolishedDetails.error.required        = Enter details about the fully demolished property
+demolishedDetails.error.required        = Nodwch fanylion am yr eiddo sydd wedi’i ddymchwel
 demolishedDetails.change.hidden         = About the fully demolished property
 reviewOverview.demolished.title           = Asking for a formal review
 reviewOverview.demolished.intro           = You have told us that your <strong>property has been demolished completely and cannot be lived in</strong>.
