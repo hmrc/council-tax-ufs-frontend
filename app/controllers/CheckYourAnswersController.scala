@@ -27,7 +27,8 @@ import models.requests.DataRequest
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents, Result}
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import viewmodels.govuk.summarylist._
-import services.SubmissionService
+import models.audit.{FormSubmissionAuditEvent, PropertySearchAuditEvent}
+import services.{AuditService, SubmissionService}
 import views.html.CheckYourAnswersView
 
 import scala.concurrent.{ExecutionContext, Future}
@@ -40,7 +41,8 @@ class CheckYourAnswersController @Inject()(
                                             val controllerComponents: MessagesControllerComponents,
                                             view: CheckYourAnswersView,
                                             navigator: Navigator,
-                                            submissionService: SubmissionService
+                                            submissionService: SubmissionService,
+                                            auditService: AuditService
                                           )(implicit ec: ExecutionContext) extends FrontendBaseController with I18nSupport {
 
   private val SubmissionErrorFlash = "submissionError"
@@ -94,12 +96,23 @@ class CheckYourAnswersController @Inject()(
       wrongJourney(journey, request.userAnswers) match {
         case Some(redirect) => Future.successful(redirect)
         case None =>
-          submissionService.submit(request.userAnswers, messagesApi.preferred(request).lang).map {
-            case Right(_) => Redirect(routes.RequestSentController.onPageLoad())
-            // a real journey is being followed: keep the answers and let the user try again
-            case Left(_) if Journey.chosen(request.userAnswers).isDefined =>
-              Redirect(routes.CheckYourAnswersController.onPageLoad(journey)).flashing(SubmissionErrorFlash -> "true")
-            case Left(_) => Redirect(routes.JourneyRecoveryController.onPageLoad())
+          val language = messagesApi.preferred(request).lang
+          submissionService.submit(request.userAnswers, language).map { result =>
+            // every attempt is audited, successful or not, before the user is sent anywhere.
+            // it has to happen here: the confirmation page wipes the answers this event reports on.
+            auditService.auditFormSubmission(FormSubmissionAuditEvent.from(
+              userId   = PropertySearchAuditEvent.auditUserId(request.userId),
+              answers  = request.userAnswers,
+              language = language.code,
+              result   = result
+            ))
+            result match {
+              case Right(_) => Redirect(routes.RequestSentController.onPageLoad())
+              // a real journey is being followed: keep the answers and let the user try again
+              case Left(_) if Journey.chosen(request.userAnswers).isDefined =>
+                Redirect(routes.CheckYourAnswersController.onPageLoad(journey)).flashing(SubmissionErrorFlash -> "true")
+              case Left(_) => Redirect(routes.JourneyRecoveryController.onPageLoad())
+            }
           }
       }
   }

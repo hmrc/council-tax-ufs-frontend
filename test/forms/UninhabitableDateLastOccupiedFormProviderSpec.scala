@@ -53,4 +53,39 @@ class UninhabitableDateLastOccupiedFormProviderSpec extends DateBehaviours {
       result.errors must contain only FormError("value", "uninhabitableDateLastOccupied.error.invalid")
     }
   }
+
+  "when the date the property became uninhabitable is known" - {
+
+    val uninhabitable = LocalDate.of(2025, 6, 15)
+    val bounded       = new UninhabitableDateLastOccupiedFormProvider()(Some(uninhabitable))
+
+    def bind(date: LocalDate) =
+      bounded.bind(Map("value.day" -> date.getDayOfMonth.toString, "value.month" -> date.getMonthValue.toString, "value.year" -> date.getYear.toString))
+
+    "must reject a date after it, as nobody can have lived there once it could not be lived in" in {
+      bind(uninhabitable.plusDays(1)).errors must contain only
+        FormError("value", "uninhabitableDateLastOccupied.error.afterUninhabitable")
+    }
+
+    "must accept that date itself" in {
+      bind(uninhabitable).errors mustBe empty
+    }
+
+    "must accept a date before it" in {
+      bind(uninhabitable.minusDays(1)).errors mustBe empty
+    }
+
+    "must report a future date as being in the future rather than as being after it" in {
+      new UninhabitableDateLastOccupiedFormProvider()(Some(today))
+        .bind(Map("value.day" -> today.plusDays(1).getDayOfMonth.toString,
+                  "value.month" -> today.plusDays(1).getMonthValue.toString,
+                  "value.year" -> today.plusDays(1).getYear.toString))
+        .errors must contain only FormError("value", "uninhabitableDateLastOccupied.error.future")
+    }
+
+    "must only check the future when it is not known" in {
+      new UninhabitableDateLastOccupiedFormProvider()(None)
+        .bind(Map("value.day" -> "1", "value.month" -> "1", "value.year" -> "1990")).errors mustBe empty
+    }
+  }
 }

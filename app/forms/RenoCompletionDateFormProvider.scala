@@ -24,11 +24,11 @@ import javax.inject.Inject
 
 class RenoCompletionDateFormProvider @Inject() extends DateFormProvider {
 
-  /** The work cannot be completed on or before the day it started, so the start date sets the earliest allowed date. */
+  /** Work can start and complete on the same day, so the start date itself is the earliest allowed date. */
   def apply(startDate: Option[LocalDate])(implicit messages: Messages): Form[LocalDate] =
     boundedDateForm(
       prefix      = "renoCompletionDate",
-      earliest    = startDate.map(_.plusDays(1)),
+      earliest    = startDate,
       minErrorKey = Some("renoCompletionDate.error.beforeStart"),
       maxErrorKey = Some("renoCompletionDate.error.future")
     )

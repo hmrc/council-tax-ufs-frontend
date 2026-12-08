@@ -16,7 +16,8 @@
 
 package services
 
-import models.audit.{ChallengeStartedAuditEvent, LanguageToggleAuditEvent, PropertySearchAuditEvent, UserLoginAuditEvent}
+import models.UserAnswers
+import models.audit.{ChallengeStartedAuditEvent, FormSubmissionAuditEvent, LanguageToggleAuditEvent, PropertySearchAuditEvent, UserLoginAuditEvent}
 import org.mockito.ArgumentMatchers.{any, eq => eqTo}
 import org.mockito.Mockito.verify
 import org.scalatest.freespec.AnyFreeSpec
@@ -62,6 +63,18 @@ class AuditServiceSpec extends AnyFreeSpec with Matchers with MockitoSugar {
       new AuditService(auditConnector).auditChallengeStarted(event)(HeaderCarrier())
 
       verify(auditConnector).sendExplicitAudit(eqTo("ChallengeStarted"), eqTo(event))(any(), any(), any())
+    }
+  }
+
+  "auditFormSubmission" - {
+
+    "must send a FormSubmission explicit audit event with the event as its detail" in {
+      val auditConnector = mock[AuditConnector]
+      val event          = FormSubmissionAuditEvent.from("Int-1", UserAnswers("id"), "en", Right("HDJ2123F"))
+
+      new AuditService(auditConnector).auditFormSubmission(event)(HeaderCarrier())
+
+      verify(auditConnector).sendExplicitAudit(eqTo("FormSubmission"), eqTo(event))(any(), any(), any())
     }
   }
 

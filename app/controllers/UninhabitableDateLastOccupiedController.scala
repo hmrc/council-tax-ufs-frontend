@@ -20,7 +20,7 @@ import controllers.actions.{DataRequiredAction, DataRetrievalAction, IdentifierA
 import forms.UninhabitableDateLastOccupiedFormProvider
 import models.Mode
 import navigation.Navigator
-import pages.UninhabitableDateLastOccupiedPage
+import pages.{UninhabitableDatePage, UninhabitableDateLastOccupiedPage}
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import repositories.SessionRepository
@@ -46,14 +46,16 @@ class UninhabitableDateLastOccupiedController @Inject()(
   private def backLink(mode: Mode, answers: models.UserAnswers): Option[String] =
     Some(navigator.backLink(UninhabitableDateLastOccupiedPage, mode, Some(answers)).url)
 
+  // the answer cannot be later than the date the property became uninhabitable, given earlier in the journey
+  private def form(answers: models.UserAnswers)(implicit messages: play.api.i18n.Messages) =
+    formProvider(answers.get(UninhabitableDatePage))
+
   def onPageLoad(mode: Mode): Action[AnyContent] = (identify andThen getData andThen requireData) {
     implicit request =>
 
-      val form = formProvider()
-
       val preparedForm = request.userAnswers.get(UninhabitableDateLastOccupiedPage) match {
-        case None        => form
-        case Some(value) => form.fill(value)
+        case None        => form(request.userAnswers)
+        case Some(value) => form(request.userAnswers).fill(value)
       }
 
       Ok(view(preparedForm, mode, backLink(mode, request.userAnswers)))
@@ -62,7 +64,7 @@ class UninhabitableDateLastOccupiedController @Inject()(
   def onSubmit(mode: Mode): Action[AnyContent] = (identify andThen getData andThen requireData).async {
     implicit request =>
 
-      formProvider().bindFromRequest().fold(
+      form(request.userAnswers).bindFromRequest().fold(
         formWithErrors =>
           Future.successful(BadRequest(view(formWithErrors, mode, backLink(mode, request.userAnswers)))),
 

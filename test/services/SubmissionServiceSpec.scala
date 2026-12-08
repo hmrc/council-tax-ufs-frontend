@@ -18,7 +18,7 @@ package services
 
 import connectors.BridgeIntegrationConnector
 import models.{LatestListEntry, UserAnswers}
-import models.submission.{Communications, SubmissionPayload}
+import models.submission.{Communications, SubmissionFailure, SubmissionPayload}
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.{never, verify, when}
 import org.scalatest.freespec.AsyncFreeSpec
@@ -72,7 +72,7 @@ class SubmissionServiceSpec extends AsyncFreeSpec with Matchers with MockitoSuga
     "must not keep a reference when the submission fails" in {
       val (service, _, repo) = build(Left("boom"))
       service.submit(answers).map { result =>
-        result mustBe Left("boom")
+        result mustBe Left(SubmissionFailure("HDJ2123F", SubmissionFailure.Downstream, "boom"))
         verify(repo, never()).set(any())
         succeed
       }
@@ -81,7 +81,7 @@ class SubmissionServiceSpec extends AsyncFreeSpec with Matchers with MockitoSuga
     "must not submit when the latest list entry cannot be found" in {
       val (service, connector, repo) = build(Right(()), Left("No list entry id"))
       service.submit(answers).map { result =>
-        result mustBe Left("No list entry id")
+        result mustBe Left(SubmissionFailure("HDJ2123F", SubmissionFailure.Downstream, "No list entry id"))
         verify(connector, never()).submitEnquiry(any(), any(), any())(any())
         verify(repo, never()).set(any())
         succeed
@@ -91,7 +91,7 @@ class SubmissionServiceSpec extends AsyncFreeSpec with Matchers with MockitoSuga
     "must fail gracefully when no property is in the session" in {
       val (service, connector, _) = build(Right(()))
       service.submit(UserAnswers("id")).map { result =>
-        result.isLeft mustBe true
+        result mustBe Left(SubmissionFailure("HDJ2123F", SubmissionFailure.Validation, "No property selected for the submission"))
         verify(connector, never()).submitEnquiry(any(), any(), any())(any())
         succeed
       }
@@ -106,7 +106,7 @@ class SubmissionServiceSpec extends AsyncFreeSpec with Matchers with MockitoSuga
       when(generator.generate()).thenReturn("HDJ2123F")
       when(builder.build(any(), any(), any())).thenReturn(Left(Seq("No answer for P01")))
       new SubmissionService(connector, details, builder, generator, repo, mock[config.FrontendAppConfig]).submit(answers).map { result =>
-        result mustBe Left("No answer for P01")
+        result mustBe Left(SubmissionFailure("HDJ2123F", SubmissionFailure.Validation, "No answer for P01"))
         verify(connector, never()).submitEnquiry(any(), any(), any())(any())
         verify(repo, never()).set(any())
         succeed

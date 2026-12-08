@@ -18,6 +18,7 @@ package forms
 
 import forms.mappings.Mappings
 import play.api.data.{Form, Mapping}
+import play.api.data.validation.{Constraint, Invalid, Valid}
 import play.api.i18n.Messages
 
 import java.time.{LocalDate, ZoneOffset}
@@ -53,21 +54,39 @@ class DateFormProvider @Inject() extends Mappings {
 
   /** Dates up to and including today. `earliest = None` leaves the date open ended at the
     * start, for pages that only ask the answer not to be in the future.
+    *
+    * `notAfter` adds a second upper bound, for a page whose answer must also fall on or before a date
+    * given earlier in the journey. It is checked after the future check, so a date that is both in the
+    * future and past the earlier answer is reported as being in the future.
     */
   protected def boundedDateForm(
     prefix:      String,
     earliest:    Option[LocalDate],
     minErrorKey: Option[String] = None,
-    maxErrorKey: Option[String] = None
+    maxErrorKey: Option[String] = None,
+    notAfter:    Option[(LocalDate, String)] = None
   )(implicit messages: Messages): Form[LocalDate] = {
     val today = LocalDate.now(ZoneOffset.UTC)
+
+    val futureKey = maxErrorKey.getOrElse(s"$prefix.error.range")
+
+    // one constraint, so a date that breaks both upper bounds is reported once, as being in the future
+    val upperBound: Constraint[LocalDate] = notAfter match {
+      case None => maxDate(today, futureKey)
+      case Some((limit, errorKey)) =>
+        Constraint { date =>
+          if (date.isAfter(today)) Invalid(futureKey)
+          else if (date.isAfter(limit)) Invalid(errorKey)
+          else Valid
+        }
+    }
 
     val date: Mapping[LocalDate] = localDate(
       invalidKey     = s"$prefix.error.invalid",
       allRequiredKey = s"$prefix.error.required.all",
       twoRequiredKey = s"$prefix.error.required.two",
       requiredKey    = s"$prefix.error.required"
-    ).verifying(maxDate(today, maxErrorKey.getOrElse(s"$prefix.error.range")))
+    ).verifying(upperBound)
 
     Form(
       "value" -> earliest.fold(date) { min =>

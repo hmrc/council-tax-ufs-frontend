@@ -19,6 +19,7 @@ package services
 import config.FrontendAppConfig
 import connectors.BridgeIntegrationConnector
 import models.UserAnswers
+import models.submission.SubmissionFailure
 import pages.{PropertyIdPage, SubmissionReferencePage}
 import play.api.Logging
 import play.api.i18n.Lang
@@ -43,7 +44,7 @@ class SubmissionService @Inject()(
 )(implicit ec: ExecutionContext) extends Logging {
 
   // submitting twice returns the first reference and doesn't send again
-  def submit(answers: UserAnswers, userLang: Lang = Lang("en"))(implicit hc: HeaderCarrier): Future[Either[String, String]] =
+  def submit(answers: UserAnswers, userLang: Lang = Lang("en"))(implicit hc: HeaderCarrier): Future[Either[SubmissionFailure, String]] =
     answers.get(SubmissionReferencePage) match {
       case Some(existing) => Future.successful(Right(existing))
       case None =>
@@ -51,15 +52,15 @@ class SubmissionService @Inject()(
         payloadBuilder.build(reference, answers, userLang) match {
           case Left(errors) =>
             logger.error(s"[SubmissionService][submit] Could not build the submission for reference $reference: ${errors.mkString("; ")}")
-            Future.successful(Left(errors.mkString("; ")))
+            Future.successful(Left(SubmissionFailure(reference, SubmissionFailure.Validation, errors.mkString("; "))))
           case Right(payload) =>
             // logged before anything else can fail, so the JSON is visible even if the lookup or the post goes wrong
             if (appConfig.logSubmissionPayload)
               logger.warn(s"[SubmissionService][submit] Payload for $reference: ${Json.prettyPrint(Json.toJson(payload))}")
             send(answers, reference, payload).flatMap {
-              case Left(error) =>
-                logger.error(s"[SubmissionService][submit] Submission failed for reference $reference: $error")
-                Future.successful(Left(error))
+              case Left(failure) =>
+                logger.error(s"[SubmissionService][submit] Submission failed for reference $reference: ${failure.reason}")
+                Future.successful(Left(failure))
               case Right(_) =>
                 for {
                   updated <- Future.fromTry(answers.set(SubmissionReferencePage, reference))
@@ -68,20 +69,25 @@ class SubmissionService @Inject()(
             }.recover {
               case NonFatal(ex) =>
                 logger.error(s"[SubmissionService][submit] Unexpected failure for reference $reference: ${ex.getClass.getSimpleName}")
-                Left("Submission failed unexpectedly")
+                Left(SubmissionFailure(reference, SubmissionFailure.Technical, "Submission failed unexpectedly"))
             }
         }
     }
 
   // the enquiry goes against the latest list entry of the property, looked up fresh so a historic band is never used
   private def send(answers: UserAnswers, reference: String, payload: models.submission.SubmissionPayload)
-                  (implicit hc: HeaderCarrier): Future[Either[String, Unit]] =
+                  (implicit hc: HeaderCarrier): Future[Either[SubmissionFailure, Unit]] = {
+
+    def downstream(reason: String): SubmissionFailure = SubmissionFailure(reference, SubmissionFailure.Downstream, reason)
+
     answers.get(PropertyIdPage) match {
-      case None => Future.successful(Left("No property selected for the submission"))
+      case None =>
+        Future.successful(Left(SubmissionFailure(reference, SubmissionFailure.Validation, "No property selected for the submission")))
       case Some(propertyId) =>
         propertyDetailService.getLatestListEntry(propertyId).flatMap {
-          case Left(error)        => Future.successful(Left(error))
-          case Right(entry)       => connector.submitEnquiry(entry.listEntryId, entry.listType, payload)
+          case Left(error)  => Future.successful(Left(downstream(error)))
+          case Right(entry) => connector.submitEnquiry(entry.listEntryId, entry.listType, payload).map(_.left.map(downstream))
         }
     }
+  }
 }
