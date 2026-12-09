@@ -26,7 +26,7 @@ class WhenDidChangeHappenFormProvider @Inject() extends DateFormProvider {
 
   def apply(prefix: String = "whenDidChangeHappen")(implicit messages: Messages): Form[LocalDate] =
     dateFormFrom(prefix, WhenDidChangeHappenFormProvider.earliestDate,
-      minErrorKey = Some(s"$prefix.error.tooEarly"),
+      minErrorKey = Some(s"$prefix.error.minimum"),
       maxErrorKey = Some(s"$prefix.error.future"))
 }
 

@@ -32,18 +32,20 @@ class UninhabitableDateLastOccupiedFormProviderSpec extends DateBehaviours {
 
   ".value" - {
 
-    behave like dateField(form, "value", datesBetween(min = today.minusYears(50), max = today))
+    behave like dateField(form, "value", datesBetween(min = LocalDate.of(1993, 4, 1), max = today))
 
     behave like mandatoryDateField(form, "value", "uninhabitableDateLastOccupied.error.required.all")
 
     behave like dateFieldWithMax(form, "value", today, FormError("value", "uninhabitableDateLastOccupied.error.future"))
 
-    "must accept a date before 1 April 1993, as the property may have been empty for longer" in {
+    behave like dateFieldWithMin(form, "value", LocalDate.of(1993, 4, 1),
+      FormError("value", "uninhabitableDateLastOccupied.error.minimum"))
+
+    "must reject a date before 1 April 1993, as Council Tax banding started then" in {
 
       val result = form.bind(Map("value.day" -> "31", "value.month" -> "3", "value.year" -> "1993"))
 
-      result.errors mustBe empty
-      result.value.value mustEqual LocalDate.of(1993, 3, 31)
+      result.errors must contain only FormError("value", "uninhabitableDateLastOccupied.error.minimum")
     }
 
     "must reject a date that is not real" in {
@@ -83,9 +85,9 @@ class UninhabitableDateLastOccupiedFormProviderSpec extends DateBehaviours {
         .errors must contain only FormError("value", "uninhabitableDateLastOccupied.error.future")
     }
 
-    "must only check the future when it is not known" in {
+    "must only check the bounds that do not depend on it when it is not known" in {
       new UninhabitableDateLastOccupiedFormProvider()(None)
-        .bind(Map("value.day" -> "1", "value.month" -> "1", "value.year" -> "1990")).errors mustBe empty
+        .bind(Map("value.day" -> "1", "value.month" -> "1", "value.year" -> "1994")).errors mustBe empty
     }
   }
 }

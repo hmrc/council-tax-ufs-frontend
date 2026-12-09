@@ -571,7 +571,7 @@ whenDidChangeHappen.error.required.two    = Enter the date the change happened
 whenDidChangeHappen.error.required        = Enter the date the change happened
 whenDidChangeHappen.error.invalid         = Enter a real date
 whenDidChangeHappen.error.future          = The date must be today or in the past
-whenDidChangeHappen.error.tooEarly        = The date your property was demolished or became uninhabitable must be between 1 April 1993 and today
+whenDidChangeHappen.error.minimum         = Date must be on or after 1 April 1993
 whenDidChangeHappen.checkYourAnswersLabel = When the change happened
 whenDidChangeHappen.change.hidden         = when the change happened
 
@@ -593,7 +593,7 @@ localAreaChangesDate.error.required.two    = Date must include a day, month and 
 localAreaChangesDate.error.required        = Date must include a day, month and year
 localAreaChangesDate.error.invalid         = Enter a real date
 localAreaChangesDate.error.future          = The date must be today or in the past
-localAreaChangesDate.error.tooEarly        = The date your property was demolished or became uninhabitable must be between 1 April 1993 and today
+localAreaChangesDate.error.minimum         = Date must be on or after 1 April 1993
 localAreaChangesDate.checkYourAnswersLabel = When the permanent changes took place
 localAreaChangesDate.change.hidden         = when the permanent changes took place
 deletionOptions.change.hidden         = deletionOptions
@@ -877,7 +877,7 @@ uninhabitableDate.hint                  = This is the earliest date that you wer
 uninhabitableDate.example               = For example, if the date was 27 April 2025, enter 27 4 2025.
 uninhabitableDate.checkYourAnswersLabel = Date the property became derelict or could not be lived in
 uninhabitableDate.error.required.all    = Enter the date you could no longer live in your property
-uninhabitableDate.error.required.two    = Date must include a day, month and year
+uninhabitableDate.error.required.two    = Date must include a day,  month and year
 uninhabitableDate.error.required        = Date must include a day, month and year
 uninhabitableDate.error.invalid         = Enter a real date
 uninhabitableDate.error.minimum         = Date must be on or after 1 April 1993
@@ -894,7 +894,7 @@ uninhabitableDateLastOccupied.error.required.two    = Date must include a day, m
 uninhabitableDateLastOccupied.error.required        = Date must include a day, month and year
 uninhabitableDateLastOccupied.error.invalid         = Enter a real date
 uninhabitableDateLastOccupied.error.future          = Date must be today or in the past
-uninhabitableDateLastOccupied.error.afterUninhabitable = The date someone last lived in the property must be on or before the date the property became derelict or could not be lived in
+uninhabitableDateLastOccupied.error.minimum         = Date must be on or after 1 April 1993
 uninhabitableDateLastOccupied.change.hidden         = Date someone last lived in the property
 
 # --- uninhabitableDetailsPlan ---
@@ -992,6 +992,7 @@ renoStartDate.error.required.all    = Enter the date the renovation started
 renoStartDate.error.required.two    = Date must include a day, month and year
 renoStartDate.error.required        = Date must include a day, month and year
 renoStartDate.error.invalid         = Enter a real date
+renoStartDate.error.minimum         = Date must be on or after 1 April 1993
 renoStartDate.error.future          = The date must be today or in the past
 renoStartDate.change.hidden         = Date the major works or renovation started
 
@@ -1054,6 +1055,7 @@ partDemoDate.error.required.all    = Enter the demolition date
 partDemoDate.error.required.two    = Date must include a day, month and year
 partDemoDate.error.required        = Date must include a day, month and year
 partDemoDate.error.invalid         = Enter a real date
+partDemoDate.error.minimum         = Date must be on or after 1 April 1993
 partDemoDate.error.future          = The date must be today or in the past
 partDemoDate.change.hidden         = Date part of the property was demolished
 
@@ -1118,7 +1120,7 @@ domesticDate.error.required.two    = Date must include a day, month and year
 domesticDate.error.required        = Date must include a day, month and year
 domesticDate.error.invalid         = Enter a real date
 domesticDate.error.future          = The date must be today or in the past
-domesticDate.error.minimum         = The date your property was demolished or became uninhabitable must be between 1 April 1993 and today
+domesticDate.error.minimum         = Date must be on or after 1 April 1993
 domesticDate.change.hidden         = Date the property became your home
 
 # --- addressChanged ---
@@ -1149,7 +1151,7 @@ businessDate.error.required.two    = Date must include a day, month and year
 businessDate.error.required        = Date must include a day, month and year
 businessDate.error.invalid         = Enter a real date
 businessDate.error.future          = The date must be today or in the past
-businessDate.error.minimum         = The date your property was demolished or became uninhabitable must be between 1 April 1993 and today
+businessDate.error.minimum         = Date must be on or after 1 April 1993
 businessDate.change.hidden         = Date the home changed to business use
 checkYourAnswers.submissionError.title = There was a problem sending your request
 checkYourAnswers.submissionError.body = Your request has not been sent and your answers have been kept. Select ''Confirm and send'' to try again.

@@ -28,7 +28,7 @@ class RenoStartDateFormProviderSpec extends DateBehaviours {
   private implicit val messages: Messages = stubMessages()
   private val form = new RenoStartDateFormProvider()()
 
-  private val earliest = LocalDate.of(1900, 1, 1)
+  private val earliest = LocalDate.of(1993, 4, 1)
   private val today    = LocalDate.now(ZoneOffset.UTC)
 
   ".value" - {
@@ -36,6 +36,8 @@ class RenoStartDateFormProviderSpec extends DateBehaviours {
     behave like dateField(form, "value", datesBetween(min = earliest, max = today))
 
     behave like mandatoryDateField(form, "value", "renoStartDate.error.required.all")
+
+    behave like dateFieldWithMin(form, "value", earliest, FormError("value", "renoStartDate.error.minimum"))
 
     behave like dateFieldWithMax(form, "value", today, FormError("value", "renoStartDate.error.future"))
 

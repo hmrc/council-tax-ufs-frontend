@@ -28,7 +28,7 @@ class PartDemoDateFormProviderSpec extends DateBehaviours {
   private implicit val messages: Messages = stubMessages()
   private val form = new PartDemoDateFormProvider()()
 
-  private val earliest = LocalDate.of(1900, 1, 1)
+  private val earliest = LocalDate.of(1993, 4, 1)
   private val today    = LocalDate.now(ZoneOffset.UTC)
 
   ".value" - {
@@ -36,6 +36,8 @@ class PartDemoDateFormProviderSpec extends DateBehaviours {
     behave like dateField(form, "value", datesBetween(min = earliest, max = today))
 
     behave like mandatoryDateField(form, "value", "partDemoDate.error.required.all")
+
+    behave like dateFieldWithMin(form, "value", earliest, FormError("value", "partDemoDate.error.minimum"))
 
     behave like dateFieldWithMax(form, "value", today, FormError("value", "partDemoDate.error.future"))
 
