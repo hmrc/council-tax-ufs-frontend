@@ -94,6 +94,7 @@ object FormSubmissionAuditEvent {
     Seq(
       CouncilTaxLiabilityStartDatePage,
       DemolishedDatePage,
+      UninhabitableDatePage,
       RenoStartDatePage,
       PartDemoDatePage,
       PropertyChangeDatePage,
@@ -117,6 +118,10 @@ object FormSubmissionAuditEvent {
       // asked on both journeys
       "reasonForChallenge"        -> answers.get(ReasonForReviewPage).map(_.toString),
       "yourConnectionToProperty"  -> responsible.map(_.toString),
+      // named by the FormSubmission audit spec, but no page in this service asks either question yet, so these
+      // are always null; they are kept so the Splunk fields exist and match the other council tax services
+      "currentPropertyOccupier"   -> None,
+      "propertyOwner"             -> None,
       // only captured when the user is acting for the council tax payer rather than being them
       "councilTaxPayerFirstName"  -> payer.map(_.firstName),
       "councilTaxPayerLastName"   -> payer.map(_.lastName),

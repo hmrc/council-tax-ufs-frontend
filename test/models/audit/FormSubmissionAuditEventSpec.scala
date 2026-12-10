@@ -22,7 +22,7 @@ import org.scalatest.TryValues
 import org.scalatest.freespec.AnyFreeSpec
 import org.scalatest.matchers.must.Matchers
 import pages._
-import play.api.libs.json.Json
+import play.api.libs.json.{JsNull, Json}
 
 import java.time.LocalDate
 
@@ -105,6 +105,30 @@ class FormSubmissionAuditEventSpec extends AnyFreeSpec with Matchers with TryVal
       event.submitted.get("proposedDateForChangeOfBand") mustBe Some("2025-02-03")
     }
 
+    "must record the derelict journey's answers, including why the property cannot be lived in and when" in {
+      val derelict =
+        UserAnswers("id")
+          .set(ReasonForReviewPage, ReasonForReview.Changesaffectedproperty).success.value
+          .set(deletionOptionsPage, deletionOptions.Demolished).success.value
+          .set(PropertyUninhabitablePage, PropertyUninhabitable.Derelict).success.value
+          .set(UninhabitableDetailsPage, UninhabitableDetails.Other).success.value
+          .set(UninhabitableDetailsOtherPage, "Roof collapsed").success.value
+          .set(UninhabitableDatePage, LocalDate.of(2024, 5, 6)).success.value
+          .set(UninhabitableDateLastOccupiedPage, LocalDate.of(2024, 1, 2)).success.value
+
+      val submitted = FormSubmissionAuditEvent.from("Int-1", derelict, "en", Right("HDJ2123F")).submitted
+
+      submitted.get("reasonForChallenge") mustBe Some("changes-affected-property")
+      submitted.get("physicalChangeType") mustBe Some("demolished")
+      submitted.get("propertyUninhabitableType") mustBe Some("derelict")
+      submitted.get("uninhabitableReason") mustBe Some("other")
+      submitted.get("uninhabitableReasonDetails") mustBe Some("Roof collapsed")
+      submitted.get("uninhabitableDate") mustBe Some("2024-05-06")
+      submitted.get("uninhabitableDateLastOccupied") mustBe Some("2024-01-02")
+      // the date the property became derelict is the one the band should change from
+      submitted.get("proposedDateForChangeOfBand") mustBe Some("2024-05-06")
+    }
+
     "must leave out answers that were never given" in {
       val event = FormSubmissionAuditEvent.from("Int-1", UserAnswers("id"), "en", Right("HDJ2123F"))
 
@@ -139,8 +163,38 @@ class FormSubmissionAuditEventSpec extends AnyFreeSpec with Matchers with TryVal
       json("phoneNumber") mustBe Json.toJson("07123456789")
       json("proposedDateForChangeOfBand") mustBe Json.toJson("2026-10-01")
 
-      json.keys must not contain "failureCategory"
-      json.keys must not contain "failureReason"
+      // fields are always present for Splunk, so the failure details are sent as null on success
+      json("failureCategory") mustBe JsNull
+      json("failureReason") mustBe JsNull
+    }
+
+    "must send the other journey's fields as null, so every field is present in Splunk" in {
+      // `answers` follows the band challenge journey, so none of the property changes questions were asked
+      val json = Json.toJsObject(FormSubmissionAuditEvent.from("Int-1", answers, "en", Right("HDJ2123F")))
+
+      json("proposedBand") mustBe Json.toJson("bandA")
+      Seq(
+        "physicalChangeType", "whatHasChangedReason", "whatHasChangedDate",
+        "propertyUninhabitableType", "uninhabitableReason", "uninhabitableReasonDetails",
+        "uninhabitableDate", "uninhabitableDateLastOccupied", "councilTaxPayerFirstName",
+        "currentPropertyOccupier", "propertyOwner"
+      ).foreach(field => json(field) mustBe JsNull)
+    }
+
+    "must report every attribute the FormSubmission event is specified to carry" in {
+      val json = Json.toJsObject(FormSubmissionAuditEvent.from("", UserAnswers("id"), "en", Right("HDJ2123F")))
+
+      json.keys must contain allOf (
+        "userId", "address", "postcode", "country", "councilTaxBand", "localAuthorityName",
+        "localAuthorityReferenceNumber", "localAuthorityWebsite", "courtCode", "improvementIndicator",
+        "mixedUse", "propertyId", "propertyUrl", "withEffectFrom",
+        "challengeId", "email", "firstName", "lastName", "phoneNumber", "isCouncilTaxPayer", "language",
+        "physicalChangeType", "proposedDateForChangeOfBand", "reasonForChallenge", "whatHasChangedDate",
+        "whatHasChangedReason", "yourConnectionToProperty", "proposedBand",
+        "currentPropertyOccupier", "propertyOwner",
+        "propertyUninhabitableType", "uninhabitableReason", "uninhabitableDate",
+        "isSuccessful", "failureCategory", "failureReason"
+      )
     }
 
     "must include the failure details when the submission did not go through" in {
@@ -152,10 +206,14 @@ class FormSubmissionAuditEventSpec extends AnyFreeSpec with Matchers with TryVal
       json("failureReason") mustBe Json.toJson("No answer for P01")
     }
 
-    "must send only the four always-present fields when nothing else is known" in {
+    "must send every other field as null when nothing else is known" in {
       val json = Json.toJsObject(FormSubmissionAuditEvent.from("", UserAnswers("id"), "en", Right("HDJ2123F")))
 
-      json.keys mustBe Set("userId", "challengeId", "language", "isSuccessful")
+      val alwaysPresent = Set("userId", "challengeId", "language", "isSuccessful")
+
+      json.keys must contain allElementsOf (alwaysPresent ++ FormSubmissionAuditEvent.fieldNames)
+      json.keys must contain allOf ("isCouncilTaxPayer", "failureCategory", "failureReason", "propertyId")
+      (json.keys -- alwaysPresent).foreach(key => json(key) mustBe JsNull)
     }
   }
 }
