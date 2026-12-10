@@ -27,7 +27,8 @@ class RenoStartDateFormProvider @Inject() extends DateFormProvider {
   def apply()(implicit messages: Messages): Form[LocalDate] =
     boundedDateForm(
       prefix      = "renoStartDate",
-      earliest    = None,
+      earliest    = Some(UninhabitableDateFormProvider.earliestDate),
+      minErrorKey = Some("renoStartDate.error.minimum"),
       maxErrorKey = Some("renoStartDate.error.future")
     )
 }

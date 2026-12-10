@@ -793,6 +793,7 @@ uninhabitableDateLastOccupied.error.required.two    = Rhaid i’r dyddiad gynnwy
 uninhabitableDateLastOccupied.error.required        = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
 uninhabitableDateLastOccupied.error.invalid         = Rhowch ddyddiad cywir
 uninhabitableDateLastOccupied.error.future          = Rhaid i’r dyddiad fod yn ddyddiad heddiw neu’n ddyddiad yn y gorffennol
+uninhabitableDateLastOccupied.error.minimum         = Rhaid i’r dyddiad fod ar ôl 1 Ebrill 1993
 uninhabitableDateLastOccupied.error.afterUninhabitable = Rhaid i’r dyddiad y bu rhywun yn byw yn yr eiddo ddiwethaf fod ar neu cyn y dyddiad yr aeth yr eiddo yn adfeiliedig neu pan na ellid byw ynddo
 uninhabitableDateLastOccupied.change.hidden         = Y dyddiad y bu rhywun yn byw yn yr eiddo ddiwethaf
 
@@ -860,6 +861,7 @@ renoStartDate.error.required.all    = Nodwch y dyddiad y dechreuodd y gwaith adn
 renoStartDate.error.required.two    = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
 renoStartDate.error.required        = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
 renoStartDate.error.invalid         = Rhowch ddyddiad cywir
+renoStartDate.error.minimum         = Rhaid i’r dyddiad fod ar ôl 1 Ebrill 1993
 renoStartDate.error.future          = Rhaid i’r dyddiad fod yn ddyddiad heddiw neu’n ddyddiad yn y gorffennol
 
 # --- renoCompletionDate ---
@@ -913,6 +915,7 @@ partDemoDate.error.required.all    = Nodwch y dyddiad dymchwel
 partDemoDate.error.required.two    = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
 partDemoDate.error.required        = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
 partDemoDate.error.invalid         = Rhowch ddyddiad cywir
+partDemoDate.error.minimum         = Rhaid i’r dyddiad fod ar ôl 1 Ebrill 1993
 partDemoDate.error.future          = Rhaid i’r dyddiad fod yn ddyddiad heddiw neu’n ddyddiad yn y gorffennol
 
 # --- partDemoDetails ---
@@ -1067,7 +1070,7 @@ reviewOverview.derelict.afterDecision   = You have 4 months after the date of th
 dateNotice.change.hidden         = DateNotice
 whatHasChanged.checkYourAnswersLabel = Details of what has changed
 whatHasChanged.change.hidden         = details of what has changed
-whenDidChangeHappen.error.tooEarly        = The date your property was demolished or became uninhabitable must be between 1 April 1993 and today
+whenDidChangeHappen.error.minimum        = The date your property was demolished or became uninhabitable must be between 1 April 1993 and today
 whenDidChangeHappen.checkYourAnswersLabel = When the change happened
 whenDidChangeHappen.change.hidden         = when the change happened
 localAreaChanges.error.maxLength       = Details of the changes must be 5000 characters or fewer
@@ -1076,7 +1079,7 @@ localAreaChanges.change.hidden         = permanent changes in your local area
 localAreaChangesDate.title                 = When did these permanent changes take place?
 localAreaChangesDate.heading               = When did these permanent changes take place?
 localAreaChangesDate.hint                  = For example, if the changes in your local area happened on 27 April 2025, enter 27 4 2025.
-localAreaChangesDate.error.tooEarly        = The date your property was demolished or became uninhabitable must be between 1 April 1993 and today
+localAreaChangesDate.error.minimum        = The date your property was demolished or became uninhabitable must be between 1 April 1993 and today
 localAreaChangesDate.checkYourAnswersLabel = When the permanent changes took place
 localAreaChangesDate.change.hidden         = when the permanent changes took place
 deletionOptions.change.hidden         = deletionOptions

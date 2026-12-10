@@ -31,7 +31,8 @@ class UninhabitableDateLastOccupiedFormProvider @Inject() extends DateFormProvid
   def apply(uninhabitableDate: Option[LocalDate] = None)(implicit messages: Messages): Form[LocalDate] =
     boundedDateForm(
       prefix      = "uninhabitableDateLastOccupied",
-      earliest    = None,
+      earliest    = Some(UninhabitableDateFormProvider.earliestDate),
+      minErrorKey = Some("uninhabitableDateLastOccupied.error.minimum"),
       maxErrorKey = Some("uninhabitableDateLastOccupied.error.future"),
       notAfter    = uninhabitableDate.map(_ -> "uninhabitableDateLastOccupied.error.afterUninhabitable")
     )

@@ -45,8 +45,8 @@ class WhenDidChangeHappenFormProviderSpec extends SpecBase {
     }
 
     "must not bind a date before 1 April 1993" in {
-      bind(LocalDate.of(1993, 3, 31)).errors mustBe Seq(FormError("value", "whenDidChangeHappen.error.tooEarly"))
-      bind(LocalDate.of(1990, 1, 1)).errors mustBe Seq(FormError("value", "whenDidChangeHappen.error.tooEarly"))
+      bind(LocalDate.of(1993, 3, 31)).errors mustBe Seq(FormError("value", "whenDidChangeHappen.error.minimum"))
+      bind(LocalDate.of(1990, 1, 1)).errors mustBe Seq(FormError("value", "whenDidChangeHappen.error.minimum"))
     }
 
     "must not bind a future date" in {
