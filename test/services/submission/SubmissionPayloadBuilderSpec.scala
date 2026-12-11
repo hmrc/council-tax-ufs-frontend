@@ -103,7 +103,7 @@ class SubmissionPayloadBuilderSpec extends JourneyFixtures {
       (json \ "product" \ "person" \ "communications" \ "taxPayerCapacity" \ "code").as[String] mustBe "TXP"
       (json \ "product" \ "person" \ "communications" \ "repCapacity").as[JsObject] mustBe Json.obj("code" -> "REP", "meaning" -> "")
       (json \ "product" \ "person" \ "communications" \ "repFirstName").toOption mustBe None
-      (json \ "product" \ "person" \ "customerCapacity" \ "code").as[String] mustBe "TXP"
+      (json \ "product" \ "person" \ "city" \ "code").as[String] mustBe "TXP"
       (json \ "product" \ "person" \ "taxPayerCapacity" \ "code").as[String] mustBe "TXP"
       (json \ "product" \ "person" \ "capacity").toOption mustBe None
       (json \ "product" \ "relationship" \ "class" \ "code").as[String] mustBe "COUNCIL_TAX"
