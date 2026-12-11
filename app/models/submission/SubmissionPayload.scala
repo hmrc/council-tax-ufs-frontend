@@ -22,7 +22,7 @@ import play.api.libs.json._
 final case class QuestionAnswer(code: String, question: String, answer: String) {
 
   // the receiving side expects each question and answer as a JSON document held in a string
-  def text: String = Json.stringify(Json.obj("question" -> question, "answer" -> answer))
+  def text: String = Json.stringify(Json.obj("Question" -> question, "Answer" -> answer))
 }
 
 final case class SubmissionFile(mimeType: String, label: String, pointer: Option[String])
