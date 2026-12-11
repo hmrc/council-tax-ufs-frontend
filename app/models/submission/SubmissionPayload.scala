@@ -22,10 +22,20 @@ import play.api.libs.json._
 final case class QuestionAnswer(code: String, question: String, answer: String) {
 
   // the receiving side expects each question and answer as a JSON document held in a string
-  def text: String = Json.stringify(Json.obj("Question" -> question, "Answer" -> answer))
+  def text: String = Json.stringify(Json.obj("question" -> question, "answer" -> answer))
 }
 
 final case class SubmissionFile(mimeType: String, label: String, pointer: Option[String])
+
+/** How the person would like to be contacted, as bridge-integration's `CommunicationPreference` expects it. */
+final case class ContactPreference(email: Boolean, phone: Boolean, post: Boolean)
+
+object ContactPreference {
+  implicit val format: OFormat[ContactPreference] = Json.format[ContactPreference]
+
+  def fromSelection(selected: Set[String]): Option[ContactPreference] =
+    Option.when(selected.nonEmpty)(ContactPreference(selected("email"), selected("phone"), selected("post")))
+}
 
 /** The people on the enquiry, as bridge-integration's `Communications` expects them.
   *
@@ -37,13 +47,13 @@ final case class Communications(
   taxPayerLastName: Option[String],
   taxPayerEmail: Option[String] = None,
   taxPayerTelephoneNumber: Option[String] = None,
-  taxPayerContactPreference: Option[String] = None,
+  taxPayerContactPreference: Option[ContactPreference] = None,
   taxPayerContactAddress: Option[String] = None,
   repFirstName: Option[String] = None,
   repLastName: Option[String] = None,
   repEmail: Option[String] = None,
   repTelephoneNumber: Option[String] = None,
-  repContactPreference: Option[String] = None,
+  repContactPreference: Option[ContactPreference] = None,
   repContactAddress: Option[String] = None
 )
 
@@ -71,7 +81,7 @@ object SubmissionPayload {
       "artifact_code" -> "CTB",
       "protodata_ptr" -> "https://www.sandwell.gov.uk/council-tax/council-tax-bill-explained"
     ),
-    "type"  -> Json.obj("code" -> "REPRESENTATIVE", "meaning" -> "Acts on behalf of taxpayer"),
+    "type"  -> Json.obj("code" -> "LIB", "meaning" -> "Acts on behalf of taxpayer"),
     "class" -> Json.obj("code" -> "COUNCIL_TAX", "meaning" -> "Council Tax Challenge")
   )
 
@@ -92,31 +102,31 @@ object SubmissionPayload {
   private val repCapacity: JsObject = Json.obj("code" -> "REP", "meaning" -> "")
 
   private def communicationsJson(c: Communications): JsObject = {
-    def fields(entries: (String, Option[String])*): JsObject =
-      JsObject(entries.collect { case (key, Some(value)) => key -> JsString(value) })
+    def fields(entries: (String, Option[JsValue])*): JsObject =
+      JsObject(entries.collect { case (key, Some(value)) => key -> value })
+
+    def str(value: Option[String]): Option[JsValue] = value.map(JsString(_))
 
     Json.obj("repCapacity" -> repCapacity, "taxPayerCapacity" -> customerCapacity) ++ fields(
-      "repFirstName"              -> c.repFirstName,
-      "repLastName"               -> c.repLastName,
-      "repEmail"                  -> c.repEmail,
-      "repTelephoneNumber"        -> c.repTelephoneNumber,
-      "repContactPreference"      -> c.repContactPreference,
-      "repContactAddress"         -> c.repContactAddress,
-      "taxPayerFirstName"         -> c.taxPayerFirstName,
-      "taxPayerLastName"          -> c.taxPayerLastName,
-      "taxPayerEmail"             -> c.taxPayerEmail,
-      "taxPayerTelephoneNumber"   -> c.taxPayerTelephoneNumber,
-      "taxPayerContactPreference" -> c.taxPayerContactPreference,
-      "taxPayerContactAddress"    -> c.taxPayerContactAddress
+      "repFirstName"              -> str(c.repFirstName),
+      "repLastName"               -> str(c.repLastName),
+      "repEmail"                  -> str(c.repEmail),
+      "repTelephoneNumber"        -> str(c.repTelephoneNumber),
+      "repContactPreference"      -> c.repContactPreference.map(Json.toJson(_)),
+      "repContactAddress"         -> str(c.repContactAddress),
+      "taxPayerFirstName"         -> str(c.taxPayerFirstName),
+      "taxPayerLastName"          -> str(c.taxPayerLastName),
+      "taxPayerEmail"             -> str(c.taxPayerEmail),
+      "taxPayerTelephoneNumber"   -> str(c.taxPayerTelephoneNumber),
+      "taxPayerContactPreference" -> c.taxPayerContactPreference.map(Json.toJson(_)),
+      "taxPayerContactAddress"    -> str(c.taxPayerContactAddress)
     )
   }
 
   // bridge-integration takes the council tax payer's capacity from taxPayerCapacity, and they are always on the enquiry
   private def personJson(c: Communications): JsObject =
     Json.obj(
-      "communications"   -> communicationsJson(c),
-      "customerCapacity" -> customerCapacity,
-      "taxPayerCapacity" -> customerCapacity
+      "communications"   -> communicationsJson(c)
     )
 
   implicit val writes: OWrites[SubmissionPayload] = OWrites { p =>

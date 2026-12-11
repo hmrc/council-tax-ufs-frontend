@@ -17,7 +17,7 @@
 package services.submission
 
 import models._
-import models.submission.SubmissionPayload
+import models.submission.{ContactPreference, SubmissionPayload}
 import pages._
 import play.api.libs.json.{JsObject, Json}
 
@@ -103,13 +103,13 @@ class SubmissionPayloadBuilderSpec extends JourneyFixtures {
       (json \ "product" \ "person" \ "communications" \ "taxPayerCapacity" \ "code").as[String] mustBe "TXP"
       (json \ "product" \ "person" \ "communications" \ "repCapacity").as[JsObject] mustBe Json.obj("code" -> "REP", "meaning" -> "")
       (json \ "product" \ "person" \ "communications" \ "repFirstName").toOption mustBe None
-      (json \ "product" \ "person" \ "customerCapacity" \ "code").as[String] mustBe "TXP"
+      (json \ "product" \ "person" \ "customerCapacity").toOption mustBe None
       (json \ "product" \ "person" \ "taxPayerCapacity" \ "code").as[String] mustBe "TXP"
       (json \ "product" \ "person" \ "capacity").toOption mustBe None
       (json \ "product" \ "relationship" \ "class" \ "code").as[String] mustBe "COUNCIL_TAX"
       (json \ "premises" \ 0 \ "unique_statutory_ref").as[String] mustBe "J03"
       Json.parse((json \ "premises" \ 0 \ "statements" \ 0 \ "text").as[String]) mustBe
-        Json.obj("Question" -> "Tell us why you think the Council Tax band is wrong?", "Answer" -> "Neighbours are in a lower band")
+        Json.obj("question" -> "Tell us why you think the Council Tax band is wrong?", "answer" -> "Neighbours are in a lower band")
       (json \ "premises" \ 0 \ "information" \ 0 \ "unique_statutory_ref").as[String] mustBe "I04"
       (json \ "proposition" \ 0 \ "unique_statutory_ref").as[String] mustBe "P01"
       (json \ "proposition" \ 0 \ "alterations").as[Seq[String]].size mustBe 1
@@ -119,7 +119,7 @@ class SubmissionPayloadBuilderSpec extends JourneyFixtures {
       val payer = CouncilTaxPayerDetails("Jane", "Smith", "jane@example.com")
       val self  = build(set(complete("J02"), CouncilTaxPayerDetailsPage, payer)).value.communications
       self.taxPayerFirstName mustBe Some("John")
-      self.taxPayerContactPreference mustBe Some("EMAIL")
+      self.taxPayerContactPreference mustBe Some(ContactPreference(email = true, phone = false, post = false))
       self.taxPayerContactAddress mustBe Some("1 High Street, London, SW1A 1AA")
       self.repFirstName mustBe None
 
@@ -130,7 +130,7 @@ class SubmissionPayloadBuilderSpec extends JourneyFixtures {
       acting.taxPayerContactPreference mustBe None
       acting.taxPayerContactAddress mustBe None
       acting.repFirstName mustBe Some("John")
-      acting.repContactPreference mustBe Some("EMAIL")
+      acting.repContactPreference mustBe Some(ContactPreference(email = true, phone = false, post = false))
       acting.repContactAddress mustBe Some("1 High Street, London, SW1A 1AA")
 
       val actingJson = Json.toJson(build(set(set(complete("J02"), CouncilTaxPayerDetailsPage, payer), CouncilTaxResponsiblePage, CouncilTaxResponsible.ActingFor)).value)
@@ -155,7 +155,8 @@ class SubmissionPayloadBuilderSpec extends JourneyFixtures {
           (comms \ "taxPayerEmail").as[String] mustBe "john@example.com"
           (comms \ "taxPayerTelephoneNumber").as[String] mustBe "01234 567890"
           (comms \ "taxPayerContactAddress").as[String] mustBe "1 High Street, Flat 2, London, Greater London, SW1A 1AA"
-          (comms \ "taxPayerContactPreference").as[String] mustBe preference.toSeq.sorted.map(_.toUpperCase).mkString(",")
+          (comms \ "taxPayerContactPreference").as[JsObject] mustBe Json.obj(
+            "email" -> preference("email"), "phone" -> preference("phone"), "post" -> preference("post"))
         }
       }
     }

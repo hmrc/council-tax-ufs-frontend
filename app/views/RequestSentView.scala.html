@@ -22,9 +22,13 @@
   govukPanel: GovukPanel
 )
 
-@(reference: String, feedbackOrigin: models.FeedbackOrigin)(implicit request: Request[_], messages: Messages)
+@(reference: String, feedbackOrigin: models.FeedbackOrigin, address: Option[String] = None)(implicit request: Request[_], messages: Messages)
 
 @layout(pageTitle = titleNoForm(messages("requestSent.title")), showBackLink = false) {
+
+  @address.map { addr =>
+    <span class="govuk-caption-l" id="property-address">@addr</span>
+  }
 
   @govukPanel(Panel(
     title = Text(messages("requestSent.heading")),
