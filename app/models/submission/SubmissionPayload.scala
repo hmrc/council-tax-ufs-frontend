@@ -123,7 +123,7 @@ object SubmissionPayload {
     )
   }
 
-  // bridge-integration takes the council tax payer's capacity from taxPayerCapacity, and they are always on the enquiry
+  // the council tax payer's capacity is sent in communications.taxPayerCapacity only; person.taxPayerCapacity is optional in bridge-integration
   private def personJson(c: Communications): JsObject =
     Json.obj(
       "communications"   -> communicationsJson(c)

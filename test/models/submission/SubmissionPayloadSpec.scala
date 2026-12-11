@@ -103,8 +103,8 @@ class SubmissionPayloadSpec extends AnyFreeSpec with Matchers {
     "must send the person in the shape bridge-integration 0.71.0 reads" in {
       val person = (json \ "product" \ "person").as[JsObject]
 
-      person.keys mustBe Set("communications", "taxPayerCapacity")
-      (person \ "taxPayerCapacity").get mustBe Json.obj("code" -> "TXP", "meaning" -> "Council Tax Payer")
+      person.keys mustBe Set("communications")
+      (person \ "communications" \ "taxPayerCapacity").get mustBe Json.obj("code" -> "TXP", "meaning" -> "Council Tax Payer")
       (person \ "communications" \ "taxPayerFirstName").as[String] mustBe "John"
       (person \ "communications" \ "taxPayerLastName").as[String] mustBe "Smith"
       (person \ "communications" \ "taxPayerEmail").as[String] mustBe "john.smith@test.com"

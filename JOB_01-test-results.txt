@@ -1,0 +1,103 @@
+[info] loading global plugins from /Users/2391439/.sbt/1.0/plugins
+[info] loading project definition from /Users/2391439/Library/CloudStorage/OneDrive-Cognizant/Documents/HMRC/council-tax-ufs-frontend/project
+[info] SbtAutoBuildPlugin - adding projectSettings
+[info] SbtAutoBuildPlugin - adding projectSettings
+[info] SbtAutoBuildPlugin - adding global settings
+[info] SbtAutoBuildPlugin - repository is marked public. Licence headers will be added to all source files
+[info] SbtAutoBuildPlugin - repository is marked public. Licence headers will be added to all source files
+[info]   __              __
+[info]   \ \     ____   / /____ _ __  __
+[info]    \ \   / __ \ / // __ `// / / /
+[info]    / /  / /_/ // // /_/ // /_/ /
+[info]   /_/  / .___//_/ \__,_/ \__, /
+[info]       /_/               /____/
+[info] 
+[info] Version 3.0.10 running Java 25.0.2
+[info] 
+[info] Play is run entirely by the community. Please consider contributing and/or donating:
+[info] https://www.playframework.com/sponsors
+[info] 
+[info] sbt-sass-compiler: Checking for Sass files needing compilation
+[info] sbt-sass-compiler: No changes to Sass files, sbt-sass-compiler skipping compilation
+[info] compiling 1 Scala source to /Users/2391439/Library/CloudStorage/OneDrive-Cognizant/Documents/HMRC/council-tax-ufs-frontend/target/scala-3.3.5/test-classes ...
+[info] done compiling
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by scala.runtime.LazyVals$ (file:/Users/2391439/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala3-library_3/3.3.7/scala3-library_3-3.3.7.jar)
+WARNING: Please consider reporting this to the maintainers of class scala.runtime.LazyVals$
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[info] SubmissionPayloadSpec:
+[info] SubmissionPayload, compared with bridge-integration's JOB_01 acceptance test
+[info] - must send the premises exactly as JOB_01 does
+[info] - must send the propositions exactly as JOB_01 does
+[info] - must hold each question and answer as well-formed JSON with lowercase keys
+[info] - must send the person in the shape bridge-integration 0.71.0 reads
+[info] - must send the contact preference as an email, phone and post object
+15:13:28,503 |-INFO in ch.qos.logback.classic.LoggerContext[default] - This is logback-classic version 1.5.22
+15:13:28,503 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6bfb40e - No custom configurators were discovered as a service.
+15:13:28,503 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6bfb40e - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+15:13:28,504 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6bfb40e - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+15:13:28,504 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+15:13:28,504 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [file:/Users/2391439/Library/CloudStorage/OneDrive-Cognizant/Documents/HMRC/council-tax-ufs-frontend/target/scala-3.3.5/test-classes/logback.xml]
+15:13:28,505 |-WARN in ch.qos.logback.classic.util.DefaultJoranConfigurator@47f18e8e - Resource [logback.xml] occurs multiple times on the classpath.
+15:13:28,505 |-WARN in ch.qos.logback.classic.util.DefaultJoranConfigurator@47f18e8e - Resource [logback.xml] occurs at [file:/Users/2391439/Library/CloudStorage/OneDrive-Cognizant/Documents/HMRC/council-tax-ufs-frontend/target/scala-3.3.5/classes/logback.xml]
+15:13:28,505 |-WARN in ch.qos.logback.classic.util.DefaultJoranConfigurator@47f18e8e - Resource [logback.xml] occurs at [file:/Users/2391439/Library/CloudStorage/OneDrive-Cognizant/Documents/HMRC/council-tax-ufs-frontend/target/scala-3.3.5/test-classes/logback.xml]
+15:13:28,569 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Main configuration file URL: file:/Users/2391439/Library/CloudStorage/OneDrive-Cognizant/Documents/HMRC/council-tax-ufs-frontend/target/scala-3.3.5/test-classes/logback.xml
+15:13:28,569 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - FileWatchList= {/Users/2391439/Library/CloudStorage/OneDrive-Cognizant/Documents/HMRC/council-tax-ufs-frontend/target/scala-3.3.5/test-classes/logback.xml}
+15:13:28,570 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - URLWatchList= {}
+15:13:28,572 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [CONSOLE]
+15:13:28,572 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+15:13:28,601 |-INFO in ch.qos.logback.core.ConsoleAppender[CONSOLE] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+15:13:28,601 |-INFO in ch.qos.logback.core.ConsoleAppender[CONSOLE] - console in production environments, especially in high volume systems.
+15:13:28,601 |-INFO in ch.qos.logback.core.ConsoleAppender[CONSOLE] - See also https://logback.qos.ch/codes.html#slowConsole
+15:13:28,602 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to OFF
+15:13:28,602 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [CONSOLE] to Logger[ROOT]
+15:13:28,602 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@62b8e263 - End of configuration.
+15:13:28,603 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@4b183146 - Registering current configuration as safe fallback point
+15:13:28,605 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6bfb40e - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 99 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] SubmissionPayloadBuilderSpec:
+[info] SubmissionPayloadBuilder
+[info] - must have a fixture and expected codes for every journey in the registry
+[info] - must build journey J01 with exactly its codes, and the codes must identify it again
+[info] - must build journey J02 with exactly its codes, and the codes must identify it again
+[info] - must build journey J03 with exactly its codes, and the codes must identify it again
+[info] - must build journey J04.1 with exactly its codes, and the codes must identify it again
+[info] - must build journey J04.2 with exactly its codes, and the codes must identify it again
+[info] - must build journey J04.3 with exactly its codes, and the codes must identify it again
+[info] - must build journey J04.4 with exactly its codes, and the codes must identify it again
+[info] - must build journey J05 with exactly its codes, and the codes must identify it again
+[info] - must build journey J06 with exactly its codes, and the codes must identify it again
+[info] - must build journey J07 with exactly its codes, and the codes must identify it again
+[info] - must build journey J08 with exactly its codes, and the codes must identify it again
+[info] - must build journey J09 with exactly its codes, and the codes must identify it again
+[info] - must build journey J10 with exactly its codes, and the codes must identify it again
+[info] - must put each question under the category its code names
+[info] - must send the plan or the description as I07, depending on the reason, and never both
+[info] - must leave out optional questions that were not answered
+[info] - must report a required question that was not answered
+[info] - must report when the selections lead to no journey
+[info] - must report missing contact details
+[info] - must render the question and answer in English, with dates as UTC timestamps and the band as its label
+[info] - must not send (optional) as part of a question
+[info] - must write the agreed JSON shape
+[info] - must send the user as the council tax payer, and as the rep only when acting for the payer
+[info] - must send all captured contact information regardless of the preferred contact method
+[info] - must list the uploaded files, and none when the user has no evidence
+[info] JourneyRegistry
+[info] - must give each journey a unique key and premise code that starts with J
+[info] - must give each question a code whose letter is S, I or P, and an English question
+[info] - must not reuse a code within a journey unless the questions are alternatives
+[info] - must select only one journey for each set of answers
+[info] - must never fit one set of codes to two journeys
+[info] - must reject a payload whose codes fit no journey
+[info]   language of the questions
+[info]   - must be Welsh for a property in Wales when the user is using Welsh
+[info]   - must be English for a property in Wales when the user is using English
+[info]   - must be English for a property in England even when the user is using Welsh
+[info]   - must send what the user typed as entered, in either language
+[info] Run completed in 5 seconds, 150 milliseconds.
+[info] Total number of tests run: 41
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 41, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 17 s, completed 11 Dec 2026, 15:13:31
