@@ -20,7 +20,7 @@ import base.SpecBase
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.{atLeastOnce, verify, when}
 import org.scalatestplus.mockito.MockitoSugar
-import pages.SubmissionReferencePage
+import pages.{PropertyAddressPage, SubmissionReferencePage}
 import play.api.inject.bind
 import repositories.SessionRepository
 import play.api.test.FakeRequest
@@ -33,7 +33,9 @@ class RequestSentControllerSpec extends SpecBase with MockitoSugar {
   "RequestSent Controller" - {
 
     "must show the reference number and what happens next" in {
-      val answers = emptyUserAnswers.set(SubmissionReferencePage, "HDJ2123FK7BN").success.value
+      val answers = emptyUserAnswers
+        .set(SubmissionReferencePage, "HDJ2123FK7BN").success.value
+        .set(PropertyAddressPage, "21, Somerby Court, Bramcote, Nottingham, NG9 3NB").success.value
       val mockSessionRepository = mock[SessionRepository]
       when(mockSessionRepository.clear(any())).thenReturn(Future.successful(true))
       val application = applicationBuilder(userAnswers = Some(answers))
@@ -50,6 +52,8 @@ class RequestSentControllerSpec extends SpecBase with MockitoSugar {
         html must include("HDJ2-123F-K7BN")
         html must include("What happens next")
         html must include("govuk-panel--confirmation")
+        html must include("21, Somerby Court, Bramcote, Nottingham, NG9 3NB")
+        html.indexOf("property-address") must be < html.indexOf("govuk-panel--confirmation")
       }
     }
 

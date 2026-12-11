@@ -534,7 +534,7 @@ whatHasChanged.error.maxLength       = Nodwch 5,000 o gymeriadau neu lai
 # --- whenDidChangeHappen ---
 whenDidChangeHappen.title              = Pryd ddigwyddodd y newid hwn?
 whenDidChangeHappen.heading            = Pryd ddigwyddodd y newid hwn?
-whenDidChangeHappen.hint               = Er enghraifft, 27 4 2025
+whenDidChangeHappen.hint               = Er enghraifft, os digwyddodd y newid ar 27 Ebrill 2025, rhowch 27 4 2025.
 whenDidChangeHappen.error.required.all = Nodwch y dyddiad y digwyddodd y newid
 whenDidChangeHappen.error.required.two = Nodwch y dyddiad y digwyddodd y newid
 whenDidChangeHappen.error.required     = Nodwch y dyddiad y digwyddodd y newid
@@ -777,12 +777,12 @@ uninhabitableDate.heading               = Pryd y daeth yr eiddo’n adfeiliedig 
 uninhabitableDate.hint                  = Dyma’r dyddiad cynharaf pan nad oeddech yn gallu byw yn eich eiddo oherwydd cyflwr yr eiddo.
 uninhabitableDate.example               = Er enghraifft, 27 4 2025
 uninhabitableDate.checkYourAnswersLabel = Y dyddiad y daeth yr eiddo’n adfeiliedig neu’n anaddas i fyw ynddo
-uninhabitableDate.error.required.all    = Nodwch y dyddiad pan nad oedd modd i chi fyw yn eich eiddo mwyach
-uninhabitableDate.error.required.two    = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
-uninhabitableDate.error.required        = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
+uninhabitableDate.error.required.all    = Nodwch y dyddiad y daeth yr eiddo yn anaddas i fyw ynddo
+uninhabitableDate.error.required.two    = Nodwch y dyddiad y daeth yr eiddo yn anaddas i fyw ynddo
+uninhabitableDate.error.required        = Nodwch y dyddiad y daeth yr eiddo yn anaddas i fyw ynddo
 uninhabitableDate.error.invalid         = Rhowch ddyddiad cywir
 uninhabitableDate.error.minimum         = Rhaid i’r dyddiad fod ar ôl 1 Ebrill 1993
-uninhabitableDate.error.future          = Rhaid i’r dyddiad fod yn ddyddiad heddiw neu’n ddyddiad yn y gorffennol
+uninhabitableDate.error.future          = Mae’'n rhaid i’'r dyddiad fod yn heddiw neu yn y gorffennol
 uninhabitableDate.change.hidden         = Y dyddiad y daeth yr eiddo’n adfeiliedig neu’n anaddas i fyw ynddo
 
 # --- uninhabitableDateLastOccupied ---
@@ -790,13 +790,13 @@ uninhabitableDateLastOccupied.title                 = Pryd y bu rhywun yn byw yn
 uninhabitableDateLastOccupied.heading               = Pryd y bu rhywun yn byw yn yr eiddo ddiwethaf?
 uninhabitableDateLastOccupied.hint                  = Er enghraifft, 27 4 2025
 uninhabitableDateLastOccupied.checkYourAnswersLabel = Y dyddiad y bu rhywun yn byw yn yr eiddo ddiwethaf
-uninhabitableDateLastOccupied.error.required.all    = Rhowch y dyddiad pan oedd pobl yn byw yn yr eiddo ddiwethaf
-uninhabitableDateLastOccupied.error.required.two    = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
-uninhabitableDateLastOccupied.error.required        = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
+uninhabitableDateLastOccupied.error.required.all    = Nodwch y dyddiad olaf yr oedd y lle yn cael ei feddiannu
+uninhabitableDateLastOccupied.error.required.two    = Nodwch y dyddiad olaf yr oedd y lle yn cael ei feddiannu
+uninhabitableDateLastOccupied.error.required        = Nodwch y dyddiad olaf yr oedd y lle yn cael ei feddiannu
 uninhabitableDateLastOccupied.error.invalid         = Rhowch ddyddiad cywir
-uninhabitableDateLastOccupied.error.future          = Rhaid i’r dyddiad fod yn ddyddiad heddiw neu’n ddyddiad yn y gorffennol
+uninhabitableDateLastOccupied.error.future          = Mae’'n rhaid i'’r dyddiad fod yn heddiw neu yn y gorffennol
 uninhabitableDateLastOccupied.error.minimum         = Rhaid i’r dyddiad fod ar ôl 1 Ebrill 1993
-uninhabitableDateLastOccupied.error.afterUninhabitable = Rhaid i’r dyddiad y bu rhywun yn byw yn yr eiddo ddiwethaf fod ar neu cyn y dyddiad yr aeth yr eiddo yn adfeiliedig neu pan na ellid byw ynddo
+uninhabitableDateLastOccupied.error.afterUninhabitable = Rhaid i'’r dyddiad fod ar neu cyn y dyddiad y daeth yr eiddo yn adfeiliedig
 uninhabitableDateLastOccupied.change.hidden         = Y dyddiad y bu rhywun yn byw yn yr eiddo ddiwethaf
 
 # --- uninhabitableDetailsPlan ---
@@ -1072,7 +1072,7 @@ reviewOverview.derelict.afterDecision   = You have 4 months after the date of th
 dateNotice.change.hidden         = DateNotice
 whatHasChanged.checkYourAnswersLabel = Details of what has changed
 whatHasChanged.change.hidden         = details of what has changed
-whenDidChangeHappen.error.minimum        = Rhaid i’r dyddiad fod ar ôl 1 Ebrill 1993
+whenDidChangeHappen.error.minimum        = The date your property was demolished or became uninhabitable must be between 1 April 1993 and today
 whenDidChangeHappen.checkYourAnswersLabel = When the change happened
 whenDidChangeHappen.change.hidden         = when the change happened
 localAreaChanges.error.maxLength       = Details of the changes must be 5000 characters or fewer

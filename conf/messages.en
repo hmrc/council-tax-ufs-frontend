@@ -565,13 +565,20 @@ whatHasChanged.change.hidden         = details of what has changed
 # --- whenDidChangeHappen ---
 whenDidChangeHappen.title                 = When did this change happen?
 whenDidChangeHappen.heading               = When did this change happen?
+<<<<<<< HEAD
 whenDidChangeHappen.hint                  = For example, 27 4 2025
 whenDidChangeHappen.error.required.all    = Enter the date the change happened
 whenDidChangeHappen.error.required.two    = Enter the date the change happened
 whenDidChangeHappen.error.required        = Enter the date the change happened
+=======
+whenDidChangeHappen.hint                  = For example, if the change happened on 27 April 2025, enter 27 4 2025.
+whenDidChangeHappen.error.required.all    = Date must include a day, month and year
+whenDidChangeHappen.error.required.two    = Date must include a day, month and year
+whenDidChangeHappen.error.required        = Date must include a day, month and year
+>>>>>>> main
 whenDidChangeHappen.error.invalid         = Enter a real date
 whenDidChangeHappen.error.future          = The date must be today or in the past
-whenDidChangeHappen.error.minimum         = Date must be on or after 1 April 1993
+whenDidChangeHappen.error.minimum         = Date must be between 1 April 1993 and today
 whenDidChangeHappen.checkYourAnswersLabel = When the change happened
 whenDidChangeHappen.change.hidden         = when the change happened
 
@@ -876,7 +883,7 @@ uninhabitableDate.heading               = When did the property become derelict 
 uninhabitableDate.hint                  = This is the earliest date that you were unable to live in it because of the condition of the property.
 uninhabitableDate.example               = For example, 27 4 2025
 uninhabitableDate.checkYourAnswersLabel = Date the property became derelict or could not be lived in
-uninhabitableDate.error.required.all    = Enter the date you could no longer live in your property
+uninhabitableDate.error.required.all    = Enter the date the property became uninhabitable
 uninhabitableDate.error.required.two    = Date must include a day,  month and year
 uninhabitableDate.error.required        = Date must include a day, month and year
 uninhabitableDate.error.invalid         = Enter a real date
@@ -895,6 +902,10 @@ uninhabitableDateLastOccupied.error.required        = Date must include a day, m
 uninhabitableDateLastOccupied.error.invalid         = Enter a real date
 uninhabitableDateLastOccupied.error.future          = Date must be today or in the past
 uninhabitableDateLastOccupied.error.minimum         = Date must be on or after 1 April 1993
+<<<<<<< HEAD
+=======
+uninhabitableDateLastOccupied.error.afterUninhabitable = Date must be on or before the property became derelict
+>>>>>>> main
 uninhabitableDateLastOccupied.change.hidden         = Date someone last lived in the property
 
 # --- uninhabitableDetailsPlan ---

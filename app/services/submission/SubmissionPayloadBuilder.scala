@@ -116,7 +116,7 @@ class SubmissionPayloadBuilder @Inject()(registry: JourneyRegistry, messagesApi:
       val address = Seq(contact.addressLine1, contact.addressLine2, contact.townOrCity, contact.county, contact.postcode)
         .flatten.filter(_.nonEmpty)
 
-      val preference = Option(contact.value.toSeq.sorted.map(_.toUpperCase).mkString(",")).filter(_.nonEmpty)
+      val preference = ContactPreference.fromSelection(contact.value)
       val postal     = Option(address.mkString(", ")).filter(_.nonEmpty)
 
       // the contact details are the user's own: the rep's when acting for the council tax payer, otherwise the payer's
