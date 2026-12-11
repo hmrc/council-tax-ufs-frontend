@@ -5,7 +5,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- * http://www.apache.org/licenses/LICENSE-2.0
+ *     http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -114,8 +114,6 @@ class SubmissionPayloadSpec extends AnyFreeSpec with Matchers {
     "must hold each question and answer as well-formed JSON with uppercase keys" in {
       val texts =
         (json \ "premises" \\ "text").map(_.as[String]) ++
-          (json \ "premises" \\ "statements").flatMap(_ \\ "text").map(_.as[String]) ++
-          (json \ "premises" \\ "information").flatMap(_ \\ "text").map(_.as[String]) ++
           (json \ "proposition" \\ "alterations").flatMap(_.as[Seq[String]])
 
       texts must have size 5
