@@ -548,6 +548,8 @@ localAreaChanges.hint            = Er enghraifft, mae archfarchnad newydd neu dr
 localAreaChanges.error.required  = Nodwch fanylion y newidiadau
 
 # --- localAreaChangesDate ---
+localAreaChangesDate.hint               = Er enghraifft, 27 4 2025
+localAreaChangesDate.error.minimum      = Rhaid i’r dyddiad fod ar ôl 1 Ebrill 1993
 localAreaChangesDate.error.required.all = Nodwch y dyddiad y digwyddodd y newidiadau
 localAreaChangesDate.error.required.two = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
 localAreaChangesDate.error.required     = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
@@ -1078,7 +1080,6 @@ localAreaChanges.checkYourAnswersLabel = Pa newidiadau parhaol sydd wedi digwydd
 localAreaChanges.change.hidden         = Pa newidiadau parhaol sydd wedi digwydd yn eich ardal lleol?
 localAreaChangesDate.title                 = When did these permanent changes take place?
 localAreaChangesDate.heading               = When did these permanent changes take place?
-localAreaChangesDate.error.minimum        = Rhaid i’r dyddiad fod ar ôl 1 Ebrill 1993
 localAreaChangesDate.checkYourAnswersLabel = When the permanent changes took place
 localAreaChangesDate.change.hidden         = when the permanent changes took place
 deletionOptions.change.hidden         = deletionOptions
