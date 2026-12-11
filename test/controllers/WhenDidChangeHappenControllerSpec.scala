@@ -119,11 +119,11 @@ class WhenDidChangeHappenControllerSpec extends SpecBase with MockitoSugar {
 
         val blank = post(dateBody("", "", ""))
         status(blank) mustBe BAD_REQUEST
-        contentAsString(blank) must include("Enter the date the change happened")
+        contentAsString(blank) must include("Date must include a day, month and year")
 
         val partial = post(dateBody("27", "", "2025"))
         status(partial) mustBe BAD_REQUEST
-        contentAsString(partial) must include("Enter the date the change happened")
+        contentAsString(partial) must include("Date must include a day, month and year")
 
         val inFuture = post(dateBody(future.getDayOfMonth.toString, future.getMonthValue.toString, future.getYear.toString))
         status(inFuture) mustBe BAD_REQUEST
@@ -131,7 +131,7 @@ class WhenDidChangeHappenControllerSpec extends SpecBase with MockitoSugar {
 
         val tooEarly = post(dateBody("31", "3", "1993"))
         status(tooEarly) mustBe BAD_REQUEST
-        contentAsString(tooEarly) must include("Date must be on or after 1 April 1993")
+        contentAsString(tooEarly) must include("Date must be between 1 April 1993 and today")
       }
     }
   }

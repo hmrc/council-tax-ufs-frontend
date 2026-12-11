@@ -17,7 +17,7 @@
 package controllers
 
 import controllers.actions.{DataRequiredAction, DataRetrievalAction, IdentifierAction}
-import pages.SubmissionReferencePage
+import pages.{PropertyAddressPage, SubmissionReferencePage}
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import repositories.SessionRepository
@@ -43,10 +43,11 @@ class RequestSentController @Inject()(
     request.userAnswers.get(SubmissionReferencePage) match {
       case Some(reference) =>
         val origin = models.FeedbackOrigin.forJourney(models.Journey.from(request.userAnswers))
+        val address = request.userAnswers.get(PropertyAddressPage)
         // the request is done: wipe the answers so starting again begins with a clean journey
         Future
           .sequence((request.userId +: request.session.get(SessionKeys.sessionId).toSeq).distinct.map(sessionRepository.clear))
-          .map(_ => Ok(view(reference, origin)))
+          .map(_ => Ok(view(reference, origin, address)))
       case None =>
         Future.successful(Redirect(routes.CheckYourAnswersController.onPageLoad(models.Journey.from(request.userAnswers))))
     }
