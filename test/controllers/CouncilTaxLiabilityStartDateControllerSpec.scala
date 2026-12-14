@@ -77,11 +77,17 @@ class CouncilTaxLiabilityStartDateControllerSpec extends SpecBase with MockitoSu
         contentAsString(result) mustEqual view(form, NormalMode, routes.ReviewOverviewController.formalReview().url)(getRequest(), messages(application)).toString
 
         val html = contentAsString(result)
+
         html must include("govuk-fieldset__legend--l")
-        html must not include("govuk-fieldset__legend--xl")
+        html must not include ("govuk-fieldset__legend--xl")
+
+        html must include("When did you become responsible")
+        html must include("You are responsible from the date")
+        html must include("For example, 27 4 2025")
+
         html.indexOf("When did you become responsible") must be < html.indexOf("You are responsible from the date")
-        html.indexOf("You are responsible from the date") must be < html.indexOf("For example, if the date was")
-        html.indexOf("For example, if the date was") must be < html.indexOf("Day")
+        html.indexOf("You are responsible from the date") must be < html.indexOf("For example, 27 4 2025")
+        html.indexOf("For example, 27 4 2025") must be < html.indexOf("Day")
       }
     }
 

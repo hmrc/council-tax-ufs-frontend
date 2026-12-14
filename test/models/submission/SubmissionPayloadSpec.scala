@@ -77,17 +77,17 @@ class SubmissionPayloadSpec extends AnyFreeSpec with Matchers {
       (json \ "premises").get mustBe Json.arr(
         Json.obj(
           "unique_statutory_ref" -> "J01",
-          "text" -> """{"Question":"How long have you been responsible for paying Council Tax on the property?","Answer":"Less than six months"}""",
+          "text" -> """{"question":"How long have you been responsible for paying Council Tax on the property?","answer":"Less than six months"}""",
           "statements" -> Json.arr(
             Json.obj(
               "unique_statutory_ref" -> "S01",
-              "text" -> """{"Question":"Tell us why you think the Council Tax band is wrong?","Answer":"Similar neighbouring properties of the same size and type are in a lower Council Tax Band"}"""
+              "text" -> """{"question":"Tell us why you think the Council Tax band is wrong?","answer":"Similar neighbouring properties of the same size and type are in a lower Council Tax Band"}"""
             )
           ),
           "information" -> Json.arr(
             Json.obj(
               "unique_statutory_ref" -> "I01",
-              "text" -> """{"Question":"When did you first become the taxpayer of the property","Answer":"02/08/2026"}"""
+              "text" -> """{"question":"When did you first become the taxpayer of the property","answer":"02/08/2026"}"""
             )
           )
         )
@@ -99,13 +99,13 @@ class SubmissionPayloadSpec extends AnyFreeSpec with Matchers {
         Json.obj(
           "unique_statutory_ref" -> "P01",
           "alterations" -> Json.arr(
-            """{"Question":"What do you think your property's Council Tax band should be?","Answer":"Band C"}"""
+            """{"question":"What do you think your property's Council Tax band should be?","answer":"Band C"}"""
           )
         ),
         Json.obj(
           "unique_statutory_ref" -> "P02",
           "alterations" -> Json.arr(
-            """{"Question":"When did you become responsible for paying Council Tax for your home?","Answer":"20260701T000000Z"}"""
+            """{"question":"When did you become responsible for paying Council Tax for your home?","answer":"20260701T000000Z"}"""
           )
         )
       )
@@ -119,7 +119,7 @@ class SubmissionPayloadSpec extends AnyFreeSpec with Matchers {
       texts must have size 5
 
       texts.foreach { text =>
-        Json.parse(text).as[JsObject].keys mustBe Set("Question", "Answer")
+        Json.parse(text).as[JsObject].keys mustBe Set("question", "answer")
       }
     }
 

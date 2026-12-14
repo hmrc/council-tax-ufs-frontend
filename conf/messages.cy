@@ -517,6 +517,7 @@ deletionOptions.affected              = Mae newidiadau yn yr ardal leol wedi eff
 deletionOptions.anotherReason         = Rheswm arall
 deletionOptions.checkYourAnswersLabel = Beth sydd wedi newid?
 deletionOptions.error.required        = Dewiswch yr hyn rydych am ei newid
+deletionOptions.change.hidden         = deletionOptions
 
 # --- scenarioOther ---
 scenarioOther.title           = Arall
@@ -536,8 +537,8 @@ whenDidChangeHappen.title              = Pryd ddigwyddodd y newid hwn?
 whenDidChangeHappen.heading            = Pryd ddigwyddodd y newid hwn?
 whenDidChangeHappen.hint               = Er enghraifft, os digwyddodd y newid ar 27 Ebrill 2025, rhowch 27 4 2025.
 whenDidChangeHappen.error.required.all = Nodwch y dyddiad y digwyddodd y newid
-whenDidChangeHappen.error.required.two = Nodwch y dyddiad y digwyddodd y newid
-whenDidChangeHappen.error.required     = Nodwch y dyddiad y digwyddodd y newid
+whenDidChangeHappen.error.required.two = Rhiad i'r dyddiad gynnwys dydd, mis a blwyddyn
+whenDidChangeHappen.error.required     = Rhiad i'r dyddiad gynnwys dydd, mis a blwyddyn
 whenDidChangeHappen.error.invalid      = Nodwch ddyddiad go iawn
 whenDidChangeHappen.error.future       = Mae’n rhaid i’r dyddiad fod yn heddiw neu yn y gorffennol
 
