@@ -546,8 +546,15 @@ localAreaChanges.title           = Pa newidiadau parhaol sydd wedi digwydd yn ei
 localAreaChanges.heading         = Pa newidiadau parhaol sydd wedi digwydd yn eich ardal lleol?
 localAreaChanges.hint            = Er enghraifft, mae archfarchnad newydd neu draffordd wedi’i adeiladu, ac rydych yn credu ei bod wedi effeithio ar werth eich cartref. Rhowch gymaint o wybodaeth â phosibl.
 localAreaChanges.error.required  = Nodwch fanylion y newidiadau
+localAreaChanges.error.maxLength       = Nodwch 5,000 o gymeriadau neu lai
+localAreaChanges.checkYourAnswersLabel = Pa newidiadau parhaol sydd wedi digwydd yn eich ardal lleol?
+localAreaChanges.change.hidden         = Pa newidiadau parhaol sydd wedi digwydd yn eich ardal lleol?
 
 # --- localAreaChangesDate ---
+localAreaChangesDate.title                 = Pryd cafodd y newidiadau parhaol hyn eu gwneud?
+localAreaChangesDate.heading               = Pryd cafodd y newidiadau parhaol hyn eu gwneud?
+localAreaChangesDate.checkYourAnswersLabel = Pryd cafodd y newidiadau parhaol hyn eu gwneud?
+localAreaChangesDate.change.hidden         = Pryd cafodd y newidiadau parhaol hyn eu gwneud?
 localAreaChangesDate.hint               = Er enghraifft, 27 4 2025
 localAreaChangesDate.error.minimum      = Rhaid i’r dyddiad fod ar ôl 1 Ebrill 1993
 localAreaChangesDate.error.required.all = Nodwch y dyddiad y digwyddodd y newidiadau
@@ -857,7 +864,7 @@ demolishedDetails.error.maxLength       = Nodwch 5,000 o gymeriadau neu lai
 # --- renoStartDate ---
 renoStartDate.title                 = Pryd y dechreuodd y gwaith mawr neu’r gwaith adnewyddu?
 renoStartDate.heading               = Pryd y dechreuodd y gwaith mawr neu’r gwaith adnewyddu?
-renoStartDate.hint                  = Dyma’r dyddiad y dechreuodd y gwaith mawr neu’r gwaith adnewyddu ar eich eiddo, a nad oedd modd i chi fyw ynddo o ganlyniad.
+renoStartDate.hint                  = Dyma’r dyddiad y dechreuodd y gwaith mawr neu’r gwaith adnewyddu ar eich eiddo, ac nad oedd modd i chi fyw ynddo o ganlyniad.
 renoStartDate.example               = Er enghraifft, 27 4 2025
 renoStartDate.error.required.all    = Nodwch y dyddiad y dechreuodd y gwaith adnewyddu
 renoStartDate.error.required.two    = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
@@ -1075,14 +1082,7 @@ whatHasChanged.change.hidden         = details of what has changed
 whenDidChangeHappen.error.minimum        = The date your property was demolished or became uninhabitable must be between 1 April 1993 and today
 whenDidChangeHappen.checkYourAnswersLabel = When the change happened
 whenDidChangeHappen.change.hidden         = when the change happened
-localAreaChanges.error.maxLength       = Details of the changes must be 5000 characters or fewer
-localAreaChanges.checkYourAnswersLabel = Pa newidiadau parhaol sydd wedi digwydd yn eich ardal lleol?
-localAreaChanges.change.hidden         = Pa newidiadau parhaol sydd wedi digwydd yn eich ardal lleol?
-localAreaChangesDate.title                 = When did these permanent changes take place?
-localAreaChangesDate.heading               = When did these permanent changes take place?
-localAreaChangesDate.checkYourAnswersLabel = When the permanent changes took place
-localAreaChangesDate.change.hidden         = when the permanent changes took place
-deletionOptions.change.hidden         = deletionOptions
+
 whichBand.change.hidden         = WhichBand
 councilTaxPayerDetails.title                         = What are the contact details for the property’s Council Tax payer?
 propertyUninhabitable.change.hidden = PropertyUninhabitable
