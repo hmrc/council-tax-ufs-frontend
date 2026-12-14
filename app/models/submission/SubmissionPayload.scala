@@ -19,10 +19,10 @@ package models.submission
 import play.api.libs.json._
 
 /** One answered question, identified by its JSIP code (J01, S01, P02, I04 ...). */
-final case class QuestionAnswer(code: String, Question: String, Answer: String) {
+final case class QuestionAnswer(code: String, question: String, answer: String) {
 
   // the receiving side expects each question and answer as a JSON document held in a string
-  def text: String = Json.stringify(Json.obj("Question" -> Question, "Answer" -> Answer))
+  def text: String = Json.stringify(Json.obj("Question" -> question, "Answer" -> answer))
 }
 
 final case class SubmissionFile(mimeType: String, label: String, pointer: Option[String])
