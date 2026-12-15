@@ -51,7 +51,7 @@ class WhenDidChangeHappenControllerSpec extends SpecBase with MockitoSugar {
 
         status(result) mustBe OK
         html must include("When did this change happen?")
-        html must include("For example, if the change happened on 27 April 2025, enter 27 4 2025.")
+        html must include("For example, 27 4 2025")
         html must include("Day")
         html must include("Continue")
         html must not include "Diwrnod"
@@ -67,7 +67,7 @@ class WhenDidChangeHappenControllerSpec extends SpecBase with MockitoSugar {
       running(application) {
         val page = route(application, FakeRequest(GET, routes.WhenDidChangeHappenController.onPageLoad(NormalMode).url)).value
         contentAsString(page) must include("When did these permanent changes take place?")
-        contentAsString(page) must include("if the changes in your local area happened on 27 April 2025")
+        contentAsString(page) must include("For example, 27 4 2025")
 
         def post(fields: Seq[(String, String)]) =
           route(application, FakeRequest(POST, routes.WhenDidChangeHappenController.onSubmit(NormalMode).url).withFormUrlEncodedBody(fields*)).value
@@ -119,7 +119,7 @@ class WhenDidChangeHappenControllerSpec extends SpecBase with MockitoSugar {
 
         val blank = post(dateBody("", "", ""))
         status(blank) mustBe BAD_REQUEST
-        contentAsString(blank) must include("Date must include a day, month and year")
+        contentAsString(blank) must include("Enter the date the change happened")
 
         val partial = post(dateBody("27", "", "2025"))
         status(partial) mustBe BAD_REQUEST

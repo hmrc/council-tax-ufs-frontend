@@ -105,11 +105,15 @@ class SubmissionPayloadBuilderSpec extends JourneyFixtures {
       (json \ "product" \ "person" \ "communications" \ "repFirstName").toOption mustBe None
       (json \ "product" \ "person" \ "customerCapacity").toOption mustBe None
       (json \ "product" \ "person" \ "taxPayerCapacity").toOption mustBe None
+      
       (json \ "product" \ "person" \ "capacity").toOption mustBe None
       (json \ "product" \ "relationship" \ "class" \ "code").as[String] mustBe "COUNCIL_TAX"
       (json \ "premises" \ 0 \ "unique_statutory_ref").as[String] mustBe "J03"
       Json.parse((json \ "premises" \ 0 \ "statements" \ 0 \ "text").as[String]) mustBe
-        Json.obj("Question" -> "Tell us why you think the Council Tax band is wrong?", "Answer" -> "Neighbours are in a lower band")
+        Json.obj(
+          "question" -> "Tell us why you think the Council Tax band is wrong?",
+          "answer" -> "Neighbours are in a lower band"
+        )
       (json \ "premises" \ 0 \ "information" \ 0 \ "unique_statutory_ref").as[String] mustBe "I04"
       (json \ "proposition" \ 0 \ "unique_statutory_ref").as[String] mustBe "P01"
       (json \ "proposition" \ 0 \ "alterations").as[Seq[String]].size mustBe 1
