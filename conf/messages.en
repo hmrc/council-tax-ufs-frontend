@@ -929,7 +929,7 @@ uninhabitableDetailsOther.heading               = Tell us about your derelict pr
 uninhabitableDetailsOther.hint                  = This will help us make a decision on your request to delete your property’s Council Tax band.
 uninhabitableDetailsOther.body                  = Provide details of the property plans if you intend to demolish, renovate or reconfigure
 uninhabitableDetailsOther.checkYourAnswersLabel = About the derelict property and why it cannot be lived in
-uninhabitableDetailsOther.error.required        = Enter details about the property
+uninhabitableDetailsOther.error.required        = Enter details about your derelict property and why it cannot be lived in
 uninhabitableDetailsOther.error.maxLength       = Enter 5,000 characters or less
 uninhabitableDetailsOther.change.hidden         = About the derelict property and why it cannot be lived in
 

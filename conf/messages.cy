@@ -838,7 +838,7 @@ uninhabitableDetailsOther.heading               = Dywedwch wrthym am eich eiddo 
 uninhabitableDetailsOther.hint                  = Bydd hyn yn ein helpu i wneud penderfyniad ynghylch eich cais i ddileu band Treth Gyngor eich eiddo.
 uninhabitableDetailsOther.body                  = Rhowch fanylion am eich cynlluniau ar gyfer yr eiddo os ydych yn bwriadu ei ddymchwel, ei adnewyddu neu ei ailadeiladu.
 uninhabitableDetailsOther.checkYourAnswersLabel = Am yr eiddo adfeiliedig a pham na ellir byw ynddo
-uninhabitableDetailsOther.error.required        = Nodwch fanylion am yr eiddo
+uninhabitableDetailsOther.error.required        = Rhowch fanylion am eich eiddo adfeiliedig a pham nad ydych yn gallu byw ynddo
 uninhabitableDetailsOther.error.maxLength       = Nodwch 5,000 o gymeriadau neu lai
 uninhabitableDetailsOther.change.hidden         = Am yr eiddo adfeiliedig a pham na ellir byw ynddo
 
