@@ -998,7 +998,7 @@ renoStartDate.error.future          = The date must be today or in the past
 renoStartDate.change.hidden         = Date the major works or renovation started
 
 # --- renoCompletionDate ---
-renoCompletionDate.title                 = What is the date that the work completed?
+renoCompletionDate.title                 = What is the date that the work completed?h
 renoCompletionDate.heading               = What is the date that the work completed?
 renoCompletionDate.hint                  = For example, 27 4 2025
 renoCompletionDate.checkYourAnswersLabel = Date the work completed

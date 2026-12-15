@@ -22,13 +22,14 @@
 @this(govukTextarea: GovukTextarea)
 
 @(
-  field: Field,
-  id: String,
-  label: String,
-  maxLength: Option[Int],
-  rows: Int = 5,
-  labelClasses: String = "govuk-visually-hidden",
-  hintId: Option[String] = None
+    field: Field,
+    id: String,
+    label: String,
+    maxLength: Option[Int],
+    rows: Int = 5,
+    labelClasses: String = "govuk-visually-hidden",
+    hintId: Option[String] = None,
+    bodyId: Option[String] = None
 )(implicit messages: Messages)
 
 @* a hint rendered by the caller still has to be announced with the textarea *@
@@ -51,7 +52,8 @@
     label = Label(content = Text(label), classes = labelClasses),
     errorMessage = field.error.map(error => ErrorMessage(content = Text(messages(error.message, error.args*)))),
     attributes = Map(
-      "aria-describedby" -> (hintId.toSeq :+ s"$id-info").mkString(" ")
+        "aria-describedby" ->
+        (hintId.toSeq ++ bodyId.toSeq :+ s"$id-info").mkString(" ")
     )
   ))
   <div id="@id-info" class="govuk-hint govuk-character-count__message">
@@ -68,6 +70,13 @@
     rows = rows,
     label = Label(content = Text(label), classes = labelClasses),
     errorMessage = field.error.map(error => ErrorMessage(content = Text(messages(error.message, error.args*)))),
-    attributes = hintId.fold(Map.empty[String, String])(hint => Map("aria-describedby" -> hint))
+    attributes = {
+    val describedBy = hintId.toSeq ++ bodyId.toSeq
+
+    if (describedBy.nonEmpty)
+    Map("aria-describedby" -> describedBy.mkString(" "))
+    else
+    Map.empty[String, String]
+    }
   ))
 }
