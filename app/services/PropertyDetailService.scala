@@ -85,13 +85,18 @@ class PropertyDetailService @Inject() (connector: BridgeIntegrationConnector)(im
         }
     }
 
-  /** The current (latest effective_from_date) record's list entry id and list type, never a historic band. */
+  /** The current record's list entry id and list type, never a historic band.
+    * The current record is the one with no effective_to_date (missing, null, "null", "none" or blank);
+    * if several are open, the one with the latest effective_from_date wins.
+    */
   def getLatestListEntry(propertyId: String)(implicit hc: HeaderCarrier): Future[Either[String, LatestListEntry]] =
     connector.propertyDetail(propertyId).map {
       case Left(error) => Left(s"Could not retrieve property $propertyId: status ${error.statusCode}")
       case Right(response) =>
-        sortByEffectiveFrom(response.results.records.map(_.data)).headOption match {
-          case None => Left(s"No records found for property $propertyId")
+        val records = response.results.records.map(_.data)
+        sortByEffectiveFrom(records.filter(isCurrent)).headOption match {
+          case None if records.isEmpty => Left(s"No records found for property $propertyId")
+          case None => Left(s"No current list entry (with no effective_to_date) found for property $propertyId")
           case Some(latest) =>
             for {
               id       <- latest.list_entry.id.flatMap(_.value).filter(_.trim.nonEmpty)
@@ -100,6 +105,13 @@ class PropertyDetailService @Inject() (connector: BridgeIntegrationConnector)(im
             } yield LatestListEntry(id, listType)
         }
     }
+
+  // Current = no end date: effective_to_date is absent, JSON null, blank, or the string "null" / "none" (any case)
+  private def isCurrent(record: PropertyDetailResult): Boolean =
+    record.list_entry.period
+      .flatMap(_.effective_to_date)
+      .map(_.trim.toLowerCase(java.util.Locale.ROOT))
+      .forall(to => to.isEmpty || to == "null" || to == "none")
 
   // CVE (England) or CVW (Wales): the list's own class code, else the country code (E92... / W92...)
   private def listTypeOf(record: PropertyDetailResult): Option[String] =

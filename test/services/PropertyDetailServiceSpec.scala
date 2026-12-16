@@ -18,7 +18,7 @@ package services
 
 import base.SpecBase
 import connectors.BridgeIntegrationConnector
-import models.{HistoricBandEntry, HistoricBandsViewModel, PropertyDetailResponse}
+import models.{HistoricBandEntry, HistoricBandsViewModel, LatestListEntry, PropertyDetailResponse}
 import org.mockito.ArgumentMatchers.{any, eq => eqTo}
 import org.mockito.Mockito.when
 import org.scalatestplus.mockito.MockitoSugar
@@ -198,6 +198,43 @@ class PropertyDetailServiceSpec extends SpecBase with MockitoSugar {
       model.localCouncil mustBe "Manchester"
       model.localCouncilCode mustBe "W07000064"
       model.localCouncilLink mustBe Some("https://www.manchester.gov.uk")
+    }
+  }
+
+  "PropertyDetailService.getLatestListEntry" - {
+
+    def record(id: String, from: String, to: Option[String]): String = {
+      val toJson = to.fold("")(t => s""", "effective_to_date": $t""")
+      s"""{"data": {"list": {"class": {"code": "CVE"}}, "list_entry": {"id": {"value": "$id"},
+         |  "period": {"effective_from_date": "$from"$toJson}}}}""".stripMargin
+    }
+
+    def latestFor(records: String*) = {
+      val connector = mock[BridgeIntegrationConnector]
+      val response  = Json.parse(s"""{"results": {"records": [${records.mkString(",")}]}}""").as[PropertyDetailResponse]
+      when(connector.propertyDetail(eqTo("PROP-1"))(any[HeaderCarrier])).thenReturn(Future.successful(Right(response)))
+      new PropertyDetailService(connector).getLatestListEntry("PROP-1")(HeaderCarrier()).futureValue
+    }
+
+    Seq(
+      "missing"           -> None,
+      "JSON null"         -> Some("null"),
+      "the string null"   -> Some("\"null\""),
+      "the string None"   -> Some("\"None\""),
+      "the string NULL"   -> Some("\"NULL\""),
+      "an empty string"   -> Some("\"\""),
+      "blank"             -> Some("\"  \"")
+    ).foreach { case (label, to) =>
+      s"must pick the record whose effective_to_date is $label, even when a closed record has a later from date" in {
+        latestFor(
+          record("CLOSED", "2024-01-01", Some("\"2025-01-01\"")),
+          record("OPEN", "2000-01-01", to)
+        ) mustBe Right(LatestListEntry("OPEN", "CVE"))
+      }
+    }
+
+    "must fail when every record has an effective_to_date" in {
+      latestFor(record("CLOSED", "2024-01-01", Some("\"2025-01-01\""))).isLeft mustBe true
     }
   }
 }

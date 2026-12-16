@@ -537,10 +537,11 @@ whenDidChangeHappen.title              = Pryd ddigwyddodd y newid hwn?
 whenDidChangeHappen.heading            = Pryd ddigwyddodd y newid hwn?
 whenDidChangeHappen.hint               = Er enghraifft, os digwyddodd y newid ar 27 Ebrill 2025, rhowch 27 4 2025.
 whenDidChangeHappen.error.required.all = Nodwch y dyddiad y digwyddodd y newid
-whenDidChangeHappen.error.required.two = Rhiad i'r dyddiad gynnwys dydd, mis a blwyddyn
-whenDidChangeHappen.error.required     = Rhiad i'r dyddiad gynnwys dydd, mis a blwyddyn
-whenDidChangeHappen.error.invalid      = Nodwch ddyddiad go iawn
-whenDidChangeHappen.error.future       = Mae’n rhaid i’r dyddiad fod yn heddiw neu yn y gorffennol
+whenDidChangeHappen.error.required.two = Rhiad i''r dyddiad gynnwys dydd, mis a blwyddyn
+whenDidChangeHappen.error.required     = Rhiad i''r dyddiad gynnwys dydd, mis a blwyddyn
+whenDidChangeHappen.error.invalid      = Rhowch ddyddiad cywir
+whenDidChangeHappen.error.minimum      = Rhaid i''r dyddiad fod ar ôl 1 Ebrill 1993
+whenDidChangeHappen.error.future       = Mae’'n rhaid i’'r dyddiad fod yn heddiw neu yn y gorffennol
 
 # --- localAreaChanges ---
 localAreaChanges.title           = Pa newidiadau parhaol sydd wedi digwydd yn eich ardal lleol?
@@ -1080,7 +1081,6 @@ reviewOverview.derelict.afterDecision   = You have 4 months after the date of th
 dateNotice.change.hidden         = DateNotice
 whatHasChanged.checkYourAnswersLabel = Details of what has changed
 whatHasChanged.change.hidden         = details of what has changed
-whenDidChangeHappen.error.minimum        = The date your property was demolished or became uninhabitable must be between 1 April 1993 and today
 whenDidChangeHappen.checkYourAnswersLabel = When the change happened
 whenDidChangeHappen.change.hidden         = when the change happened
 
