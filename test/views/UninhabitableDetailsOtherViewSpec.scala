@@ -58,8 +58,8 @@ class UninhabitableDetailsOtherViewSpec extends SpecBase {
 
       doc.select("#uninhabitable-details-other-hint").text() mustBe msgs("uninhabitableDetailsOther.hint")
       doc.select("#uninhabitable-details-other-hint").hasClass("govuk-hint") mustBe true
-      doc.select("textarea#uninhabitable-details-other").attr("aria-describedby") mustBe "uninhabitable-details-other-hint uninhabitable-details-other-info"
-    }
+      doc.select("textarea#uninhabitable-details-other").attr("aria-describedby") mustBe
+        "uninhabitable-details-other-hint uninhabitable-details-other-body uninhabitable-details-other-info"    }
 
     "must render the body paragraph above the textarea" in {
       val doc = asDocument(applyView(form))
