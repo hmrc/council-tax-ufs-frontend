@@ -43,6 +43,24 @@
       maxLength = Some(WhatHasChangedFormProvider.maxCharacters)
     )
 
-    @govukButton(ButtonViewModel(messages("site.continue")))
+    <h1 class="govuk-heading-l">
+        @messages(s"$prefix.heading")
+    </h1>
+
+    <p class="govuk-hint" id="what-has-changed-hint">
+        @messages(s"$prefix.hint")
+    </p>
+
+    @characterCountTextarea(
+    field = form("value"),
+    id = "what-has-changed",
+    label = messages(s"$prefix.heading"),
+    maxLength = Some(WhatHasChangedFormProvider.maxCharacters),
+    hintId = Some("what-has-changed-hint")
+    )
+
+    @govukButton(
+    ButtonViewModel(messages("site.continue"))
+    )
   }
 }

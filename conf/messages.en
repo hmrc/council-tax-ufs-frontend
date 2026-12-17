@@ -98,7 +98,7 @@ postcodeSearch.dontKnowPostcode      = Other search options
 postcodeSearch.error.required        = Enter a postcode, like AA1 1AA
 postcodeSearch.error.invalid         = Enter a real postcode
 postcodeSearch.error.length          = Enter a real postcode
-postcodeSearch.change.hidden         = Postcode Search
+postcodeSearch.change.hidden         = enter the property postcode
 
 # --- searchResults ---
 # Search Results
@@ -318,7 +318,7 @@ councilTaxResponsible.actingFor.hint        = You will need their written permis
 councilTaxResponsible.warning               = If you are not responsible for the Council Tax on this property, you should not continue with this service.
 councilTaxResponsible.checkYourAnswersLabel = Are you responsible for the Council Tax on this property?
 councilTaxResponsible.error.required        = Select whether you are responsible for the Council Tax on this property
-councilTaxResponsible.change.hidden         = CouncilTaxResponsible
+councilTaxResponsible.change.hidden         = are you responsible for the council tax on this property?
 
 # --- noPermission ---
 noPermission.title                 = You do not have permission to view more details
@@ -357,7 +357,7 @@ requestCouncilTaxBandReview.p4.2                  = You won''t have any legal ri
 requestCouncilTaxBandReview.readContent.label     = I have read this page and want to continue
 requestCouncilTaxBandReview.checkYourAnswersLabel = Request a Council Tax band review
 requestCouncilTaxBandReview.error.required        = Select to confirm you have read this page
-requestCouncilTaxBandReview.change.hidden         = RequestCouncilTaxBandReview
+requestCouncilTaxBandReview.change.hidden         = request a council tax band review
 
 # --- reasonForReview ---
 reasonForReview.title                     = Reasons for reviewing your Council Tax band
@@ -374,7 +374,7 @@ reasonForReview.band-is-wrong             = I think my band is wrong
 reasonForReview.changes-affected-property = Changes have affected the property
 reasonForReview.checkYourAnswersLabel     = Why do you want to review your Council Tax band?
 reasonForReview.error.required            = Select why you want to review your Council Tax band
-reasonForReview.change.hidden             = ReasonForReview
+reasonForReview.change.hidden             = why do you want to review your council tax band
 
 ##############################################################################
 # 5. Challenge journey: eligibility, review overview and details
@@ -387,7 +387,7 @@ scenarioResponsible.less-than             = Less than 6 months
 scenarioResponsible.more-than             = More than 6 months
 scenarioResponsible.checkYourAnswersLabel = How long have you been responsible for paying Council Tax on the property?
 scenarioResponsible.error.required        = Select how long you have been paying Council Tax on this property
-scenarioResponsible.change.hidden         = scenarioResponsible
+scenarioResponsible.change.hidden         = how long have you been responsible for paying council tax on the property
 
 # --- noticeAlteration ---
 noticeAlteration.title                 = Have you received a Notice of Alteration within the last six months?
@@ -397,7 +397,7 @@ noticeAlteration.yes                   = Yes
 noticeAlteration.no                    = No
 noticeAlteration.checkYourAnswersLabel = Have you received a Notice of Alteration within the last six months?
 noticeAlteration.error.required        = Select whether you have received a Notice of Alteration within the last six months
-noticeAlteration.change.hidden         = noticeAlteration
+noticeAlteration.change.hidden         = have you received a notice of alteration within the last six months
 
 # --- reviewOverview ---
 reviewOverview.changeSelection        = You can change your selection if this option is not right for you.
@@ -499,20 +499,20 @@ councilTaxLiabilityStartDate.error.required.two    = The date you became respons
 councilTaxLiabilityStartDate.error.required        = The date you became responsible for paying Council Tax must include {0}
 councilTaxLiabilityStartDate.error.invalid         = Enter a real date you became responsible for paying Council Tax
 councilTaxLiabilityStartDate.error.range           = Enter a date within the last 6 months
-councilTaxLiabilityStartDate.change.hidden         = Date you became responsible for paying Council Tax
+councilTaxLiabilityStartDate.change.hidden         = date you became responsible for paying council tax
 
 # --- dateNotice ---
 dateNotice.title                 = What date is on the Notice of Alteration?
 dateNotice.heading               = What date is on the Notice of Alteration?
 dateNotice.hint                  = For example, 27 4 2025
-dateNotice.checkYourAnswersLabel = DateNotice
+dateNotice.checkYourAnswersLabel = What date is on the Notice of Alteration?
 dateNotice.error.required.all    = Enter the date shown on the Notice of Alteration
 dateNotice.error.invalid         = Enter a real date
 dateNotice.error.future          = The date must be today or in the past
 dateNotice.error.sixMonths       = The Notice of Alteration must have been issued within the last 6 months
 dateNotice.error.required.two    = The notice date must include {0} and {1}
 dateNotice.error.required        = The notice date must include {0}
-dateNotice.change.hidden         = DateNotice
+dateNotice.change.hidden         = what date is on the notice of alteration
 
 # --- whyBandIsWrong ---
 whyBandIsWrong.title                     = Tell us why you think the Council Tax band is wrong?
@@ -530,7 +530,7 @@ whyBandIsWrong.textareaGuidance          = You can type your evidence in the tex
 whyBandIsWrong.error.required            = Enter the reason you think your Council Tax band is wrong
 whyBandIsWrong.error.maxLength           = The reason you think your Council Tax band is wrong must be 5000 characters or fewer
 whyBandIsWrong.checkYourAnswersLabel     = Why you think the Council Tax band is wrong
-whyBandIsWrong.change.hidden             = Why you think the Council Tax band is wrong
+whyBandIsWrong.change.hidden             = why you think the council tax band is wrong
 
 ##############################################################################
 # 6. Deletion journey
@@ -559,8 +559,8 @@ whatHasChanged.heading               = What has changed?
 whatHasChanged.hint                  = Provide as much detail as possible.
 whatHasChanged.error.required        = Enter what has changed
 whatHasChanged.error.maxLength       = Enter 5,000 characters or less
-whatHasChanged.checkYourAnswersLabel = Details of what has changed
-whatHasChanged.change.hidden         = details of what has changed
+whatHasChanged.checkYourAnswersLabel = What has changed?
+whatHasChanged.change.hidden         = what has changed
 
 # --- whenDidChangeHappen ---
 whenDidChangeHappen.title                 = When did this change happen?
@@ -595,8 +595,8 @@ localAreaChangesDate.error.invalid         = Enter a real date
 localAreaChangesDate.error.future          = The date must be today or in the past
 localAreaChangesDate.error.minimum         = Date must be on or after 1 April 1993
 localAreaChangesDate.checkYourAnswersLabel = When did these permanent changes take place?
-localAreaChangesDate.change.hidden         = When did these permanent changes take place?
-deletionOptions.change.hidden         = deletionOptions
+localAreaChangesDate.change.hidden         = when did these permanent changes take place
+deletionOptions.change.hidden              = deletion options
 
 # --- propertySplitOrMerge ---
 propertySplitOrMerge.title                 = How has the property been split or merged?
@@ -720,7 +720,7 @@ whichBand.notSure               = I'''m not sure
 whichBand.link.url              = https://www.gov.uk/guidance/understand-how-council-tax-bands-are-assessed
 whichBand.checkYourAnswersLabel = What do you think the Council Tax band should be?
 whichBand.error.required        = Select which band you think your Council Tax should be
-whichBand.change.hidden         = WhichBand
+whichBand.change.hidden         = what do you think the council tax band should be
 
 ##############################################################################
 # 9. Contact details
@@ -741,9 +741,9 @@ councilTaxPayerDetails.error.lastName.length         = Last name must be 100 cha
 councilTaxPayerDetails.error.email.required          = Enter an email address
 councilTaxPayerDetails.error.email.invalid           = Enter an email address in the correct format, like name@example.com.
 councilTaxPayerDetails.checkYourAnswers.name         = Name
-councilTaxPayerDetails.checkYourAnswers.name.hidden  = Council Tax payer name
+councilTaxPayerDetails.checkYourAnswers.name.hidden  = council tax payer name
 councilTaxPayerDetails.checkYourAnswers.email        = Email address
-councilTaxPayerDetails.checkYourAnswers.email.hidden = Council Tax payer email address
+councilTaxPayerDetails.checkYourAnswers.email.hidden = council tax payer email address
 
 # --- contactDetails ---
 contactDetails.title                                  = What are your contact details?
@@ -834,6 +834,8 @@ checkYourAnswers.confirmAndSend                  = Confirm and send
 checkYourAnswers.section.councilTaxPayer         = Contact details for the property''s Council Tax payer
 checkYourAnswers.section.contactDetails          = Contact details
 checkYourAnswers.section.preferredContact        = Preferred contact methods
+checkYourAnswers.submissionError.title           = There was a problem sending your request
+checkYourAnswers.submissionError.body            = Your request has not been sent and your answers have been kept. Select ''Confirm and send'' to try again.
 
 # --- requestSent ---
 requestSent.title           = Your request has been sent
@@ -856,7 +858,7 @@ propertyUninhabitable.reno = My property is having major works or renovations do
 propertyUninhabitable.partdemo = Part of the property has been demolished
 propertyUninhabitable.checkYourAnswersLabel = Choose which applies to your property
 propertyUninhabitable.error.required = Select which applies to your property
-propertyUninhabitable.change.hidden = PropertyUninhabitable
+propertyUninhabitable.change.hidden = choose which applies to your property
 
 # --- Deletion: derelict or cannot be lived in ---
 
@@ -868,7 +870,7 @@ uninhabitableDetails.floodDamage           = Flood damage
 uninhabitableDetails.other                 = Other
 uninhabitableDetails.checkYourAnswersLabel = Why you think the property cannot be lived in
 uninhabitableDetails.error.required        = Select why your property cannot be lived in
-uninhabitableDetails.change.hidden         = Why you think the property cannot be lived in
+uninhabitableDetails.change.hidden         = Why do you think the property cannot be lived in
 
 # --- uninhabitableDate ---
 uninhabitableDate.title                 = When did the property become derelict or could not be lived in?
@@ -882,7 +884,7 @@ uninhabitableDate.error.required        = Date must include a day, month and yea
 uninhabitableDate.error.invalid         = Enter a real date
 uninhabitableDate.error.minimum         = Date must be on or after 1 April 1993
 uninhabitableDate.error.future          = Date must be today or in the past
-uninhabitableDate.change.hidden         = Date the property became derelict or could not be lived in
+uninhabitableDate.change.hidden         = date the property became derelict or could not be lived in
 
 # --- uninhabitableDateLastOccupied ---
 uninhabitableDateLastOccupied.title                 = When did someone last live in the property?
@@ -896,7 +898,7 @@ uninhabitableDateLastOccupied.error.invalid         = Enter a real date
 uninhabitableDateLastOccupied.error.future          = Date must be today or in the past
 uninhabitableDateLastOccupied.error.minimum         = Date must be on or after 1 April 1993
 uninhabitableDateLastOccupied.error.afterUninhabitable = Date must be on or before the property became derelict
-uninhabitableDateLastOccupied.change.hidden         = Date someone last lived in the property
+uninhabitableDateLastOccupied.change.hidden         = date someone last lived in the property
 
 # --- uninhabitableDetailsPlan ---
 uninhabitableDetailsPlan.title                 = What do you plan to do with the property?
@@ -905,7 +907,7 @@ uninhabitableDetailsPlan.hint                  = For example, tell us if you are
 uninhabitableDetailsPlan.checkYourAnswersLabel = What you plan to do with the property
 uninhabitableDetailsPlan.error.required        = Enter details about your plans for the property
 uninhabitableDetailsPlan.error.maxLength       = Enter 5,000 characters or less
-uninhabitableDetailsPlan.change.hidden         = What you plan to do with the property
+uninhabitableDetailsPlan.change.hidden         = what you plan to do with the property
 
 # --- uninhabitableDetailsPlanHabitable ---
 uninhabitableDetailsPlanHabitable.title                 = What do you need to do to make the property habitable? (optional)
@@ -921,7 +923,7 @@ uninhabitableDetailsPlanPlanningApplication.heading               = Have you mad
 uninhabitableDetailsPlanPlanningApplication.hint                  = For example, tell us about any applications including planning reference numbers you have received from your local council.
 uninhabitableDetailsPlanPlanningApplication.checkYourAnswersLabel = Planning applications for the property
 uninhabitableDetailsPlanPlanningApplication.error.maxLength       = Enter 5,000 characters or less
-uninhabitableDetailsPlanPlanningApplication.change.hidden         = Planning applications for the property
+uninhabitableDetailsPlanPlanningApplication.change.hidden         = planning applications for the property
 
 # --- uninhabitableDetailsOther ---
 uninhabitableDetailsOther.title                 = Tell us about your derelict property and why it cannot be lived in
@@ -929,9 +931,9 @@ uninhabitableDetailsOther.heading               = Tell us about your derelict pr
 uninhabitableDetailsOther.hint                  = This will help us make a decision on your request to delete your property’s Council Tax band.
 uninhabitableDetailsOther.body                  = Provide details of the property plans if you intend to demolish, renovate or reconfigure
 uninhabitableDetailsOther.checkYourAnswersLabel = About the derelict property and why it cannot be lived in
-uninhabitableDetailsOther.error.required        = Enter details about the property
+uninhabitableDetailsOther.error.required        = Enter details about your derelict property and why it cannot be lived in
 uninhabitableDetailsOther.error.maxLength       = Enter 5,000 characters or less
-uninhabitableDetailsOther.change.hidden         = About the derelict property and why it cannot be lived in
+uninhabitableDetailsOther.change.hidden         = about the derelict property and why it cannot be lived in
 
 # --- Deletion: fully demolished ---
 
@@ -946,7 +948,7 @@ demolishedDate.error.required        = Date must include a day, month and year
 demolishedDate.error.invalid         = Enter a real date
 demolishedDate.error.minimum         = Date must be on or after 1 April 1993
 demolishedDate.error.future          = Date must be today or in the past
-demolishedDate.change.hidden         = Date the property was demolished
+demolishedDate.change.hidden         = when was the property demolished
 
 # --- demolishedDetails ---
 demolishedDetails.title                 = Tell us about your fully demolished property
@@ -955,7 +957,7 @@ demolishedDetails.hint                  = This will help us make a decision.
 demolishedDetails.checkYourAnswersLabel = About the fully demolished property
 demolishedDetails.error.required        = Enter details about the demolished property
 demolishedDetails.error.maxLength       = Enter 5,000 characters or less
-demolishedDetails.change.hidden         = About the fully demolished property
+demolishedDetails.change.hidden         = about the fully demolished property
 
 # --- reviewOverview: demolished property ---
 reviewOverview.demolished.title           = Asking for a formal review
@@ -988,27 +990,27 @@ renoStartDate.title                 = When did the major works or renovation sta
 renoStartDate.heading               = When did the major works or renovation start?
 renoStartDate.hint                  = This is the date that the major works or renovations to your property were started and you were unable to live in it.
 renoStartDate.example               = For example, 27 4 2025
-renoStartDate.checkYourAnswersLabel = Date the major works or renovation started
+renoStartDate.checkYourAnswersLabel = When did the major works or renovation start?
 renoStartDate.error.required.all    = Enter the date the renovation started
 renoStartDate.error.required.two    = Date must include a day, month and year
 renoStartDate.error.required        = Date must include a day, month and year
 renoStartDate.error.invalid         = Enter a real date
 renoStartDate.error.minimum         = Date must be on or after 1 April 1993
 renoStartDate.error.future          = The date must be today or in the past
-renoStartDate.change.hidden         = Date the major works or renovation started
+renoStartDate.change.hidden         = when did the major works or renovation start
 
 # --- renoCompletionDate ---
 renoCompletionDate.title                 = What is the date that the work completed?
 renoCompletionDate.heading               = What is the date that the work completed?
 renoCompletionDate.hint                  = For example, 27 4 2025
-renoCompletionDate.checkYourAnswersLabel = Date the work completed
+renoCompletionDate.checkYourAnswersLabel = What is the date that the work completed?
 renoCompletionDate.error.required.all    = Enter the completion date
 renoCompletionDate.error.required.two    = Date must include a day, month and year
 renoCompletionDate.error.required        = Date must include a day, month and year
 renoCompletionDate.error.invalid         = Enter a real date
 renoCompletionDate.error.future          = The date must be today or in the past
 renoCompletionDate.error.beforeStart     = Completion date must be the same as or after the start date
-renoCompletionDate.change.hidden         = Date the work completed
+renoCompletionDate.change.hidden         = what is the date that the work completed
 
 # --- renoDetails ---
 renoDetails.title                 = Tell us about the major works or renovation to your property
@@ -1018,7 +1020,7 @@ renoDetails.hint.more             = This will help us make a decision on your re
 renoDetails.checkYourAnswersLabel = About the major works or renovation to the property
 renoDetails.error.required        = Enter details about the renovation
 renoDetails.error.maxLength       = Enter 5,000 characters or less
-renoDetails.change.hidden         = About the major works or renovation to the property
+renoDetails.change.hidden         = about the major works or renovation to the property
 
 # --- reviewOverview: major works or renovations ---
 reviewOverview.reno.title           = Asking for a formal review
@@ -1058,7 +1060,7 @@ partDemoDate.error.required        = Date must include a day, month and year
 partDemoDate.error.invalid         = Enter a real date
 partDemoDate.error.minimum         = Date must be on or after 1 April 1993
 partDemoDate.error.future          = The date must be today or in the past
-partDemoDate.change.hidden         = Date part of the property was demolished
+partDemoDate.change.hidden         = date part of the property was demolished
 
 # --- partDemoDetails ---
 partDemoDetails.title                 = Provide details of the works started on the property and what the works consist of
@@ -1066,7 +1068,7 @@ partDemoDetails.heading               = Provide details of the works started on 
 partDemoDetails.checkYourAnswersLabel = Details of the demolition works
 partDemoDetails.error.required        = Enter details of the demolition works
 partDemoDetails.error.maxLength       = Enter 5,000 characters or less
-partDemoDetails.change.hidden         = Details of the demolition works
+partDemoDetails.change.hidden         = details of the demolition works
 
 # --- reviewOverview: part of the property demolished ---
 reviewOverview.partdemo.title           = Asking for a formal review
@@ -1100,7 +1102,7 @@ changeOfUse.domestic              = Part or all of the property is now used as a
 changeOfUse.business              = The property is now used as a business
 changeOfUse.checkYourAnswersLabel = How the use of the property has changed
 changeOfUse.error.required        = Select an option
-changeOfUse.change.hidden         = How the use of the property has changed
+changeOfUse.change.hidden         = how the use of the property has changed
 
 # --- domesticParts ---
 domesticParts.title                 = Which parts of the property are now used as a home?
@@ -1109,7 +1111,7 @@ domesticParts.hint                  = For example, you have converted part of a 
 domesticParts.checkYourAnswersLabel = Parts of the property now used as a home
 domesticParts.error.required        = Enter which parts are now used as a home
 domesticParts.error.maxLength       = Enter 5,000 characters or less
-domesticParts.change.hidden         = Parts of the property now used as a home
+domesticParts.change.hidden         = parts of the property now used as a home
 
 # --- domesticDate ---
 domesticDate.title                 = When did all or part of your property become your home?
@@ -1122,7 +1124,7 @@ domesticDate.error.required        = Date must include a day, month and year
 domesticDate.error.invalid         = Enter a real date
 domesticDate.error.future          = The date must be today or in the past
 domesticDate.error.minimum         = Date must be on or after 1 April 1993
-domesticDate.change.hidden         = Date the property became your home
+domesticDate.change.hidden         = date the property became your home
 
 # --- addressChanged ---
 addressChanged.title                 = Has the address of your home changed?
@@ -1131,7 +1133,7 @@ addressChanged.hint                  = Provide details of any new addresses belo
 addressChanged.checkYourAnswersLabel = Whether the address of your home has changed
 addressChanged.error.required        = Select whether the address has changed
 addressChanged.error.maxLength       = Enter 5,000 characters or less
-addressChanged.change.hidden         = Whether the address of your home has changed
+addressChanged.change.hidden         = whether the address of your home has changed
 
 # --- businessParts ---
 businessParts.title                 = Which parts of your home are being used for business?
@@ -1140,7 +1142,7 @@ businessParts.hint                  = For example, you have converted part of th
 businessParts.checkYourAnswersLabel = Parts of the home used for business
 businessParts.error.required        = Enter which parts are used for business
 businessParts.error.maxLength       = Enter 5,000 characters or less
-businessParts.change.hidden         = Parts of the home used for business
+businessParts.change.hidden         = parts of the home used for business
 
 # --- businessDate ---
 businessDate.title                 = When did all or part of your home change to business use?
@@ -1153,6 +1155,4 @@ businessDate.error.required        = Date must include a day, month and year
 businessDate.error.invalid         = Enter a real date
 businessDate.error.future          = The date must be today or in the past
 businessDate.error.minimum         = Date must be on or after 1 April 1993
-businessDate.change.hidden         = Date the home changed to business use
-checkYourAnswers.submissionError.title = There was a problem sending your request
-checkYourAnswers.submissionError.body = Your request has not been sent and your answers have been kept. Select ''Confirm and send'' to try again.
+businessDate.change.hidden         = date the home changed to business use

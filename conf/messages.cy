@@ -107,7 +107,7 @@ postcodeSearch.dontKnowPostcode      = Opsiynau chwilio eraill
 postcodeSearch.error.required        = Nodwch god post, er enghraifft AA1 1AA
 postcodeSearch.error.invalid         = Nodwch god post go iawn
 postcodeSearch.error.length          = Nodwch god post go iawn
-postcodeSearch.change.hidden         = Postcode Search
+postcodeSearch.change.hidden         = nodwch god post yr eiddo
 
 # --- searchResults ---
 # Search Results
@@ -159,11 +159,11 @@ advancedPropertySearch.propertyNameOrNumber                = Enw neu rif yr eidd
 advancedPropertySearch.street                              = Stryd (dewisol)
 advancedPropertySearch.townOrCity                          = Tref neu ddinas (dewisol)
 advancedPropertySearch.postcode                            = Cod Post
-advancedPropertySearch.checkYourAnswersLabel               = Advanced property search
+advancedPropertySearch.checkYourAnswersLabel               = Chwiliad eiddo uwch
 advancedPropertySearch.error.propertyNameOrNumber.length   = Mae'’n rhaid i enw neu rif yr eiddo fod yn 80 o gymeriadau neu lai
 advancedPropertySearch.error.street.length                 = Mae’'n rhaid i’'r stryd fod yn 80 o gymeriadau neu lai
-advancedPropertySearch.propertyNameOrNumber.change.hidden  = property name or number
-advancedPropertySearch.street.change.hidden                = street
+advancedPropertySearch.propertyNameOrNumber.change.hidden  = enw neu rif yr eiddo
+advancedPropertySearch.street.change.hidden                = stryd
 advancedPropertySearch.showSearchFilters                   = Dangos hidlwyr chwilio
 advancedPropertySearch.councilTaxBand                      = Band Treth Gyngor
 advancedPropertySearch.bandStatus                          = Statws band
@@ -175,7 +175,7 @@ advancedPropertySearch.courtCode                           = Cod y Llys
 advancedPropertySearch.courtCode.hint                      = Bydd gan yr eiddo god y llys os yw band y Dreth Gyngor wedi cael ei newid (penderfyniad) neu ei gadarnhau (cadarnhad) gan Dribiwnlys Prisio neu Uchel Lys.
 advancedPropertySearch.propertyUse                         = Defnyddio’r eiddo
 advancedPropertySearch.propertyUse.hint                    = Er enghraifft, dim ond at ddefnydd domestig, neu at ddibenion domestig a busnes
-advancedPropertySearch.change.hidden                       = advanced property search
+advancedPropertySearch.change.hidden                       = chwiliad eiddo uwch
 advancedPropertySearch.error.postcode.required             = Nodwch god post, fel AA1 1AA
 advancedPropertySearch.error.postcode.length               = Nodwch god post go iawn
 advancedPropertySearch.error.postcode.invalid              = Nodwch god post go iawn
@@ -220,6 +220,7 @@ propertyDetail.publicInformation.anybody      = Gall unrhyw un weld yr wybodaeth
 propertyDetail.band                           = Band Treth Gyngor
 propertyDetail.band.hint.england              = bandiau Treth Gyngor yn Lloegr (yn seiliedig ar werthoedd 1 Ebrill 1991)
 propertyDetail.band.hint.wales                = bandiau Treth Gyngor yng Nghymru (yn seiliedig ar werthoedd 1 Ebrill 2003)
+propertyDetail.band.expand                    = Bandiau Treth Gyngor yn Lloegr
 propertyDetail.band.table.band                = Band
 propertyDetail.band.table.value.england       = Gwerth ar 1 Ebrill 1991
 propertyDetail.band.table.value.wales         = Gwerth ar 1 Ebrill 2003
@@ -243,6 +244,7 @@ propertyDetail.improvement.hint               = Os yw''r eiddo wedi cael ei well
 propertyDetail.mixedUse                       = Eiddo defnydd cymysg
 propertyDetail.mixedUse.hint                  = Eiddo sy''n cael ei ddefnyddio fel cartref a busnes. Er enghraifft, fflat uwchben siop.
 propertyDetail.courtCode                      = Cod y Llys
+propertyDetail.courtCode.meaning              = Mae codau'r llys yn nodi canlyniad adolygiad o'r band Treth Gyngor gan dribiwnlys neu lys.
 propertyDetail.courtCode.hint                 = Os yw''r band Treth Gyngor wedi ei adolygu gan Dribiwnlys Prisio neu Uchel Lys, dangosir cod y llys.
 propertyDetail.courtCode.none                 = Dim
 propertyDetail.notAvailable                   = Ddim ar gael
@@ -364,6 +366,7 @@ requestCouncilTaxBandReview.p4.2                  = Bydd eich cais am adolygiad 
 requestCouncilTaxBandReview.readContent.label     = Rwyf wedi darllen y dudalen hon ac rwyf am barhau.
 requestCouncilTaxBandReview.checkYourAnswersLabel = Gwneud cais am adolygiad o fand Treth Gyngor
 requestCouncilTaxBandReview.error.required        = Dewiswch i gadarnhau eich bod wedi darllen y dudalen hon
+requestCouncilTaxBandReview.change.hidden         = RequestCouncilTaxBandReview
 
 # --- reasonForReview ---
 reasonForReview.title                     = Rhesymau dros adolygu eich band Treth Gyngor
@@ -379,6 +382,8 @@ reasonForReview.p3                        = Gallwn hefyd adolygu eich band os yw
 reasonForReview.band-is-wrong             = Rwy''n credu bod fy mand yn anghywir
 reasonForReview.changes-affected-property = Mae newidiadau wedi effeithio ar yr eiddo
 reasonForReview.error.required            = Dewiswch pam rydych am adolygu’ch band Treth Gyngor
+reasonForReview.checkYourAnswersLabel     = Pam ydych chi am adolygu eich band Treth Gyngor?
+reasonForReview.change.hidden             = pam ydych chi am adolygu eich band treth gyngor
 
 ##############################################################################
 # 5. Challenge journey: eligibility, review overview and details
@@ -391,6 +396,7 @@ scenarioResponsible.less-than             = Llai na 6 mis
 scenarioResponsible.more-than             = Mwy na 6 mis
 scenarioResponsible.checkYourAnswersLabel = Ers faint o amser rydych wedi bod yn gyfrifol am dalu Treth Gyngor ar yr eiddo?
 scenarioResponsible.error.required        = Dewiswch pa mor hir rydych wedi bod yn talu Treth Gyngor ar yr eiddo hwn
+scenarioResponsible.change.hidden         = ers faint o amser rydych wedi bod yn gyfrifol am dalu treth gyngor ar yr eiddo
 
 # --- noticeAlteration ---
 noticeAlteration.title                 = Ydych chi wedi derbyn Hysbysiad o Addasiad yn ystod y chwe mis diwethaf?
@@ -400,6 +406,7 @@ noticeAlteration.yes                   = Ydw
 noticeAlteration.no                    = Nac ydw
 noticeAlteration.checkYourAnswersLabel = Ydych chi wedi derbyn Hysbysiad o Addasiad yn ystod y chwe mis diwethaf?
 noticeAlteration.error.required        = Dewiswch a ydych wedi cael Hysbysiad o Addasiad o fewn y chwe mis diwethaf
+noticeAlteration.change.hidden         = ydych chi wedi derbyn hysbysiad o addasiad yn ystod y chwe mis diwethaf
 
 # --- reviewOverview ---
 # Review overview pages
@@ -410,6 +417,8 @@ reviewOverview.row.duration           = Pa mor hir mae’n cymryd
 reviewOverview.row.evidence           = Y dystiolaeth sydd angen
 reviewOverview.row.examples           = Enghreifftiau o dystiolaeth
 reviewOverview.row.decision           = Penderfyniad
+reviewOverview.row.important          = Pwysig
+reviewOverview.row.photoEvidence      = Tystiolaeth ffotograffig
 reviewOverview.row.afterDecision      = Ar ôl y penderfyniad
 reviewOverview.decision.intro         = Mae 3 phenderfyniad posib:
 reviewOverview.decision.1             = mae eich cartref yn aros yn yr un band
@@ -459,6 +468,79 @@ reviewOverview.deletion.afterDecision = Os nad ydych yn hapus gyda’r canlyniad
 reviewOverview.deletion.decision.1 = mae eich cartref yn aros yn yr un band
 reviewOverview.deletion.decision.2 = mae eich cartref yn symud i fand is
 reviewOverview.deletion.decision.3 = mae eich cartref yn symud i fand uwch
+reviewOverview.deletion.intro = Rydych wedi dweud wrthym fod newidiadau wedi'u gwneud i'ch cartref neu fod newidiadau sylweddol wedi digwydd yn yr ardal leol sy'n effeithio ar werth eich cartref.
+reviewOverview.deletion.when.value = Gallwch ofyn am adolygiad ffurfiol os oes newidiadau wedi'u gwneud i'ch cartref neu'r ardal leol. Er enghraifft:<ul class="govuk-list govuk-list--bullet"><li>mae eich cartref cyfan neu ran ohono wedi'i ddymchwel</li><li>mae wedi'i rannu'n gartrefi newydd</li><li>mae wedi'i gyfuno i greu un cartref mwy</li><li>mae rhywbeth wedi newid yn yr ardal leol sydd wedi effeithio ar werth eich cartref</li></ul>
+reviewOverview.deletion.decision.intro = Mae 4 penderfyniad posibl:
+reviewOverview.deletion.decision.4 = mae eich cartref yn cael ei dynnu oddi ar restr y Dreth Gyngor
+
+reviewOverview.derelict.title = Gofyn am adolygiad ffurfiol
+reviewOverview.derelict.intro = Rydych wedi dweud wrthym fod <strong>eich eiddo yn adfeiliedig ac na ellir byw ynddo</strong>.
+reviewOverview.derelict.description = Mae hyn yn golygu eich bod yn gallu gofyn i'ch eiddo gael ei dynnu oddi ar restr y Dreth Gyngor. Gelwir hyn yn 'Her Ffurfiol' neu 'Gwneud Cynnig'.
+reviewOverview.derelict.table.heading = Sut mae adolygiad ffurfiol yn gweithio
+reviewOverview.derelict.whatItIs = Gallwch ofyn i'r Swyddfa Brisio dynnu eich eiddo oddi ar restr y Dreth Gyngor.
+reviewOverview.derelict.whatFor = Bydd hyn yn dileu band Treth Gyngor eich eiddo, ac ni fydd angen i chi dalu Treth Gyngor i'ch cyngor lleol.
+reviewOverview.derelict.important = <p class="govuk-body">Yn y dyfodol, os byddwch yn gwneud gwelliannau i'r eiddo a bod modd byw ynddo, bydd angen i chi wneud cais i ychwanegu'r eiddo yn ôl at restr y Dreth Gyngor.</p><p class="govuk-body">Pan fydd eiddo'n cael ei ychwanegu yn ôl at restr y Dreth Gyngor, mae'n bosibl y bydd yn cael yr un band ag o'r blaen, band is neu fand uwch. Bydd hyn yn dibynnu ar brisiad yr eiddo bryd hynny.</p>
+reviewOverview.derelict.when.label = Pryd y gallwch ofyn am adolygiad ffurfiol
+reviewOverview.derelict.when.value = Dim ond ar ôl i'r eiddo fynd yn adfeiliedig ac yn anaddas i fyw ynddo y gellir cyflwyno'r cais.
+reviewOverview.derelict.duration = Hyd at 16 wythnos
+reviewOverview.derelict.evidence = <p class="govuk-body">Pan fyddwch yn gwneud cais i ni ddileu band Treth Gyngor eich eiddo, byddwn yn gofyn i chi ddarparu tystiolaeth.</p><p class="govuk-body">Pan fyddwch yn darparu tystiolaeth, gall eich gweithiwr achos adolygu eich cais heb oedi, ac mae'n ein helpu i wneud penderfyniad yn gynt.</p><p class="govuk-body">Os bydd angen tystiolaeth ychwanegol ar weithiwr achos, bydd yn cysylltu â chi'n uniongyrchol i ofyn amdani. Gall hyn arafu'r broses adolygu.</p>
+reviewOverview.derelict.examples.intro = <p class="govuk-body">Gallwch uwchlwytho dogfennau neu ffotograffau sy'n dangos <strong>bod gwaith mawr neu waith adnewyddu yn cael ei wneud ar eich eiddo</strong>.</p><p class="govuk-body">Gall y dystiolaeth gynnwys:</p>
+reviewOverview.derelict.examples.1 = copi o unrhyw arolygon neu adroddiadau strwythurol
+reviewOverview.derelict.examples.2 = manylion unrhyw geisiadau cynllunio a wnaed neu ddogfennau caniatâd cynllunio
+reviewOverview.derelict.examples.3 = ffotograffau o bob ystafell fewnol yn yr eiddo
+reviewOverview.derelict.examples.4 = ffotograffau sy'n dangos y to a thu allan yr eiddo o bob ochr
+reviewOverview.derelict.examples.5 = dogfen Cofnod Cyflwr sy'n cynnwys adroddiad archwilio manwl sy'n nodi unrhyw ddiffygion a difrod
+reviewOverview.derelict.examples.outro = <p class="govuk-body">Byddwch hefyd yn cael cyfle i roi unrhyw wybodaeth neu fanylion ychwanegol yr ydych yn meddwl sy'n bwysig.</p>
+reviewOverview.derelict.photoEvidence = <p class="govuk-body">Dylai ffotograffau fod yn ffotograffau digidol gwreiddiol. Peidiwch ag uwchlwytho sgrinluniau na ffotograffau sydd wedi'u hychwanegu at ddogfen neu gyflwyniad.</p><p class="govuk-body">Gallwch uwchlwytho ffotograffau ar ffurf JPG neu PNG. Rhaid i bob ffeil fod yn llai na 10MB.</p>
+reviewOverview.derelict.decision.intro = Mae 2 ganlyniad posibl:
+reviewOverview.derelict.decision.1 = bydd eich eiddo yn cael ei dynnu oddi ar restr y Dreth Gyngor
+reviewOverview.derelict.decision.2 = bydd eich eiddo yn aros ar restr y Dreth Gyngor os na fyddwn yn derbyn y dystiolaeth sydd ei hangen arnom, neu os nad yw eich cais yn bodloni'r meini prawf
+reviewOverview.derelict.afterDecision = Mae gennych 4 mis o ddyddiad y penderfyniad i apelio i'r Tribiwnlys Prisio os nad ydych yn fodlon â'r canlyniad.
+
+reviewOverview.demolished.title = Gofyn am adolygiad ffurfiol
+reviewOverview.demolished.intro = Rydych wedi dweud wrthym fod <strong>eich eiddo wedi'i ddymchwel yn llwyr ac na ellir byw ynddo</strong>.
+reviewOverview.demolished.description = Mae hyn yn golygu eich bod yn gallu gofyn i'ch eiddo gael ei dynnu oddi ar restr y Dreth Gyngor. Gelwir hyn yn 'Her Ffurfiol' neu 'Gwneud Cynnig'.
+reviewOverview.demolished.table.heading = Sut mae adolygiad ffurfiol yn gweithio
+reviewOverview.demolished.whatItIs = Gallwch ofyn i'r Swyddfa Brisio dynnu eich eiddo sydd wedi'i ddymchwel oddi ar restr y Dreth Gyngor.
+reviewOverview.demolished.whatFor = Bydd hyn yn dileu band Treth Gyngor eich eiddo, ac ni fydd angen i chi dalu Treth Gyngor i'ch cyngor lleol.
+reviewOverview.demolished.important = <p class="govuk-body">Os byddwch yn adeiladu eiddo newydd yn ddiweddarach, bydd angen i chi wneud cais i'w ychwanegu at restr y Dreth Gyngor.</p><p class="govuk-body">Pan fydd yr eiddo yn cael ei ychwanegu at restr y Dreth Gyngor, bydd yn cael ei fandio fel eiddo newydd.</p><p class="govuk-body">Wrth brisio'r eiddo, byddwn yn ystyried yr holl welliannau a wnaed. Mae hyn yn golygu y gall eich band Treth Gyngor fod yr un fath ag o'r blaen, yn is neu'n uwch.</p>
+reviewOverview.demolished.when.label = Pryd y gallwch ofyn am adolygiad ffurfiol
+reviewOverview.demolished.when.value = Dim ond ar ôl i'r gwaith dymchwel yr eiddo gael ei gwblhau y gellir cyflwyno'r cais.
+reviewOverview.demolished.duration = Hyd at 16 wythnos
+reviewOverview.demolished.evidence = <p class="govuk-body">Pan fyddwch yn gwneud cais i ni ddileu band Treth Gyngor eich eiddo, byddwn yn gofyn i chi ddarparu tystiolaeth.</p><p class="govuk-body">Pan fyddwch yn darparu tystiolaeth, gall eich gweithiwr achos adolygu eich cais heb oedi, ac mae'n ein helpu i wneud penderfyniad yn gynt.</p><p class="govuk-body">Os bydd angen tystiolaeth ychwanegol ar weithiwr achos, bydd yn cysylltu â chi'n uniongyrchol i ofyn amdani.</p>
+reviewOverview.demolished.examples.intro = <p class="govuk-body">Gallwch uwchlwytho dogfennau neu ffotograffau sy'n dangos bod eich eiddo wedi'i ddymchwel.</p><p class="govuk-body">Gall y dystiolaeth gynnwys:</p>
+reviewOverview.demolished.examples.1 = ffotograffau digidol gwreiddiol o'r eiddo sydd wedi'i ddymchwel, sy'n dangos yn glir ble roedd yr eiddo
+reviewOverview.demolished.examples.2 = copi wedi'i ddyddio o'r contract neu'r anfoneb gan y cwmni a gwblhaodd y gwaith dymchwel
+reviewOverview.demolished.examples.3 = copi o'r Hysbysiad Dymchwel o dan adrannau 80/81
+reviewOverview.demolished.examples.4 = unrhyw ddogfen neu dderbynneb arall sy'n dangos y dyddiad y cwblhawyd y gwaith dymchwel
+reviewOverview.demolished.examples.outro = <p class="govuk-body">Byddwch hefyd yn cael cyfle i roi unrhyw wybodaeth neu fanylion ychwanegol yr ydych yn meddwl sy'n bwysig.</p>
+reviewOverview.demolished.photoEvidence = <p class="govuk-body">Dylai ffotograffau fod yn ffotograffau digidol gwreiddiol. Peidiwch ag uwchlwytho sgrinluniau na ffotograffau sydd wedi'u hychwanegu at ddogfen neu gyflwyniad.</p><p class="govuk-body">Gallwch uwchlwytho ffotograffau ar ffurf JPG neu PNG. Rhaid i bob ffeil fod yn llai na 10MB.</p>
+reviewOverview.demolished.decision.intro = Mae 2 ganlyniad posibl:
+reviewOverview.demolished.decision.1 = bydd eich eiddo yn cael ei dynnu oddi ar restr y Dreth Gyngor
+reviewOverview.demolished.decision.2 = bydd eich eiddo yn aros ar restr y Dreth Gyngor os na fyddwn yn derbyn y dystiolaeth sydd ei hangen arnom, neu os nad yw eich cais yn bodloni'r meini prawf
+reviewOverview.demolished.afterDecision = Mae gennych 4 mis o ddyddiad y penderfyniad i apelio i'r Tribiwnlys Prisio os nad ydych yn fodlon â'r canlyniad.
+
+reviewOverview.partdemo.title = Gofyn am adolygiad ffurfiol
+reviewOverview.partdemo.intro = Rydych wedi dweud wrthym fod <strong>rhan o'ch eiddo wedi'i dymchwel ac na ellir byw ynddo</strong>.
+reviewOverview.partdemo.description = Mae hyn yn golygu eich bod yn gallu gofyn i'ch eiddo gael ei dynnu oddi ar restr y Dreth Gyngor. Gelwir hyn yn 'Her Ffurfiol' neu 'Gwneud Cynnig'.
+reviewOverview.partdemo.table.heading = Sut mae adolygiad ffurfiol yn gweithio
+reviewOverview.partdemo.whatItIs = Gallwch ofyn i'r Swyddfa Brisio dynnu eich eiddo sydd wedi'i ddymchwel yn rhannol oddi ar restr y Dreth Gyngor.
+reviewOverview.partdemo.whatFor = Bydd hyn yn dileu band Treth Gyngor eich eiddo, ac ni fydd angen i chi dalu Treth Gyngor i'ch cyngor lleol.
+reviewOverview.partdemo.important = <p class="govuk-body">Os byddwch yn ailadeiladu'r eiddo hwn yn ddiweddarach, bydd angen i chi wneud cais i'w ychwanegu at restr y Dreth Gyngor.</p><p class="govuk-body">Pan fydd yr eiddo yn cael ei ychwanegu yn ôl at restr y Dreth Gyngor, bydd yn cael ei fandio fel eiddo newydd.</p><p class="govuk-body">Wrth brisio'r eiddo, byddwn yn ystyried yr holl welliannau a wnaed. Mae hyn yn golygu y gall eich band Treth Gyngor fod yr un fath ag o'r blaen, yn is neu'n uwch.</p>
+reviewOverview.partdemo.when.label = Pryd y gallwch ofyn am adolygiad ffurfiol
+reviewOverview.partdemo.when.value = Dim ond ar ôl i'r gwaith dymchwel ddechrau y gellir cyflwyno'r cais.
+reviewOverview.partdemo.duration = Hyd at 16 wythnos
+reviewOverview.partdemo.evidence = <p class="govuk-body">Pan fyddwch yn gwneud cais i ni ddileu band Treth Gyngor eich eiddo, byddwn yn gofyn i chi ddarparu tystiolaeth.</p><p class="govuk-body">Pan fyddwch yn darparu tystiolaeth, gall eich gweithiwr achos adolygu eich cais heb oedi, ac mae'n ein helpu i wneud penderfyniad yn gynt.</p><p class="govuk-body">Os bydd angen tystiolaeth ychwanegol ar weithiwr achos, bydd yn cysylltu â chi'n uniongyrchol i ofyn amdani.</p>
+reviewOverview.partdemo.examples.intro = <p class="govuk-body">Gallwch uwchlwytho dogfennau neu ffotograffau sy'n dangos <strong>bod rhan o'ch eiddo wedi'i dymchwel</strong>.</p><p class="govuk-body">Gall y dystiolaeth gynnwys:</p>
+reviewOverview.partdemo.examples.1 = y dyddiad y cafodd rhan o'r eiddo ei dymchwel
+reviewOverview.partdemo.examples.2 = ffotograffau digidol gwreiddiol o'r eiddo, sy'n dangos yn glir pa rannau o'r eiddo sydd wedi'u dymchwel
+reviewOverview.partdemo.examples.3 = copi wedi'i ddyddio o'r contract neu'r anfoneb gan y cwmni a gwblhaodd y gwaith dymchwel
+reviewOverview.partdemo.examples.outro = <p class="govuk-body">Byddwch hefyd yn cael cyfle i roi unrhyw wybodaeth neu fanylion ychwanegol yr ydych yn meddwl sy'n bwysig.</p>
+reviewOverview.partdemo.photoEvidence = <p class="govuk-body">Dylai ffotograffau fod yn ffotograffau digidol gwreiddiol. Peidiwch ag uwchlwytho sgrinluniau na ffotograffau sydd wedi'u hychwanegu at ddogfen neu gyflwyniad.</p><p class="govuk-body">Gallwch uwchlwytho ffotograffau ar ffurf JPG neu PNG. Rhaid i bob ffeil fod yn llai na 10MB.</p>
+reviewOverview.partdemo.decision.intro = Mae 2 ganlyniad posibl:
+reviewOverview.partdemo.decision.1 = bydd eich eiddo yn cael ei dynnu oddi ar restr y Dreth Gyngor
+reviewOverview.partdemo.decision.2 = bydd eich eiddo yn aros ar restr y Dreth Gyngor os na fyddwn yn derbyn y dystiolaeth sydd ei hangen arnom, neu os nad yw eich cais yn bodloni'r meini prawf
+reviewOverview.partdemo.afterDecision = Mae gennych 4 mis o ddyddiad y penderfyniad i apelio i Dribiwnlys Prisio Cymru os nad ydych yn fodlon â'r canlyniad.
 
 # --- councilTaxLiabilityStartDate ---
 councilTaxLiabilityStartDate.title                 = Pryd gwnaethoch chi ddod yn gyfrifol am dalu Treth Gyngor am eich cartref?
@@ -477,13 +559,14 @@ councilTaxLiabilityStartDate.change.hidden         = Y dyddiad y daethoch yn gyf
 dateNotice.title                 = Pa ddyddiad sydd ar lythyr yr Hysbysiad o Addasiad?
 dateNotice.heading               = Pa ddyddiad sydd ar lythyr yr Hysbysiad o Addasiad?
 dateNotice.hint                  = Er enghraifft, 27 4 2025
-dateNotice.checkYourAnswersLabel = DateNotice
+dateNotice.checkYourAnswersLabel = Pa ddyddiad sydd ar lythyr yr Hysbysiad o Addasiad?
 dateNotice.error.required.all    = Nodwch y dyddiad sydd wedi''i nodi ar yr Hysbysiad o Addasiad
 dateNotice.error.invalid         = Nodwch ddyddiad go iawn
 dateNotice.error.future          = Mae''n rhaid i''r dyddiad fod heddiw neu yn y gorffennol
 dateNotice.error.sixMonths       = Mae''n rhaid bod yr Hysbysiad o Addasiad wedi''i gyhoeddi o fewn y 6 mis diwethaf
 dateNotice.error.required.two    = Rhaid i ddyddiad yr hysbysiad gynnwys {0} a {1}
 dateNotice.error.required        = Rhaid i ddyddiad yr hysbysiad gynnwys {0}
+dateNotice.change.hidden         = pa ddyddiad sydd ar lythyr yr hysbysiad o addasiad
 
 # --- whyBandIsWrong ---
 whyBandIsWrong.title                     = Dywedwch wrthym pam rydych yn meddwl bod y band Treth Gyngor yn anghywir
@@ -531,17 +614,21 @@ whatHasChanged.heading               = Beth sydd wedi newid?
 whatHasChanged.hint                  = Rhowch gymaint o wybodaeth â phosibl.
 whatHasChanged.error.required        = Nodwch beth sydd wedi newid
 whatHasChanged.error.maxLength       = Nodwch 5,000 o gymeriadau neu lai
+whatHasChanged.checkYourAnswersLabel = Beth sydd wedi newid?
+whatHasChanged.change.hidden         = beth sydd wedi newid
 
 # --- whenDidChangeHappen ---
 whenDidChangeHappen.title              = Pryd ddigwyddodd y newid hwn?
 whenDidChangeHappen.heading            = Pryd ddigwyddodd y newid hwn?
 whenDidChangeHappen.hint               = Er enghraifft, os digwyddodd y newid ar 27 Ebrill 2025, rhowch 27 4 2025.
 whenDidChangeHappen.error.required.all = Nodwch y dyddiad y digwyddodd y newid
-whenDidChangeHappen.error.required.two = Rhiad i''r dyddiad gynnwys dydd, mis a blwyddyn
-whenDidChangeHappen.error.required     = Rhiad i''r dyddiad gynnwys dydd, mis a blwyddyn
-whenDidChangeHappen.error.invalid      = Rhowch ddyddiad cywir
-whenDidChangeHappen.error.minimum      = Rhaid i''r dyddiad fod ar ôl 1 Ebrill 1993
-whenDidChangeHappen.error.future       = Mae’'n rhaid i’'r dyddiad fod yn heddiw neu yn y gorffennol
+whenDidChangeHappen.error.required.two = Rhiad i'r dyddiad gynnwys dydd, mis a blwyddyn
+whenDidChangeHappen.error.required     = Rhiad i'r dyddiad gynnwys dydd, mis a blwyddyn
+whenDidChangeHappen.error.invalid      = Nodwch ddyddiad go iawn
+whenDidChangeHappen.error.future       = Mae’n rhaid i’r dyddiad fod yn heddiw neu yn y gorffennol
+whenDidChangeHappen.error.minimum        = Rhaid i’r dyddiad fod ar ôl 1 Ebrill
+whenDidChangeHappen.checkYourAnswersLabel = Pryd ddigwyddodd y newid hwn?
+whenDidChangeHappen.change.hidden         = pryd ddigwyddodd y newid hwn?
 
 # --- localAreaChanges ---
 localAreaChanges.title           = Pa newidiadau parhaol sydd wedi digwydd yn eich ardal lleol?
@@ -633,12 +720,15 @@ whichBand.notSure               = Dwi ddim yn siŵr
 whichBand.link.url              = https://www.gov.uk/guidance/understand-how-council-tax-bands-are-assessed.cy
 whichBand.checkYourAnswersLabel = Beth rydych chi’n meddwl y dylai’r band Treth Gyngor fod?
 whichBand.error.required        = Dewiswch pa fand yr ydych yn credu y dylai’ch Treth Gyngor fod ynddo
+whichBand.change.hidden         = beth rydych chi’n meddwl y dylai’r band treth gyngor fod
+
 
 ##############################################################################
 # 9. Contact details
 ##############################################################################
 
 # --- councilTaxPayerDetails ---
+councilTaxPayerDetails.title                         = Beth yw manylion cyswllt y person sy'n talu'r Dreth Gyngor ar gyfer yr eiddo hwn?
 councilTaxPayerDetails.heading                       = Beth yw manylion cyswllt y person sy’n talu’r Dreth Gyngor ar gyfer yr eiddo hwn?
 councilTaxPayerDetails.firstName                     = Enw cyntaf
 councilTaxPayerDetails.lastName                      = Cyfenw
@@ -745,6 +835,9 @@ checkYourAnswers.confirmAndSend                  = Cadarnhau ac anfon
 checkYourAnswers.section.councilTaxPayer         = Manylion cyswllt y person sy''n talu''r Dreth Gyngor ar gyfer yr eiddo
 checkYourAnswers.section.contactDetails          = Manylion cyswllt
 checkYourAnswers.section.preferredContact        = Dulliau cyswllt a ffefrir
+checkYourAnswers.submissionError.title           = Roedd problem wrth anfon eich cais
+checkYourAnswers.submissionError.body            = Nid yw eich cais wedi cael ei anfon ac mae eich atebion wedi cael eu cadw. Dewiswch ''Cadarnhau ac anfon'' i roi cynnig arall arni.
+
 
 # --- requestSent ---
 requestSent.title           = Mae eich cais wedi’i anfon
@@ -767,6 +860,8 @@ propertyUninhabitable.reno = Mae gwaith adeiladu mawr neu waith adnewyddu mawr y
 propertyUninhabitable.partdemo = Mae rhan o fy eiddo wedi’i dymchwel
 propertyUninhabitable.checkYourAnswersLabel = Dewiswch pa un sy’n berthnasol i’ch eiddo
 propertyUninhabitable.error.required = Dewiswch yr hyn sy’n berthnasol i’ch eiddo
+propertyUninhabitable.change.hidden = dewiswch pa un sy’n berthnasol i’ch eiddo
+
 
 # --- Deletion: derelict or cannot be lived in ---
 
@@ -839,7 +934,7 @@ uninhabitableDetailsOther.heading               = Dywedwch wrthym am eich eiddo 
 uninhabitableDetailsOther.hint                  = Bydd hyn yn ein helpu i wneud penderfyniad ynghylch eich cais i ddileu band Treth Gyngor eich eiddo.
 uninhabitableDetailsOther.body                  = Rhowch fanylion am eich cynlluniau ar gyfer yr eiddo os ydych yn bwriadu ei ddymchwel, ei adnewyddu neu ei ailadeiladu.
 uninhabitableDetailsOther.checkYourAnswersLabel = Am yr eiddo adfeiliedig a pham na ellir byw ynddo
-uninhabitableDetailsOther.error.required        = Nodwch fanylion am yr eiddo
+uninhabitableDetailsOther.error.required        = Rhowch fanylion am eich eiddo adfeiliedig a pham nad ydych yn gallu byw ynddo
 uninhabitableDetailsOther.error.maxLength       = Nodwch 5,000 o gymeriadau neu lai
 uninhabitableDetailsOther.change.hidden         = Am yr eiddo adfeiliedig a pham na ellir byw ynddo
 
@@ -851,15 +946,21 @@ demolishedDate.heading               = Pryd cafodd yr eiddo ei ddymchwel?
 demolishedDate.hint                  = Er enghraifft, 27 4 2025
 demolishedDate.error.required.two    = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
 demolishedDate.error.required        = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
+demolishedDate.error.required.all    = Nodwch y dyddiad y cafodd eich eiddo ei ddymchwel
 demolishedDate.error.invalid         = Rhowch ddyddiad cywir
 demolishedDate.error.minimum         = Rhaid i’r dyddiad fod ar ôl 1 Ebrill 1993
 demolishedDate.error.future          = Rhaid i’r dyddiad fod yn ddyddiad heddiw neu’n ddyddiad yn y gorffennol
+demolishedDate.checkYourAnswersLabel = Pryd cafodd yr eiddo ei ddymchwel?
+demolishedDate.change.hidden         = pryd cafodd yr eiddo ei ddymchwel
 
 # --- demolishedDetails ---
 demolishedDetails.title                 = Rhowch wybodaeth i ni am eich eiddo sydd wedi’i ddymchwel yn llwyr
 demolishedDetails.heading               = Rhowch wybodaeth i ni am eich eiddo sydd wedi’i ddymchwel yn llwyr
 demolishedDetails.hint                  = Bydd hyn yn ein helpu i wneud penderfyniad.
 demolishedDetails.error.maxLength       = Nodwch 5,000 o gymeriadau neu lai
+demolishedDetails.checkYourAnswersLabel = Am yr eiddo sydd wedi’i ddymchwel yn llwyr
+demolishedDetails.change.hidden         = am yr eiddo sydd wedi’i ddymchwel yn llwyr
+demolishedDetails.error.required        = Nodwch fanylion am yr eiddo sydd wedi’i ddymchwel
 
 # --- Deletion: major works or renovations ---
 
@@ -874,6 +975,8 @@ renoStartDate.error.required        = Rhaid i’r dyddiad gynnwys dydd, mis a bl
 renoStartDate.error.invalid         = Rhowch ddyddiad cywir
 renoStartDate.error.minimum         = Rhaid i’r dyddiad fod ar ôl 1 Ebrill 1993
 renoStartDate.error.future          = Rhaid i’r dyddiad fod yn ddyddiad heddiw neu’n ddyddiad yn y gorffennol
+renoStartDate.checkYourAnswersLabel = Pryd y dechreuodd y gwaith mawr neu’r gwaith adnewyddu?
+renoStartDate.change.hidden         = pryd y dechreuodd y gwaith mawr neu’r gwaith adnewyddu
 
 # --- renoCompletionDate ---
 renoCompletionDate.title                 = Beth yw’r dyddiad y cafodd y gwaith ei gwblhau?
@@ -885,6 +988,8 @@ renoCompletionDate.error.required        = Rhaid i’r dyddiad gynnwys dydd, mis
 renoCompletionDate.error.invalid         = Rhowch ddyddiad cywir
 renoCompletionDate.error.future          = Rhaid i’r dyddiad fod yn ddyddiad heddiw neu’n ddyddiad yn y gorffennol
 renoCompletionDate.error.beforeStart     = Mae’n rhaid i’r dyddiad cwblhau fod yr un fath â’r dyddiad dechrau neu ar ôl hynny
+renoCompletionDate.checkYourAnswersLabel = Beth yw’r dyddiad y cafodd y gwaith ei gwblhau?
+renoCompletionDate.change.hidden         = beth yw’r dyddiad y cafodd y gwaith ei gwblhau
 
 # --- renoDetails ---
 renoDetails.title                 = Dywedwch wrthym am y gwaith mawr neu’r gwaith adnewyddu ar eich eiddo
@@ -893,6 +998,8 @@ renoDetails.hint                  = Er enghraifft, dywedwch wrthym am y newidiad
 renoDetails.hint.more             = Bydd hyn yn ein helpu i wneud penderfyniad ar eich cais i ddileu band Treth Gyngor eich eiddo.
 renoDetails.error.required        = Nodwch fanylion am y gwaith adnewyddu
 renoDetails.error.maxLength       = Nodwch 5,000 o gymeriadau neu lai
+renoDetails.checkYourAnswersLabel = Am y gwaith adeiladu mawr neu adnewyddu ar yr eiddo
+renoDetails.change.hidden         = am y gwaith adeiladu mawr neu adnewyddu ar yr eiddo
 
 # --- reviewOverview: major works or renovations ---
 reviewOverview.reno.title           = Gofyn am adolygiad ffurfiol
@@ -915,6 +1022,10 @@ reviewOverview.reno.examples.outro  = <p class="govuk-body">Byddwch hefyd yn cae
 reviewOverview.reno.photoEvidence   = <p class="govuk-body">Dylai ffotograffau fod yn ffotograffau digidol gwreiddiol. Peidiwch â lanlwytho sgrinluniau na lluniau sydd wedi’u hychwanegu at ddogfen neu gyflwyniad.</p><p class="govuk-body">You can upload photos in JPG or PNG format. Each file must be smaller than 10MB.</p>
 reviewOverview.reno.decision.intro  = Mae dau ganlyniad posibl:
 reviewOverview.reno.afterDecision   = Mae gennych 4 mis o ddyddiad y penderfyniad i apelio i’r Tribiwnlys Prisio os nad ydych yn fodlon â’r canlyniad.
+reviewOverview.reno.when.label = Pryd y gallwch ofyn am adolygiad ffurfiol
+reviewOverview.reno.decision.1 = bydd eich eiddo yn cael ei dynnu oddi ar restr y Dreth Gyngor
+reviewOverview.reno.decision.2 = bydd eich eiddo yn aros ar restr y Dreth Gyngor os na fyddwn yn derbyn y dystiolaeth sydd ei hangen arnom, neu os nad yw eich cais yn bodloni'r meini prawf
+
 
 # --- Deletion: part of the property demolished ---
 
@@ -928,12 +1039,16 @@ partDemoDate.error.required        = Rhaid i’r dyddiad gynnwys dydd, mis a blw
 partDemoDate.error.invalid         = Rhowch ddyddiad cywir
 partDemoDate.error.minimum         = Rhaid i’r dyddiad fod ar ôl 1 Ebrill 1993
 partDemoDate.error.future          = Rhaid i’r dyddiad fod yn ddyddiad heddiw neu’n ddyddiad yn y gorffennol
+partDemoDate.checkYourAnswersLabel = Y dyddiad y cafodd rhan o’r eiddo ei ddymchwel
+partDemoDate.change.hidden         = y dyddiad y cafodd rhan o’r eiddo ei ddymchwel
 
 # --- partDemoDetails ---
 partDemoDetails.title                 = Rhowch fanylion am y gwaith a ddechreuwyd ar yr eiddo a’r hyn y mae’r gwaith yn ei gynnwys
 partDemoDetails.heading               = Rhowch fanylion am y gwaith a ddechreuwyd ar yr eiddo a’r hyn y mae’r gwaith yn ei gynnwys
 partDemoDetails.error.required        = Nodwch fanylion am y gwaith dymchwel
 partDemoDetails.error.maxLength       = Nodwch 5,000 o gymeriadau neu lai
+partDemoDetails.checkYourAnswersLabel = Manylion y gwaith dymchwel
+partDemoDetails.change.hidden         = manylion y gwaith dymchwel
 
 # --- Deletion: change of use, now used as a home ---
 
@@ -943,6 +1058,8 @@ changeOfUse.heading               = Sut mae defnydd yr eiddo wedi newid?
 changeOfUse.domestic              = Mae rhan o’r eiddo neu’r eiddo cyfan bellach yn cael ei ddefnyddio fel cartref
 changeOfUse.business              = Mae’r eiddo bellach yn cael ei ddefnyddio fel busnes
 changeOfUse.error.required        = Dewiswch opsiwn
+changeOfUse.checkYourAnswersLabel = Sut mae defnydd yr eiddo wedi newid?
+changeOfUse.change.hidden         = sut mae defnydd yr eiddo wedi newid
 
 # --- domesticParts ---
 domesticParts.title                 = Pa rannau o’r eiddo sy’n cael eu defnyddio fel cartref erbyn hyn?
@@ -950,6 +1067,8 @@ domesticParts.heading               = Pa rannau o’r eiddo sy’n cael eu defny
 domesticParts.hint                  = Er enghraifft, rydych wedi newid rhan o gaffi yn lle i fyw. Rhowch gymaint o wybodaeth â phosibl.
 domesticParts.error.required        = Nodwch pa rannau sydd bellach yn cael eu defnyddio fel cartref
 domesticParts.error.maxLength       = Nodwch 5,000 o gymeriadau neu lai
+domesticParts.checkYourAnswersLabel = Rhannau o’r eiddo sydd bellach yn cael eu defnyddio fel cartref
+domesticParts.change.hidden         = rhannau o’r eiddo sydd bellach yn cael eu defnyddio fel cartref
 
 # --- domesticDate ---
 domesticDate.title                 = Pryd ddaeth eich eiddo, neu ran o’ch eiddo, yn gartref i chi?
@@ -960,6 +1079,9 @@ domesticDate.error.required.two    = Rhaid i’r dyddiad gynnwys dydd, mis a blw
 domesticDate.error.required        = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
 domesticDate.error.invalid         = Rhowch ddyddiad cywir
 domesticDate.error.future          = Rhaid i’r dyddiad fod yn ddyddiad heddiw neu’n ddyddiad yn y gorffennol
+domesticDate.error.minimum = Rhaid i’r dyddiad fod ar ôl 1 Ebrill 1993
+domesticDate.checkYourAnswersLabel = Y dyddiad y daeth yr eiddo yn gartref i chi
+domesticDate.change.hidden = y dyddiad y daeth yr eiddo yn gartref i chi
 
 # --- addressChanged ---
 addressChanged.title                 = Ydy cyfeiriad eich cartref wedi newid?
@@ -967,6 +1089,8 @@ addressChanged.heading               = Ydy cyfeiriad eich cartref wedi newid?
 addressChanged.hint                  = Rhowch fanylion unrhyw gyfeiriadau newydd isod
 addressChanged.error.required        = Dewiswch a yw’r cyfeiriad wedi newid
 addressChanged.error.maxLength       = Nodwch 5,000 o gymeriadau neu lai
+addressChanged.checkYourAnswersLabel = A yw cyfeiriad eich cartref wedi newid
+addressChanged.change.hidden = a yw cyfeiriad eich cartref wedi newid
 
 # --- businessParts ---
 businessParts.title                 = Pa rannau o’ch eiddo sy’n cael eu defnyddio ar gyfer busnes?
@@ -974,6 +1098,8 @@ businessParts.heading               = Pa rannau o’ch eiddo sy’n cael eu defn
 businessParts.hint                  = Er enghraifft, rydych wedi trosi rhan o’r llawr gwaelod yn salon trin gwallt neu gaffi, ac rwyt ti’n dal i fyw yng ngweddill y cartref. Rhowch gymaint o wybodaeth â phosibl.
 businessParts.error.required        = Nodwch pa rannau sy’n cael eu defnyddio at ddibenion busnes
 businessParts.error.maxLength       = Nodwch 5,000 o gymeriadau neu lai
+businessParts.checkYourAnswersLabel = Rhannau o’r cartref sy’n cael eu defnyddio at ddibenion busnes
+businessParts.change.hidden         = rhannau o’r cartref sy’n cael eu defnyddio at ddibenion busnes
 
 # --- businessDate ---
 businessDate.title                 = Pryd ddechreuodd eich cartref, neu ran o’ch cartref, gael ei ddefnyddio at ddibenion busnes?
@@ -984,6 +1110,9 @@ businessDate.error.required.two    = Rhaid i’r dyddiad gynnwys dydd, mis a blw
 businessDate.error.required        = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
 businessDate.error.invalid         = Rhowch ddyddiad cywir
 businessDate.error.future          = Rhaid i’r dyddiad fod yn ddyddiad heddiw neu’n ddyddiad yn y gorffennol
+businessDate.error.minimum         = Rhaid i’r dyddiad fod ar ôl 1 Ebrill 1993
+businessDate.checkYourAnswersLabel = Y dyddiad y newidiodd y cartref i ddefnydd busnes
+businessDate.change.hidden         = y dyddiad y newidiodd y cartref i ddefnydd busnes
 
 # --- propertySplitOrMerge ---
 propertySplitOrMerge.title                 = Sut mae’r eiddo wedi’i rannu neu ei gyfuno?
@@ -995,7 +1124,6 @@ propertySplitOrMerge.error.required        = Dewiswch opsiwn
 propertySplitOrMerge.change.hidden         = sut mae’r eiddo wedi’i rannu neu ei gyfuno
 
 # --- propertyMergedDetails ---
-# title, heading and hint are the supplied translation; the rest are adapted from it and need confirming
 propertyMergedDetails.title                 = Sut mae eich eiddo wedi eu huno?
 propertyMergedDetails.heading               = Sut mae eich eiddo wedi eu huno?
 propertyMergedDetails.hint                  = Er enghraifft, mae dau fflat wedi eu huno’n un cartref. Rhowch gymaint o wybodaeth â phosibl.
@@ -1015,6 +1143,7 @@ propertyMergedDate.error.required.two    = Rhaid i’r dyddiad gynnwys dydd, mis
 propertyMergedDate.error.required        = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
 propertyMergedDate.error.invalid         = Rhowch ddyddiad cywir
 propertyMergedDate.error.future          = Rhaid i’r dyddiad fod yn ddyddiad heddiw neu’n ddyddiad yn y gorffennol
+propertyMergedDate.error.minimum            = Rhaid i’r dyddiad fod ar ôl 1 Ebrill 1993
 propertyMergedDate.change.hidden         = pryd cafodd y gwaith i uno eich eiddo ei gwblhau
 
 # --- propertySplitDetails ---
@@ -1036,134 +1165,5 @@ propertySplitDate.error.required.two    = Rhaid i’r dyddiad gynnwys dydd, mis 
 propertySplitDate.error.required        = Rhaid i’r dyddiad gynnwys dydd, mis a blwyddyn
 propertySplitDate.error.invalid         = Rhowch ddyddiad cywir
 propertySplitDate.error.future          = Rhaid i’r dyddiad fod yn ddyddiad heddiw neu’n ddyddiad yn y gorffennol
+propertySplitDate.error.minimum         = Rhaid i’r dyddiad fod ar ôl 1 Ebrill 1993
 propertySplitDate.change.hidden         = pryd cafodd y gwaith i rannu eich cartref ei gwblhau
-
-##############################################################################
-# TODO translate: English text stays here until the Welsh is supplied, so a Welsh
-# page never shows a raw message key. Move each line to its page section when translated.
-##############################################################################
-propertyDetail.band.expand                    = Council Tax bands England
-propertyDetail.courtCode.meaning              = Court codes indicate the outcome of a tribunal or court review of the Council Tax band.
-requestCouncilTaxBandReview.change.hidden         = RequestCouncilTaxBandReview
-reasonForReview.checkYourAnswersLabel     = Why do you want to review your Council Tax band?
-reasonForReview.change.hidden             = ReasonForReview
-scenarioResponsible.change.hidden         = scenarioResponsible
-noticeAlteration.change.hidden         = noticeAlteration
-reviewOverview.row.important          = Important
-reviewOverview.row.photoEvidence      = Photo evidence
-reviewOverview.deletion.intro           = You have told us that there have been changes made to your home or significant changes made in the local area that affect the value of your home.
-reviewOverview.deletion.when.value      = You can ask for a formal review if there have been changes made to your home or the local area. For example:<ul class="govuk-list govuk-list--bullet"><li>all or part of your home has been demolished</li><li>it has been split into new homes</li><li>it has been merged into a larger, single home</li><li>something in the local area has changed that has affected the value of your home</li></ul>
-reviewOverview.deletion.decision.intro  = There are 4 possible decisions that can be made:
-reviewOverview.deletion.decision.4      = your home is deleted from the Council Tax list
-reviewOverview.derelict.title           = Asking for a formal review
-reviewOverview.derelict.intro           = You have told us that <strong>your property is derelict and cannot be lived in</strong>.
-reviewOverview.derelict.description     = This means that you can ask for your property to be removed from the Council Tax list. This is known as a ‘Formal Challenge’ or ‘Making a Proposal’
-reviewOverview.derelict.table.heading   = How a formal review works
-reviewOverview.derelict.whatItIs        = You can ask the Valuation Office to delete your property from the Council Tax list.
-reviewOverview.derelict.whatFor         = This will delete your property’s Council Tax band, and you will not be required to pay Council Tax to your Local Council.
-reviewOverview.derelict.important       = <p class="govuk-body">In the future, if you make improvements to the property and the property can be lived in, you will need to apply to have the property added to the Council Tax List.</p><p class="govuk-body">When a property comes back into the Council Tax list, it could come back in at the same, lower or higher band than before. This will depend on the property valuation at that time.</p>
-reviewOverview.derelict.when.label      = When you can ask for a formal review
-reviewOverview.derelict.when.value      = The request can only be submitted after the derelict property could not be lived in.
-reviewOverview.derelict.duration        = Up to 16 weeks
-reviewOverview.derelict.evidence        = <p class="govuk-body">When you make a request for us to delete your property’s Council Tax band, we ask you for evidence.</p><p class="govuk-body">When you provide evidence, your caseworker can review your request without delays, and it helps us make a decision sooner.</p><p class="govuk-body">If a caseworker requires additional evidence, they will contact you directly to ask for this. This can slow the review process down.</p>
-reviewOverview.derelict.examples.intro  = <p class="govuk-body">You can upload documents or photos that show <strong>your property is having major works or renovations done</strong>.</p><p class="govuk-body">Evidence can include:</p>
-reviewOverview.derelict.examples.1      = copy of any structural surveys or reports
-reviewOverview.derelict.examples.2      = details of any planning applications made or planning permission documents
-reviewOverview.derelict.examples.3      = photos of all internal rooms in the property
-reviewOverview.derelict.examples.4      = photos showing the roof and outside of the property from all sides
-reviewOverview.derelict.examples.5      = A Schedule of Condition document that includes detailed inspection report noting any defects and damage.
-reviewOverview.derelict.examples.outro  = <p class="govuk-body">You will also be given the opportunity to tell us any additional information or details that you think is important.</p>
-reviewOverview.derelict.photoEvidence   = <p class="govuk-body">Photographs should be original digital photos. Do not upload screenshots or photos that have been added to a document or presentation.</p><p class="govuk-body">You can upload photos in JPG or PNG format. Each file must be smaller than 10MB.</p>
-reviewOverview.derelict.decision.intro  = There are 2 possible outcomes:
-reviewOverview.derelict.decision.1      = your property will be removed from the Council Tax list
-reviewOverview.derelict.decision.2      = your property will stay on the Council Tax list if we do not receive the evidence we need, or if your request does not meet the criteria
-reviewOverview.derelict.afterDecision   = You have 4 months after the date of the decision to appeal to the Valuation Tribunal if you are not satisfied with the outcome
-dateNotice.change.hidden         = DateNotice
-whatHasChanged.checkYourAnswersLabel = Details of what has changed
-whatHasChanged.change.hidden         = details of what has changed
-whenDidChangeHappen.checkYourAnswersLabel = When the change happened
-whenDidChangeHappen.change.hidden         = when the change happened
-
-whichBand.change.hidden         = WhichBand
-councilTaxPayerDetails.title                         = What are the contact details for the property’s Council Tax payer?
-propertyUninhabitable.change.hidden = PropertyUninhabitable
-demolishedDate.checkYourAnswersLabel = Date the property was demolished
-demolishedDate.error.required.all    = Nodwch y dyddiad y cafodd eich eiddo ei ddymchwel
-demolishedDate.change.hidden         = Date the property was demolished
-demolishedDetails.checkYourAnswersLabel = About the fully demolished property
-demolishedDetails.error.required        = Nodwch fanylion am yr eiddo sydd wedi’i ddymchwel
-demolishedDetails.change.hidden         = About the fully demolished property
-reviewOverview.demolished.title           = Asking for a formal review
-reviewOverview.demolished.intro           = You have told us that your <strong>property has been demolished completely and cannot be lived in</strong>.
-reviewOverview.demolished.description     = This means that you can ask for your property to be removed from the Council Tax list. This is known as a ‘Formal Challenge’ or ‘Making a Proposal’
-reviewOverview.demolished.table.heading   = How a formal review works
-reviewOverview.demolished.whatItIs        = You can ask the Valuation Office to remove your demolished property from the Council Tax list.
-reviewOverview.demolished.whatFor         = This will delete your property’s Council Tax band, and you will not be required to pay Council Tax to your Local Council.
-reviewOverview.demolished.important       = <p class="govuk-body">If your later build a new property, you will need to apply to have this added to the Council Tax List.</p><p class="govuk-body">When a property comes back into the Council Tax list it will banded as a new property.</p><p class="govuk-body">When valuing the property, we will consider all improvements made. This means your Council Tax band may be the same, lower or a higher band than before.</p>
-reviewOverview.demolished.when.label      = When you can ask for a formal review
-reviewOverview.demolished.when.value      = The request can only be submitted after the demolition of the property has been completed.
-reviewOverview.demolished.duration        = Up to 16 weeks
-reviewOverview.demolished.evidence        = <p class="govuk-body">When you make a request for us to delete your property’s Council Tax band, we ask you for evidence.</p><p class="govuk-body">When you provide evidence, your caseworker can review your request without delays, and it helps us make a decision sooner.</p><p class="govuk-body">If a caseworker requires additional evidence, they will contact you directly to ask for this.</p>
-reviewOverview.demolished.examples.intro  = <p class="govuk-body">You can upload documents or photos that show your property has been demolished.</p><p class="govuk-body">Evidence can include:</p>
-reviewOverview.demolished.examples.1      = original digital photos of the demolished property, clearly showing the location of where the property was.
-reviewOverview.demolished.examples.2      = dated copy of the contract or invoice from the company who completed the demolition.
-reviewOverview.demolished.examples.3      = copy of the section 80/81 Notice of Demolition
-reviewOverview.demolished.examples.4      = any other document or receipt that shows the date that the demolition was completed
-reviewOverview.demolished.examples.outro  = <p class="govuk-body">You will also be given the opportunity to tell us any additional information or details that you think is important.</p>
-reviewOverview.demolished.photoEvidence   = <p class="govuk-body">Photographs should be original digital photos. Do not upload screenshots or photos that have been added to a document or presentation.</p><p class="govuk-body">You can upload photos in JPG or PNG format. Each file must be smaller than 10MB.</p>
-reviewOverview.demolished.decision.intro  = There are 2 possible outcomes:
-reviewOverview.demolished.decision.1      = your property will be removed from the Council Tax list
-reviewOverview.demolished.decision.2      = your property will stay on the Council Tax list if we do not receive the evidence we need, or if your request does not meet the criteria
-reviewOverview.demolished.afterDecision   = You have 4 months after the date of the decision to appeal to the Valuation Tribunal if you are not satisfied with the outcome
-renoStartDate.checkYourAnswersLabel = Date the major works or renovation started
-renoStartDate.change.hidden         = Date the major works or renovation started
-renoCompletionDate.checkYourAnswersLabel = Date the work completed
-renoCompletionDate.change.hidden         = Date the work completed
-renoDetails.checkYourAnswersLabel = About the major works or renovation to the property
-renoDetails.change.hidden         = About the major works or renovation to the property
-reviewOverview.reno.when.label      = When you can ask for a formal review
-reviewOverview.reno.decision.1      = your property will be removed from the Council Tax list
-reviewOverview.reno.decision.2      = your property will stay on the Council Tax list if we do not receive the evidence we need, or if your request does not meet the criteria
-partDemoDate.checkYourAnswersLabel = Date part of the property was demolished
-partDemoDate.change.hidden         = Date part of the property was demolished
-partDemoDetails.checkYourAnswersLabel = Details of the demolition works
-partDemoDetails.change.hidden         = Details of the demolition works
-reviewOverview.partdemo.title           = Asking for a formal review
-reviewOverview.partdemo.intro           = You have told us that your <strong>property has been partially demolished and cannot be lived in</strong>.
-reviewOverview.partdemo.description     = This means that you can ask for your property to be removed from the Council Tax list. This is known as a ‘Formal Challenge’ or ‘Making a Proposal’
-reviewOverview.partdemo.table.heading   = How a formal review works
-reviewOverview.partdemo.whatItIs        = You can ask the Valuation Office to remove your partially demolished property from the Council Tax list.
-reviewOverview.partdemo.whatFor         = This will delete your property’s Council Tax band, and you will not be required to pay Council Tax to your Local Council.
-reviewOverview.partdemo.important       = <p class="govuk-body">If your later rebuild this property, you will need to apply to have this added to the Council Tax List.</p><p class="govuk-body">When the property comes back into the Council Tax list it will banded as a new property.</p><p class="govuk-body">When valuing the property, we will consider all improvements made. This means your Council Tax band may be the same, lower or a higher band than before.</p>
-reviewOverview.partdemo.when.label      = When you can ask for a formal review
-reviewOverview.partdemo.when.value      = The request can only be submitted after the demolition work has started.
-reviewOverview.partdemo.duration        = Up to 16 weeks
-reviewOverview.partdemo.evidence        = <p class="govuk-body">When you make a request for us to delete your property’s Council Tax band, we ask you for evidence.</p><p class="govuk-body">When you provide evidence, your caseworker can review your request without delays, and it helps us make a decision sooner.</p><p class="govuk-body">If a caseworker requires additional evidence, they will contact you directly to ask for this.</p>
-reviewOverview.partdemo.examples.intro  = <p class="govuk-body">You can upload documents or photos that show that <strong>your property has been partially demolished</strong>.</p><p class="govuk-body">Evidence can include:</p>
-reviewOverview.partdemo.examples.1      = the date that part of the property was demolished
-reviewOverview.partdemo.examples.2      = original digital photos of the property, clearly showing which parts of the property have been demolished
-reviewOverview.partdemo.examples.3      = dated copy of the contract or invoice from the company who completed the demolition.
-reviewOverview.partdemo.examples.outro  = <p class="govuk-body">You will also be given the opportunity to tell us any additional information or details that you think is important.</p>
-reviewOverview.partdemo.photoEvidence   = <p class="govuk-body">Photographs should be original digital photos. Do not upload screenshots or photos that have been added to a document or presentation.</p><p class="govuk-body">You can upload photos in JPG or PNG format. Each file must be smaller than 10MB.</p>
-reviewOverview.partdemo.decision.intro  = There are 2 possible outcomes:
-reviewOverview.partdemo.decision.1      = your property will be removed from the Council Tax list
-reviewOverview.partdemo.decision.2      = your property will stay on the Council Tax list if we do not receive the evidence we need, or if your request does not meet the criteria
-reviewOverview.partdemo.afterDecision   = You have 4 months after the date of the decision to appeal to the Valuation Tribunal Wales if you are not satisfied with the outcome.
-changeOfUse.checkYourAnswersLabel = How the use of the property has changed
-changeOfUse.change.hidden         = How the use of the property has changed
-domesticParts.checkYourAnswersLabel = Parts of the property now used as a home
-domesticParts.change.hidden         = Parts of the property now used as a home
-domesticDate.checkYourAnswersLabel = Date the property became your home
-domesticDate.change.hidden         = Date the property became your home
-addressChanged.checkYourAnswersLabel = Whether the address of your home has changed
-addressChanged.change.hidden         = Whether the address of your home has changed
-domesticDate.error.minimum = Rhaid i’r dyddiad fod ar ôl 1 Ebrill 1993
-businessDate.error.minimum = Rhaid i’r dyddiad fod ar ôl 1 Ebrill 1993
-businessParts.checkYourAnswersLabel = Parts of the home used for business
-businessParts.change.hidden         = Parts of the home used for business
-businessDate.checkYourAnswersLabel = Date the home changed to business use
-businessDate.change.hidden         = Date the home changed to business use
-propertyMergedDate.error.minimum = Rhaid i’r dyddiad fod ar ôl 1 Ebrill 1993
-propertySplitDate.error.minimum = Rhaid i’r dyddiad fod ar ôl 1 Ebrill 1993
-checkYourAnswers.submissionError.title = Roedd problem wrth anfon eich cais
-checkYourAnswers.submissionError.body = Nid yw eich cais wedi cael ei anfon ac mae eich atebion wedi cael eu cadw. Dewiswch ''Cadarnhau ac anfon'' i roi cynnig arall arni.
