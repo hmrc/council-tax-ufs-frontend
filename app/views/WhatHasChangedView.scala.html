@@ -32,17 +32,6 @@
       @govukErrorSummary(ErrorSummaryViewModel(form, errorLinkOverrides = Map("value" -> "what-has-changed")))
     }
 
-    <h1 class="govuk-heading-l">@messages(s"$prefix.heading")</h1>
-
-    <p class="govuk-hint">@messages(s"$prefix.hint")</p>
-
-    @characterCountTextarea(
-      field = form("value"),
-      id = "what-has-changed",
-      label = messages(s"$prefix.heading"),
-      maxLength = Some(WhatHasChangedFormProvider.maxCharacters)
-    )
-
     <h1 class="govuk-heading-l">
         @messages(s"$prefix.heading")
     </h1>
