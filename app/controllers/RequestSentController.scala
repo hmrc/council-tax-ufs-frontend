@@ -16,7 +16,7 @@
 
 package controllers
 
-import controllers.actions.{DataRequiredAction, DataRetrievalAction, IdentifierAction}
+import controllers.actions.{DataRetrievalAction, IdentifierAction}
 import pages.{PropertyAddressPage, SubmissionReferencePage}
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
@@ -33,23 +33,41 @@ class RequestSentController @Inject()(
   override val messagesApi: MessagesApi,
   identify: IdentifierAction,
   getData: DataRetrievalAction,
-  requireData: DataRequiredAction,
   val controllerComponents: MessagesControllerComponents,
   view: RequestSentView,
   sessionRepository: SessionRepository
 )(implicit ec: ExecutionContext) extends FrontendBaseController with I18nSupport {
 
-  def onPageLoad(): Action[AnyContent] = (identify andThen getData andThen requireData).async { implicit request =>
-    request.userAnswers.get(SubmissionReferencePage) match {
-      case Some(reference) =>
-        val origin = models.FeedbackOrigin.forJourney(models.Journey.from(request.userAnswers))
-        val address = request.userAnswers.get(PropertyAddressPage)
-        // the request is done: wipe the answers so starting again begins with a clean journey
-        Future
-          .sequence((request.userId +: request.session.get(SessionKeys.sessionId).toSeq).distinct.map(sessionRepository.clear))
-          .map(_ => Ok(view(reference, origin, address)))
+  // the answers are wiped once the confirmation is shown, so what the page needs is kept in the
+  // session cookie as well: a refresh then shows the same confirmation instead of an error
+  private val ReferenceKey = "requestSent.reference"
+  private val OriginKey    = "requestSent.origin"
+  private val AddressKey   = "requestSent.address"
+
+  def onPageLoad(): Action[AnyContent] = (identify andThen getData).async { implicit request =>
+    request.userAnswers match {
+      case Some(answers) =>
+        answers.get(SubmissionReferencePage) match {
+          case Some(reference) =>
+            val origin = models.FeedbackOrigin.forJourney(models.Journey.from(answers))
+            val address = answers.get(PropertyAddressPage)
+            // the request is done: wipe the answers so starting again begins with a clean journey
+            Future
+              .sequence((request.userId +: request.session.get(SessionKeys.sessionId).toSeq).distinct.map(sessionRepository.clear))
+              .map { _ =>
+                val remembered = Seq(ReferenceKey -> reference, OriginKey -> origin.tag) ++ address.map(AddressKey -> _)
+                Ok(view(reference, origin, address)).removingFromSession(AddressKey).addingToSession(remembered: _*)
+              }
+          case None =>
+            Future.successful(Redirect(routes.CheckYourAnswersController.onPageLoad(models.Journey.from(answers))))
+        }
       case None =>
-        Future.successful(Redirect(routes.CheckYourAnswersController.onPageLoad(models.Journey.from(request.userAnswers))))
+        // answers already wiped: this is a refresh of a confirmation that has been shown
+        val remembered = for {
+          reference <- request.session.get(ReferenceKey)
+          origin    <- request.session.get(OriginKey).flatMap(models.FeedbackOrigin.fromTag)
+        } yield Ok(view(reference, origin, request.session.get(AddressKey)))
+        Future.successful(remembered.getOrElse(Redirect(routes.JourneyRecoveryController.onPageLoad())))
     }
   }
 }
