@@ -623,11 +623,11 @@ whenDidChangeHappen.title              = Pryd ddigwyddodd y newid hwn?
 whenDidChangeHappen.heading            = Pryd ddigwyddodd y newid hwn?
 whenDidChangeHappen.hint               = Er enghraifft, os digwyddodd y newid ar 27 Ebrill 2025, rhowch 27 4 2025.
 whenDidChangeHappen.error.required.all = Nodwch y dyddiad y digwyddodd y newid
-whenDidChangeHappen.error.required.two = Rhiad i'r dyddiad gynnwys dydd, mis a blwyddyn
-whenDidChangeHappen.error.required     = Rhiad i'r dyddiad gynnwys dydd, mis a blwyddyn
-whenDidChangeHappen.error.invalid      = Nodwch ddyddiad go iawn
+whenDidChangeHappen.error.required.two = Rhaid i''r dyddiad gynnwys dydd, mis a blwyddyn
+whenDidChangeHappen.error.required     = Rhaid i''r dyddiad gynnwys dydd, mis a blwyddyn
+whenDidChangeHappen.error.invalid      = Rhowch ddyddiad cywir
 whenDidChangeHappen.error.future       = Mae’n rhaid i’r dyddiad fod yn heddiw neu yn y gorffennol
-whenDidChangeHappen.error.minimum        = Rhaid i’r dyddiad fod ar ôl 1 Ebrill
+whenDidChangeHappen.error.minimum        = Rhaid i’r dyddiad fod ar ôl 1 Ebrill 1993
 whenDidChangeHappen.checkYourAnswersLabel = Pryd ddigwyddodd y newid hwn?
 whenDidChangeHappen.change.hidden         = pryd ddigwyddodd y newid hwn?
 
