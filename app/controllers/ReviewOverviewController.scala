@@ -41,7 +41,10 @@ class ReviewOverviewController @Inject()(
 
   // same page and URL for both journeys, with the wording chosen from the answers given so far
   def formalReview(): Action[AnyContent] = show(answers =>
-    answers.flatMap(navigator.changesReviewType).getOrElse(ReviewType.Formal)
+    answers.flatMap(navigator.changesReviewType).getOrElse {
+      if (answers.exists(_.get(scenarioResponsiblePage).contains(scenarioResponsible.Morethan))) ReviewType.FormalNotice
+      else ReviewType.Formal
+    }
   )
 
   def informalReview(): Action[AnyContent] = show(_ => ReviewType.Informal)
