@@ -18,6 +18,8 @@ package models
 
 enum ReviewType(val messageKey: String, val continueRoute: String, val introKey: Option[String] = None) {
   case Formal   extends ReviewType("formal", "formal")
+  // formal review for someone responsible for more than 6 months who has received a Notice of Alteration
+  case FormalNotice extends ReviewType("formal", "formal", Some("reviewOverview.formal.notice.intro"))
   case Informal extends ReviewType("informal", "informal")
   // formal review wording for changes to the property or local area
   case Deletion extends ReviewType("deletion", "deletion")

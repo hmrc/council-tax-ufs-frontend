@@ -246,6 +246,28 @@ class ReviewOverviewControllerSpec extends SpecBase {
       }
     }
 
+    "must word the formal review for more than 6 months when a Notice of Alteration was received" in {
+      val answers = UserAnswers(userAnswersId)
+        .set(scenarioResponsiblePage, scenarioResponsible.Morethan).success.value
+        .set(noticeAlterationPage, noticeAlteration.Yes).success.value
+      val application = applicationBuilder(userAnswers = Some(answers)).build()
+
+      running(application) {
+        val html = contentAsString(route(application, FakeRequest(GET, routes.ReviewOverviewController.formalReview().url)
+          .withSession("sessionId" -> userAnswersId)).value)
+
+        html must include("Asking for a formal review")
+        html must include("You have told us that you've been responsible for paying Council Tax on your home for <strong>more than 6 months</strong>.")
+        html must include(routes.noticeAlterationController.onPageLoad(NormalMode).url)
+        html must include(routes.ReviewOverviewController.continueToLogin("formal").url)
+
+        val welsh = contentAsString(route(application, FakeRequest(GET, routes.ReviewOverviewController.formalReview().url)
+          .withSession("sessionId" -> userAnswersId).withCookies(play.api.mvc.Cookie("PLAY_LANG", "cy"))).value)
+        welsh must include("fwy na 6 mis")
+        welsh must not include "reviewOverview.formal.notice"
+      }
+    }
+
     "must continue from the formal review with a Notice of Alteration to the notice date" in {
       val answers = UserAnswers(userAnswersId)
         .set(scenarioResponsiblePage, scenarioResponsible.Morethan).success.value
