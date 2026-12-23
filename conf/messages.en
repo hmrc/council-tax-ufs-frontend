@@ -5,7 +5,7 @@
 ##############################################################################
 
 # --- service ---
-service.name = Review your Council Tax band V2
+service.name = Review your Council Tax band
 
 # --- site ---
 site.opensInNewTab = (opens in new tab)
