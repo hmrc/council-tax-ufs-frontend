@@ -572,7 +572,7 @@ whenDidChangeHappen.error.required.two    = Date must include a day, month and y
 whenDidChangeHappen.error.required        = Date must include a day, month and year
 whenDidChangeHappen.error.invalid         = Enter a real date
 whenDidChangeHappen.error.future          = The date must be today or in the past
-whenDidChangeHappen.error.minimum         = Date must be between 1 April 1993 and today
+whenDidChangeHappen.error.minimum         = Date must be on or after 1 April 1993
 whenDidChangeHappen.checkYourAnswersLabel = When the change happened
 whenDidChangeHappen.change.hidden         = when the change happened
 
@@ -627,7 +627,7 @@ propertyMergedDate.error.required.two    = Date must include a day, month and ye
 propertyMergedDate.error.required        = Date must include a day, month and year
 propertyMergedDate.error.invalid         = Enter a real date
 propertyMergedDate.error.future          = The date must be today or in the past
-propertyMergedDate.error.minimum         = Date must be between 1 April 1993 and today
+propertyMergedDate.error.minimum         = Date must be on or after 1 April 1993
 propertyMergedDate.change.hidden         = when the work to merge your properties was completed
 
 # --- propertySplitDetails ---
@@ -649,7 +649,7 @@ propertySplitDate.error.required.two    = Date must include a day, month and yea
 propertySplitDate.error.required        = Date must include a day, month and year
 propertySplitDate.error.invalid         = Enter a real date
 propertySplitDate.error.future          = The date must be today or in the past
-propertySplitDate.error.minimum         = Date must be between 1 April 1993 and today
+propertySplitDate.error.minimum         = Date must be on or after 1 April 1993
 propertySplitDate.change.hidden         = when the work to split your home was completed
 
 
